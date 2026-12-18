@@ -1,0 +1,28 @@
+# Nuxt
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+
+# Bağımlılıklar
+node_modules
+
+# Loglar
+logs
+*.log
+
+# Gizli bilgiler — ASLA commit edilmez
+.env
+.env.*
+!.env.example
+serviceAccount*.json
+
+# Editör / işletim sistemi / ajan yerel ayarları
+.claude/
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+Thumbs.db

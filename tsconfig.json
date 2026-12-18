@@ -1,0 +1,10 @@
+{
+  // Nuxt'un ürettiği tsconfig'i genişletir; strict ve noImplicitAny açık.
+  "extends": "./.nuxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "exclude": ["server-api", "node_modules", ".output", "dist"]
+}
