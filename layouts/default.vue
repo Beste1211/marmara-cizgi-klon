@@ -1,18 +1,20 @@
 <script setup lang="ts">
-// Template katmanı: veri içermez, yalnızca yerleşim ve slot sağlar.
-// Header/Footer organism'leri 3. adımda eklenecek.
+// TEMPLATE (layout): duyuru şeridi + header + içerik + footer. Veri çekmez, yalnızca yerleşim.
 </script>
 
 <template>
-  <div class="layout-default">
-    <main class="layout-default__main">
+  <div class="layout">
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+    <AnnouncementBar />
+    <SiteHeader />
+    <main id="main" class="layout__main">
       <slot />
     </main>
+    <SiteFooter />
   </div>
 </template>
 
 <style scoped>
-.layout-default__main {
-  min-height: 60vh;
-}
+.layout { min-height: 100vh; display: flex; flex-direction: column; }
+.layout__main { flex: 1; }
 </style>
