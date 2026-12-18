@@ -26,6 +26,14 @@ Yalnızca eğitim amaçlıdır; yayımlanmaz, ticari kullanılmaz.
 
 **Bağımlılık yönü yalnızca yukarı doğrudur:** atom → molecule'ü, molecule → organism'i import edemez.
 
+Ek kararlar:
+- Çerçeve bileşenleri (`NuxtLink`, `Teleport`, `Transition`) proje bileşeni sayılmaz; atomlarda kullanılabilir.
+- Bir molecule'ün başka bir molecule'e ihtiyacı varsa import etmez, **slot** açar
+  (ör. `CartLineItem` adet kontrolünü `#quantity` slot'u ile alır; organism `QuantitySelector`'ı yerleştirir).
+- Organism başka bir organism'i kullanabilir (aynı katman), ör. `ProductGrid` → `ProductCard`.
+- Teleport hedefi her zaman `#teleports` (Nuxt'un SSR destekli hedefi); `body` kullanılmaz.
+- `localStorage` yalnızca `onMounted` içinde okunur (hidrasyon uyumu).
+
 ## İsimlendirme
 - Atom: `Base*` önekli (`BaseButton.vue`, `BaseInput.vue`, `BaseBadge.vue`).
 - Molecule ve organism: PascalCase, ne yaptığını anlatan isim (`SearchBar.vue`, `ProductCard.vue`, `SiteHeader.vue`).

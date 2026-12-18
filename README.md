@@ -46,6 +46,17 @@ Diğer komutlar: `npm run build`, `npm run generate`, `npm run typecheck`.
 └── AI-LOG.md           # Yapay zeka kullanım günlüğü
 ```
 
+## Bileşen envanteri (Atomic Design)
+| Katman | Adet | Bileşenler |
+|---|---|---|
+| Atom | 17 | BaseButton, BaseLink, BaseInput, BaseTextarea, BaseCheckbox, BaseRadio, BaseSelect, BaseBadge, BaseTag, BaseRating, BasePrice, BaseSpinner, BaseSkeleton, BaseImage, BaseLogo, BaseIcon, BaseDivider |
+| Molecule | 24 | SearchBar, ProductPrice, ProductTagList, QuantitySelector, VariantSelector, ProductGallery, FormField, Breadcrumb, CartLineItem, PriceRow, StepIndicator, AddressCard, FilterGroup, PriceRangeFilter, SortSelect, Pagination, EmptyState, ErrorState, ToastItem, ReviewItem, NewsletterForm, AccordionItem, ModalDialog, DrawerPanel |
+| Organism | 18 | AnnouncementBar, SiteHeader, SiteFooter, ProductCard, ProductGrid, ProductCarousel, HeroCarousel, FilterSidebar, MobileFilterDrawer, MiniCart, MobileMenu, LoginModal, QuickViewModal, AddressFormModal, ToastContainer, CheckoutSummary, AccountSidebar, InfoSidebar |
+| Template (layout) | 5 | default, auth, checkout (adım göstergeli), account (yan menülü), info |
+
+**Pinia store (5):** ui, cart, favorites, catalog, auth ·
+**Composable (6):** useApi, useImageUrl, useDebounce, useToast, useFormValidation, useAuth
+
 ## Render stratejisi (sayfa → mod)
 | Rota | Mod | Gerekçe |
 |---|---|---|

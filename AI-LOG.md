@@ -44,3 +44,27 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Çıktı:** `server-api/src/` — 16 JSON ucu + yer tutucu SVG görsel ucu; `/products` ve `/search` filtre/sıralama/sayfalama destekliyor; `ApiResponse<T>` / `PaginatedResponse<T>` / `ApiError` zarfları; `HttpError` + merkezi hata yakalayıcı.
 - **Değerlendirme:** 25 istek elle test edildi (geçerli istekler 200; geçersiz sıralama ve sayfa 400; olmayan ürün, kategori ve uç 404). CORS başlığı doğrulandı. `tsc` strict hatasız.
 - **Düzeltme:** `NodeNext` modül çözümü, `types/` içindeki uzantısız importlarla çakıştı; sunucu tsconfig'i `Bundler` çözümüne alındı. Express 5 rota sözdiziminde `:id.svg` gibi kalıplardan kaçınıldı, `/images/:kind/:id` kullanıldı.
+
+## #5 — Pinia store'ları ve composable'lar
+- **Tarih:** 2026-12-18
+- **Araç:** Claude Code (Claude Opus 5.5)
+- **İstem:** "Organism'lerin ihtiyaç duyduğu store'ları (ui, cart, favorites, catalog, auth) ve composable'ları (useApi, useDebounce, useToast, useFormValidation, useAuth) kur."
+- **Çıktı:** 5 setup-store, 6 composable. Sepet toplamları (ara toplam, indirim, 2000 TL eşikli ücretsiz kargo, "Kargo Sıfırlayan Ürün") store'da hesaplanıyor; kart numarası için Luhn kontrolü yapan doğrulama kuralları var.
+- **Değerlendirme:** İlk tasarımda sepet localStorage'dan store oluşturulurken okunuyordu; bu SSR'de "0", istemcide "3" gibi farklı HTML üretip **hidrasyon uyuşmazlığına** yol açardı.
+- **Düzeltme:** Geri yükleme `restore()` fonksiyonuna alındı ve yalnızca `app.vue` → `onMounted` içinde çağrılıyor. `useAuth` şimdilik açıklayıcı hata fırlatan bir arayüz; Firebase 5. adımda bağlanacak.
+
+## #6 — Atom ve molecule kütüphanesi
+- **Tarih:** 2026-12-18
+- **Araç:** Claude Code (Claude Opus 5.5)
+- **İstem:** "En az 15 atom ve 12 molecule; atomlar başka bileşen import etmesin, molecule'ler yalnızca prop/emit ile çalışsın."
+- **Çıktı:** 17 atom (`Base*`), 24 molecule (SearchBar, ProductPrice, QuantitySelector, FormField, Breadcrumb, CartLineItem, ModalDialog, DrawerPanel...). İkonlar harici paket yerine `utils/icons.ts` içinde SVG yolu olarak çizildi.
+- **Değerlendirme:** `nuxt typecheck` (vue-tsc) şablonlar dahil hatasız. Typecheck'in gerçekten çalıştığını görmek için bilerek hatalı bir dosya eklenip hata yakalandığı doğrulandı.
+- **Düzeltme:** (1) `CartLineItem` içinde `QuantitySelector` kullanmak molecule→molecule bağımlılığı olacaktı; slot ile çözüldü. (2) `<script setup>` içinden `export interface` yapılmıştı; tip `types/ui.ts`'e taşındı. (3) `CartItem` adlı bileşen, `CartItem` tipiyle karışacağı için `CartLineItem` olarak adlandırıldı.
+
+## #7 — Organism'ler, layout'lar ve ana sayfa
+- **Tarih:** 2026-12-18
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **İstem:** "En az 8 organism (header, footer, ürün kartı, mini sepet, filtre paneli, modallar) ve 4+ layout; ana sayfada test et."
+- **Çıktı:** 18 organism, 5 layout (default, auth, checkout, account, info), global pencereler `app.vue`'da. Ana sayfa SSR ile `/banners` ve `/home` verisini çekiyor; yükleniyor/hata/boş durumları var.
+- **Değerlendirme:** Tarayıcıda masaüstü (1366px) ve mobil (375px) denendi: sepete ekleme → toast → mini sepet, Hızlı Gör modalı (varyant + adet), mobil menü akordeonu, giriş formu doğrulama mesajları, Türkçe karakter duyarsız arama önerileri çalışıyor. Konsolda hata ve hidrasyon uyarısı yok.
+- **Düzeltme:** (1) Teleport hedefi `body` idi; Nuxt 3 SSR'de yalnızca `#teleports` desteklendiği için değiştirildi. (2) Mobil banner başlığı taşıyordu; SVG üreticisine satır kaydırma eklendi. (3) Kapaktaki marka bandı ürün rozetlerinin altında kalıyordu; banda alta taşındı. (4) Menü sırası header ve mobil menüde farklıydı; sıralama catalog store'a alındı. (5) Görsel önbelleği geliştirmede eski görselleri gösterdiği için `no-cache` yapıldı (üretimde 1 gün).
