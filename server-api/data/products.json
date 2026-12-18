@@ -125,6 +125,7 @@
     "publishedAt": "2026-07-30",
     "stock": 45,
     "tags": [
+      "yeni",
       "kargo-bedava"
     ],
     "variants": [],
@@ -283,7 +284,9 @@
     "isbn": "978-605-25-5671-0",
     "publishedAt": "2026-07-10",
     "stock": 39,
-    "tags": [],
+    "tags": [
+      "yeni"
+    ],
     "variants": [],
     "rating": 3.14,
     "reviewCount": 14
@@ -464,7 +467,9 @@
     "isbn": "978-605-87-2828-9",
     "publishedAt": "2026-07-24",
     "stock": 24,
-    "tags": [],
+    "tags": [
+      "yeni"
+    ],
     "variants": [],
     "rating": 4,
     "reviewCount": 5
@@ -1524,6 +1529,7 @@
     "publishedAt": "2026-07-22",
     "stock": 3,
     "tags": [
+      "yeni",
       "kargo-bedava"
     ],
     "variants": [],
@@ -1657,7 +1663,9 @@
     "isbn": "978-605-99-6612-9",
     "publishedAt": "2026-08-21",
     "stock": 30,
-    "tags": [],
+    "tags": [
+      "yeni"
+    ],
     "variants": [],
     "rating": 3,
     "reviewCount": 9
@@ -1684,7 +1692,9 @@
     "isbn": "978-605-40-8013-8",
     "publishedAt": "2026-09-12",
     "stock": 36,
-    "tags": [],
+    "tags": [
+      "yeni"
+    ],
     "variants": [],
     "rating": 3.44,
     "reviewCount": 9
@@ -2707,7 +2717,9 @@
     "isbn": "978-605-28-8126-9",
     "publishedAt": "2026-08-11",
     "stock": 63,
-    "tags": [],
+    "tags": [
+      "yeni"
+    ],
     "variants": [],
     "rating": 2.83,
     "reviewCount": 6
@@ -2893,7 +2905,9 @@
     "isbn": "978-605-17-3709-3",
     "publishedAt": "2026-08-06",
     "stock": 45,
-    "tags": [],
+    "tags": [
+      "yeni"
+    ],
     "variants": [],
     "rating": 3.57,
     "reviewCount": 14
@@ -3133,7 +3147,9 @@
     "isbn": "978-605-21-1863-5",
     "publishedAt": "2026-07-25",
     "stock": 43,
-    "tags": [],
+    "tags": [
+      "yeni"
+    ],
     "variants": [],
     "rating": 3.44,
     "reviewCount": 9
@@ -4178,7 +4194,8 @@
     "stock": 10,
     "tags": [
       "dukkan-ozel",
-      "limitli"
+      "limitli",
+      "yeni"
     ],
     "variants": [],
     "rating": 5,

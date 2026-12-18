@@ -153,7 +153,8 @@ function makeProduct(input: ProductInput): Product {
   const price = round2(input.basePrice * (1 - discountRate / 100))
   const publishedAt = randomDate()
   const tags: ProductTag[] = [...(input.extraTags ?? [])]
-  if (publishedAt >= '2026-10-01') tags.push('yeni')
+  // Son ~6 ayda çıkanlar "Yeni" (ana sayfa şeridi ve /yeni-urunler aynı listeyi kullanır)
+  if (publishedAt >= '2026-07-01') tags.push('yeni')
   if (rand() < 0.12) tags.push('kargo-bedava')
   const withVariants = input.withVariants ?? rand() < 0.25
   const variants = withVariants ? makeVariants(id) : []
@@ -380,7 +381,7 @@ const banners: Banner[] = [
 // ---------- Ana sayfa şeritleri ----------
 const newest = [...products].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 const homeSections: HomeSection[] = [
-  { id: 'yeni-urunler', title: 'Yeni Ürünler', productIds: newest.slice(0, 12).map((p) => p.id) },
+  { id: 'yeni-urunler', title: 'Yeni Ürünler', productIds: newest.filter((p) => p.tags.includes('yeni')).slice(0, 12).map((p) => p.id) },
   { id: 'dukkan-ozel', title: 'Marmara Dükkan Özel', productIds: byTag('dukkan-ozel').slice(0, 12) },
   { id: 'indirimli-setler', title: 'İndirimli Setler', productIds: products.filter((p) => p.categoryId === 'c13').map((p) => p.id) },
   { id: 'sizin-icin', title: 'Sizin İçin Seçtiklerimiz', productIds: [...products].sort((a, b) => b.rating - a.rating).slice(0, 12).map((p) => p.id) },
