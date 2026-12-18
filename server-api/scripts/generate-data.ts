@@ -364,7 +364,10 @@ const campaigns: Campaign[] = [
     description: 'Manga ve manhwa serilerinde haftanın fırsatları.',
     banner: '/images/banner/k04',
     discountRate: 20,
-    productIds: products.filter((p) => p.categoryId === 'c11' || p.categoryId === 'c12').slice(0, 24).map((p) => p.id),
+    // Yalnızca en az kampanya oranında (%20) indirimli manga/manhwa — kampanya sayfası yanıltıcı olmasın
+    productIds: products
+      .filter((p) => (p.categoryId === 'c11' || p.categoryId === 'c12') && p.discountRate >= 20)
+      .map((p) => p.id),
     startsAt: '2026-12-10',
     endsAt: '2026-12-24',
   },
