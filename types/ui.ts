@@ -39,6 +39,13 @@ export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'dan
 export type Size = 'sm' | 'md' | 'lg'
 export type BadgeVariant = 'discount' | 'new' | 'signed' | 'shipping' | 'special' | 'soldout' | 'neutral' | 'count'
 
+/** Filtre panelindeki seçenek (kategori, marka, etiket) */
+export interface FilterOption {
+  label: string
+  value: string
+  count?: number
+}
+
 export interface NavLink {
   label: string
   to: string
