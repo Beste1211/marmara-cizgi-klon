@@ -1,0 +1,72 @@
+[
+  {
+    "id": "b01",
+    "name": "Marmara Klasik",
+    "description": "Yerli çizgi romanın klasikleşmiş serileri.",
+    "slug": "marmara-klasik",
+    "logo": "/images/brand/b01"
+  },
+  {
+    "id": "b02",
+    "name": "Kuzey Yıldızı Comics",
+    "description": "Modern süper kahraman hikayeleri.",
+    "slug": "kuzey-yildizi-comics",
+    "logo": "/images/brand/b02"
+  },
+  {
+    "id": "b03",
+    "name": "Atlas Kahramanlar",
+    "description": "Kahramanlık destanlarının evi.",
+    "slug": "atlas-kahramanlar",
+    "logo": "/images/brand/b03"
+  },
+  {
+    "id": "b04",
+    "name": "Neon Manga",
+    "description": "Seçkin manga serileri.",
+    "slug": "neon-manga",
+    "logo": "/images/brand/b04"
+  },
+  {
+    "id": "b05",
+    "name": "Hanbit Manhwa",
+    "description": "Popüler Kore çizgi romanları.",
+    "slug": "hanbit-manhwa",
+    "logo": "/images/brand/b05"
+  },
+  {
+    "id": "b06",
+    "name": "Gölge Yayınları",
+    "description": "Korku ve gerilim çizgi romanları.",
+    "slug": "golge-yayinlari",
+    "logo": "/images/brand/b06"
+  },
+  {
+    "id": "b07",
+    "name": "Yıldız Tozu",
+    "description": "Bilim kurgu çizgi romanları.",
+    "slug": "yildiz-tozu",
+    "logo": "/images/brand/b07"
+  },
+  {
+    "id": "b08",
+    "name": "Efsane Atölyesi",
+    "description": "Fantastik dünyalar.",
+    "slug": "efsane-atolyesi",
+    "logo": "/images/brand/b08"
+  },
+  {
+    "id": "b09",
+    "name": "Dükkan Özel",
+    "description": "Sadece bu dükkanda bulunan özel baskılar.",
+    "slug": "dukkan-ozel",
+    "logo": "/images/brand/b09"
+  },
+  {
+    "id": "b10",
+    "name": "Grafik Atölye",
+    "description": "Bağımsız grafik romanlar.",
+    "slug": "grafik-atolye",
+    "logo": "/images/brand/b10"
+  }
+]

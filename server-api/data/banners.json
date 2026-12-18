@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bn1",
+    "title": "Demir Kanat Cilt 6 Çıktı",
+    "image": "/images/banner/bn1",
+    "mobileImage": "/images/banner/bn1?m=1",
+    "link": "/marka/atlas-kahramanlar",
+    "order": 1
+  },
+  {
+    "id": "bn2",
+    "title": "Yılbaşı İndirimi Başladı",
+    "image": "/images/banner/bn2",
+    "mobileImage": "/images/banner/bn2?m=1",
+    "link": "/kampanya/yilbasi-indirimi",
+    "order": 2
+  },
+  {
+    "id": "bn3",
+    "title": "Kutulu Setlerde %35",
+    "image": "/images/banner/bn3",
+    "mobileImage": "/images/banner/bn3?m=1",
+    "link": "/kampanya/set-firsatlari",
+    "order": 3
+  },
+  {
+    "id": "bn4",
+    "title": "Manga Haftası",
+    "image": "/images/banner/bn4",
+    "mobileImage": "/images/banner/bn4?m=1",
+    "link": "/kampanya/manga-haftasi",
+    "order": 4
+  }
+]

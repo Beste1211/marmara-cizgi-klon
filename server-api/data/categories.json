@@ -1,0 +1,137 @@
+[
+  {
+    "id": "c01",
+    "slug": "cizgi-roman",
+    "name": "Çizgi Romanlar",
+    "parentId": null,
+    "description": "Süper kahramandan korkuya tüm çizgi romanlar.",
+    "image": "/images/category/c01",
+    "productCount": 70
+  },
+  {
+    "id": "c02",
+    "slug": "manga-ve-manhwa",
+    "name": "Manga ve Manhwa",
+    "parentId": null,
+    "description": "Japon mangası ve Kore manhwası.",
+    "image": "/images/category/c02",
+    "productCount": 41
+  },
+  {
+    "id": "c03",
+    "slug": "setler",
+    "name": "Setler",
+    "parentId": null,
+    "description": "Serilerin tüm ciltleri bir arada, indirimli.",
+    "image": "/images/category/c03",
+    "productCount": 8
+  },
+  {
+    "id": "c04",
+    "slug": "ozel-urunler",
+    "name": "Özel Ürünler",
+    "parentId": null,
+    "description": "İmzalı kitaplar ve dükkana özel varyant kapaklar.",
+    "image": "/images/category/c04",
+    "productCount": 12
+  },
+  {
+    "id": "c05",
+    "slug": "super-kahraman",
+    "name": "Süper Kahraman",
+    "parentId": "c01",
+    "description": "Pelerinli, maskeli, süper güçlü kahramanlar.",
+    "image": "/images/category/c05",
+    "productCount": 22
+  },
+  {
+    "id": "c06",
+    "slug": "bilim-kurgu",
+    "name": "Bilim Kurgu",
+    "parentId": "c01",
+    "description": "Uzay, gelecek ve teknoloji hikayeleri.",
+    "image": "/images/category/c06",
+    "productCount": 9
+  },
+  {
+    "id": "c07",
+    "slug": "korku",
+    "name": "Korku",
+    "parentId": "c01",
+    "description": "Gece okumaya cesaretiniz var mı?",
+    "image": "/images/category/c07",
+    "productCount": 9
+  },
+  {
+    "id": "c08",
+    "slug": "yerli-cizgi-roman",
+    "name": "Yerli Çizgi Roman",
+    "parentId": "c01",
+    "description": "Türk yazar ve çizerlerin eserleri.",
+    "image": "/images/category/c08",
+    "productCount": 15
+  },
+  {
+    "id": "c09",
+    "slug": "grafik-roman",
+    "name": "Grafik Roman",
+    "parentId": "c01",
+    "description": "Tek ciltlik, edebi grafik romanlar.",
+    "image": "/images/category/c09",
+    "productCount": 6
+  },
+  {
+    "id": "c10",
+    "slug": "fantastik",
+    "name": "Fantastik",
+    "parentId": "c01",
+    "description": "Ejderhalar, büyücüler ve kayıp krallıklar.",
+    "image": "/images/category/c10",
+    "productCount": 9
+  },
+  {
+    "id": "c11",
+    "slug": "manga",
+    "name": "Manga",
+    "parentId": "c02",
+    "description": "Sağdan sola okunan Japon çizgi romanları.",
+    "image": "/images/category/c11",
+    "productCount": 25
+  },
+  {
+    "id": "c12",
+    "slug": "manhwa",
+    "name": "Manhwa",
+    "parentId": "c02",
+    "description": "Kore çizgi romanları.",
+    "image": "/images/category/c12",
+    "productCount": 16
+  },
+  {
+    "id": "c13",
+    "slug": "kutulu-setler",
+    "name": "Kutulu Setler",
+    "parentId": "c03",
+    "description": "Özel kutusuyla gelen seri setleri.",
+    "image": "/images/category/c13",
+    "productCount": 8
+  },
+  {
+    "id": "c14",
+    "slug": "imzali-kitaplar",
+    "name": "İmzalı Kitaplar",
+    "parentId": "c04",
+    "description": "Yazar ve çizer imzalı sınırlı kopyalar.",
+    "image": "/images/category/c14",
+    "productCount": 6
+  },
+  {
+    "id": "c15",
+    "slug": "varyant-kapaklar",
+    "name": "Varyant Kapaklar",
+    "parentId": "c04",
+    "description": "Dükkana özel, limitli varyant kapaklar.",
+    "image": "/images/category/c15",
+    "productCount": 6
+  }
+]

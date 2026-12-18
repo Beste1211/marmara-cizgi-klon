@@ -1,0 +1,74 @@
+[
+  {
+    "id": "f1",
+    "group": "Sipariş",
+    "question": "Siparişimi nasıl takip edebilirim?",
+    "answer": "Hesabım > Siparişlerim sayfasından veya Kargo Takip sayfasından sipariş numaranızla takip edebilirsiniz."
+  },
+  {
+    "id": "f2",
+    "group": "Sipariş",
+    "question": "Siparişimi iptal edebilir miyim?",
+    "answer": "Siparişiniz kargoya verilmeden önce Hesabım > Siparişlerim sayfasından iptal talebi oluşturabilirsiniz."
+  },
+  {
+    "id": "f3",
+    "group": "Sipariş",
+    "question": "Ön sipariş ürünleri ne zaman gönderilir?",
+    "answer": "Ön sipariş ürünleri ürün sayfasında belirtilen çıkış tarihinde kargoya verilir."
+  },
+  {
+    "id": "f4",
+    "group": "Kargo",
+    "question": "Kargo ücreti ne kadar?",
+    "answer": "Standart kargo 89,90 TL'dir; 2000 TL ve üzeri alışverişlerde ücretsizdir."
+  },
+  {
+    "id": "f5",
+    "group": "Kargo",
+    "question": "Siparişim kaç günde elime ulaşır?",
+    "answer": "Standart kargo ile 2-4 iş günü, hızlı kargo ile 1 iş günü içinde teslim edilir."
+  },
+  {
+    "id": "f6",
+    "group": "Kargo",
+    "question": "Kargo Sıfırlayan Ürün nedir?",
+    "answer": "Bu etiketi taşıyan bir ürünü sepete eklediğinizde tüm siparişinizin kargo ücreti sıfırlanır."
+  },
+  {
+    "id": "f7",
+    "group": "İade",
+    "question": "İade süresi kaç gündür?",
+    "answer": "Teslimattan itibaren 14 gün içinde, ambalajı açılmamış ürünleri iade edebilirsiniz."
+  },
+  {
+    "id": "f8",
+    "group": "İade",
+    "question": "İmzalı ve limitli ürünler iade edilebilir mi?",
+    "answer": "Kişiye özel ve limitli ürünlerde yalnızca hasarlı/hatalı ürün durumunda iade kabul edilir."
+  },
+  {
+    "id": "f9",
+    "group": "Ödeme",
+    "question": "Hangi ödeme yöntemleri var?",
+    "answer": "Kredi kartı, banka kartı, havale/EFT ve kapıda ödeme seçenekleri bulunur (bu projede simülasyondur)."
+  },
+  {
+    "id": "f10",
+    "group": "Ödeme",
+    "question": "Taksit yapılıyor mu?",
+    "answer": "Anlaşmalı kredi kartlarına 2, 3 ve 6 taksit seçenekleri sunulur."
+  },
+  {
+    "id": "f11",
+    "group": "Üyelik",
+    "question": "Şifremi unuttum, ne yapmalıyım?",
+    "answer": "Giriş sayfasındaki \"Şifremi Unuttum\" bağlantısından e-posta adresinize sıfırlama bağlantısı gönderebilirsiniz."
+  },
+  {
+    "id": "f12",
+    "group": "Üyelik",
+    "question": "Üye olmadan sipariş verebilir miyim?",
+    "answer": "Sipariş verebilmek için üye girişi yapmanız gerekmektedir."
+  }
+]

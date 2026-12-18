@@ -1,0 +1,23 @@
+[
+  {
+    "id": "standart",
+    "name": "Standart Kargo",
+    "description": "2000 TL ve üzeri alışverişlerde ücretsiz.",
+    "price": 89.9,
+    "estimatedDays": "2-4 iş günü"
+  },
+  {
+    "id": "hizli",
+    "name": "Hızlı Kargo",
+    "description": "Ertesi gün teslimat (büyükşehirler).",
+    "price": 149.9,
+    "estimatedDays": "1 iş günü"
+  },
+  {
+    "id": "magazadan-teslim",
+    "name": "Mağazadan Teslim Al",
+    "description": "Ataşehir mağazamızdan teslim alın.",
+    "price": 0,
+    "estimatedDays": "1-2 iş günü"
+  }
+]
