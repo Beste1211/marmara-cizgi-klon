@@ -90,9 +90,21 @@ ${titleSvg}
 
 function labelSvg(label: string, key: string, w: number, h: number): string {
   const [bg, , accent] = palette(key)
+  // Kalın yazıda karakter genişliği ≈ 0.78 × yazı boyutu; çerçeveye sığacak şekilde satırlara böl
+  let size = Math.round(h / 7)
+  let lines = wrap(label.toLocaleUpperCase('tr'), Math.max(4, Math.floor((w - 48) / (size * 0.78))))
+  if (lines.length > 2) {
+    size = Math.round(size * 0.75)
+    lines = wrap(label.toLocaleUpperCase('tr'), Math.max(4, Math.floor((w - 48) / (size * 0.78))))
+  }
+  const lineH = size * 1.15
+  const firstY = h / 2 + size * 0.35 - ((lines.length - 1) * lineH) / 2
+  const text = lines
+    .map((l, i) => `<text x="${w / 2}" y="${firstY + i * lineH}" font-size="${size}" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial Black, Arial, sans-serif">${esc(l)}</text>`)
+    .join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
 <rect width="${w}" height="${h}" fill="${bg}"/><rect x="8" y="8" width="${w - 16}" height="${h - 16}" fill="none" stroke="${accent}" stroke-width="4"/>
-<text x="${w / 2}" y="${h / 2 + 8}" font-size="${Math.round(h / 7)}" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial Black, Arial, sans-serif">${esc(label.toLocaleUpperCase('tr'))}</text>
+${text}
 </svg>`
 }
 
