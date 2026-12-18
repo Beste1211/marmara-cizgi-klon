@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport to="#teleports">
     <Transition :name="`drawer-${side}`">
       <div v-if="open" class="drawer" :class="`drawer--${side}`" @click.self="emit('close')">
         <aside ref="panel" class="drawer__panel" role="dialog" aria-modal="true" :aria-labelledby="titleId" tabindex="-1">

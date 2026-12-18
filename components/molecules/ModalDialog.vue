@@ -34,7 +34,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport to="#teleports">
     <Transition name="modal">
       <div v-if="open" class="modal" @click.self="emit('close')">
         <div
