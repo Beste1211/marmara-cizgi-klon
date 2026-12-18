@@ -8,7 +8,13 @@ export const useCatalogStore = defineStore('catalog', () => {
   const loaded = ref(false)
   const error = ref<string | null>(null)
 
-  const rootCategories = computed(() => categories.value.filter((c) => c.parentId === null))
+  // Hedef sitedeki ana menü sırası
+  const NAV_ORDER = ['ozel-urunler', 'cizgi-roman', 'manga-ve-manhwa', 'setler']
+  const rootCategories = computed(() =>
+    categories.value
+      .filter((c) => c.parentId === null)
+      .sort((a, b) => NAV_ORDER.indexOf(a.slug) - NAV_ORDER.indexOf(b.slug)),
+  )
 
   function childrenOf(parentId: string): Category[] {
     return categories.value.filter((c) => c.parentId === parentId)
