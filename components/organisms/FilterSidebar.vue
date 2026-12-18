@@ -1,0 +1,78 @@
+<script setup lang="ts">
+// ORGANISM: listeleme filtre paneli — alt kategoriler, markalar, fiyat aralığı, etiket, stok.
+// Durum v-model (ListingFilters) ile sayfaya bağlıdır; sayfa bunu URL sorgusuna yazar.
+import type { FilterOption, ListingFilters, NavLink } from '~/types'
+
+const filters = defineModel<ListingFilters>({ required: true })
+
+withDefaults(defineProps<{ brandOptions: FilterOption[]; subcategories?: NavLink[] }>(), {
+  subcategories: () => [],
+})
+
+const TAG_OPTIONS: FilterOption[] = [
+  { label: 'Tümü', value: '' },
+  { label: 'Yeni', value: 'yeni' },
+  { label: 'İmzalı Kitap', value: 'imzali' },
+  { label: 'Kargo Sıfırlayan', value: 'kargo-bedava' },
+  { label: 'Dükkan Özel', value: 'dukkan-ozel' },
+  { label: 'Limitli', value: 'limitli' },
+]
+
+const brands = computed({
+  get: () => filters.value.brands,
+  set: (v: string[]) => (filters.value = { ...filters.value, brands: v }),
+})
+const tag = computed({
+  get: () => filters.value.tag ?? '',
+  set: (v: string) => (filters.value = { ...filters.value, tag: v || undefined }),
+})
+const inStock = computed({
+  get: () => filters.value.inStock,
+  set: (v: boolean) => (filters.value = { ...filters.value, inStock: v }),
+})
+
+function applyPrice(range: { min?: number; max?: number }): void {
+  filters.value = { ...filters.value, minPrice: range.min, maxPrice: range.max }
+}
+
+function clearAll(): void {
+  filters.value = { brands: [], inStock: false }
+}
+</script>
+
+<template>
+  <aside class="filters" aria-label="Filtreler">
+    <section v-if="subcategories.length" class="filters__section">
+      <h3 class="filters__title">KATEGORİLER</h3>
+      <ul class="filters__links">
+        <li v-for="s in subcategories" :key="s.to"><BaseLink :to="s.to">{{ s.label }}</BaseLink></li>
+      </ul>
+    </section>
+
+    <FilterGroup v-model="brands" title="Markalar" :options="brandOptions" />
+
+    <PriceRangeFilter :min="filters.minPrice" :max="filters.maxPrice" @apply="applyPrice" />
+
+    <section class="filters__section">
+      <h3 class="filters__title">ÖZELLİK</h3>
+      <div class="filters__radios" role="radiogroup" aria-label="Ürün özelliği">
+        <BaseRadio v-for="o in TAG_OPTIONS" :key="o.value" v-model="tag" name="tag" :value="o.value">{{ o.label }}</BaseRadio>
+      </div>
+    </section>
+
+    <section class="filters__section">
+      <BaseCheckbox v-model="inStock">Yalnızca stoktaki ürünler</BaseCheckbox>
+    </section>
+
+    <BaseButton variant="outline" block @click="clearAll">Filtreleri Temizle</BaseButton>
+  </aside>
+</template>
+
+<style scoped>
+.filters { display: flex; flex-direction: column; }
+.filters__section { padding: var(--space-3) 0; border-bottom: 1px solid var(--c-border); }
+.filters__title { margin: 0 0 var(--space-2); font-size: var(--fs-sm); font-weight: 800; }
+.filters__links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-sm); }
+.filters__radios { display: flex; flex-direction: column; gap: 8px; }
+.filters > :last-child { margin-top: var(--space-4); }
+</style>
