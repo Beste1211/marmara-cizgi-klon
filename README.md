@@ -74,7 +74,8 @@ Diğer komutlar: `npm run build`, `npm run generate`, `npm run typecheck`.
 
 ## Katalog API'si (Express + yerel JSON)
 `server-api/` altında kendi yazdığımız Express 5 sunucusu (json-server vb. hazır araç kullanılmadı).
-Veri `server-api/data/*.json` dosyalarındadır: **131 ürün, 15 kategori, 10 marka, 4 kampanya, 4 banner, 12 SSS**.
+Veri `server-api/data/*.json` dosyalarındadır: **131 ürün, 15 kategori, 10 marka, 4 kampanya, 4 banner, 12 SSS, 965 örnek yorum**.
+Ürünlerin `rating` ve `reviewCount` alanları örnek yorumlardan hesaplanır (her zaman tutarlı).
 Tüm ad ve metinler kurgusaldır; veri `npm run api:seed` ile sabit tohumlu üreteçten yeniden üretilebilir.
 
 Yanıt biçimi: `{ success: true, data }`, sayfalı uçlarda ek olarak `meta: { page, limit, total, totalPages }`,
@@ -99,6 +100,7 @@ hatada `{ success: false, error: { code, message } }` (400 geçersiz parametre, 
 | 15 | `/api/faq` | SSS (`?group=Kargo`) |
 | 16 | `/api/health` | Sağlık kontrolü |
 | 17 | `/api/images/:kind/:id` | Yer tutucu SVG görseller (kapak, banner, marka, kategori) |
+| 18 | `/api/products/:slug/reviews` | Ürünün örnek yorumları — **sıralama** (`sort=yeni\|puan-yuksek\|puan-dusuk`), **sayfalama** (`page`, `limit` 1–20) |
 
 Yükleme ekranlarını denemek için `.env` içine `API_DELAY_MS=800` yazılabilir.
 

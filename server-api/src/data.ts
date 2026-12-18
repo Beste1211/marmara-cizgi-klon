@@ -10,6 +10,7 @@ import type {
   FaqItem,
   HomeSection,
   Product,
+  Review,
   ShippingMethod,
 } from '../../types'
 
@@ -30,6 +31,7 @@ export const db = {
   homeSections: load<HomeSection[]>('home-sections.json'),
   shippingMethods: load<ShippingMethod[]>('shipping-methods.json'),
   faq: load<FaqItem[]>('faq.json'),
+  reviews: load<Review[]>('reviews.json'),
 }
 
 export function productsByIds(ids: string[]): Product[] {
