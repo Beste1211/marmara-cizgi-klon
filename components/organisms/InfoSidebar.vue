@@ -11,6 +11,7 @@ const LINKS: NavLink[] = [
   { label: 'Satış Sözleşmesi', to: '/satis-sozlesmesi' },
   { label: 'Kişisel Verilerin Korunması', to: '/kvkk' },
   { label: 'Kullanım Koşulları', to: '/kullanim-kosullari' },
+  { label: 'Bayi Başvuru', to: '/bayi-basvuru' },
 ]
 </script>
 

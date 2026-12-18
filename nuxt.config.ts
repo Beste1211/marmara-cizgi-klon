@@ -77,6 +77,7 @@ export default defineNuxtConfig({
     '/kullanim-kosullari': { prerender: true },
     '/teslimat-kosullari': { prerender: true },
     '/satis-sozlesmesi': { prerender: true },
+    '/bayi-basvuru': { prerender: true },
 
     // ---- CSR: kullanıcıya özel / giriş gerektirir, SEO gerekmez ----
     '/sepet': { ssr: false },
