@@ -18,6 +18,7 @@ import type {
   Product,
   ProductTag,
   ProductVariant,
+  Review,
   ShippingMethod,
 } from '../../types'
 import { slugify } from '../src/utils/slugify'
@@ -265,6 +266,53 @@ for (const name of variantSeries) {
   })
 }
 
+// ---------- Örnek ürün yorumları ----------
+// Ayrı tohumlu üreteç: ürün verisinin rastgele dizisini değiştirmez.
+// Ürünün puanı ve yorum sayısı üretilen yorumlardan hesaplanır (tutarlılık).
+let reviewSeed = 777
+function rRand(): number {
+  reviewSeed = (reviewSeed + 0x6d2b79f5) | 0
+  let t = Math.imul(reviewSeed ^ (reviewSeed >>> 15), 1 | reviewSeed)
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+}
+const rInt = (min: number, max: number): number => Math.floor(rRand() * (max - min + 1)) + min
+function rPick<T>(arr: readonly T[]): T {
+  const item = arr[Math.floor(rRand() * arr.length)]
+  if (item === undefined) throw new Error('rPick: boş dizi')
+  return item
+}
+const REVIEW_NAMES = ['Ayşe K.', 'Mert D.', 'Zeynep A.', 'Can Y.', 'Elif S.', 'Burak T.', 'Deniz Ö.', 'Ece B.', 'Kerem Ç.', 'Selin U.', 'Onur G.', 'İrem P.']
+const REVIEW_TEXT: Record<number, readonly string[]> = {
+  5: ['Baskı kalitesi harika, kağıt kalın ve renkler canlı.', 'Seriyi bitirmek için sabırsızlanıyorum, kesinlikle tavsiye ederim.', 'Paketleme çok özenliydi, kitap kusursuz geldi.', 'Çizimler muazzam, hikâye ilk sayfadan sarıyor.'],
+  4: ['Hikâye güzel, sadece çeviride birkaç küçük hata var.', 'Kargo biraz gecikti ama ürün sorunsuz.', 'Çizimler çok iyi, kapak biraz ince olabilirdi.'],
+  3: ['Ortalama bir cilt, önceki sayılar daha iyiydi.', 'Fiyatına göre idare eder.'],
+  2: ['Köşesi hafif ezik geldi, içerik fena değil.'],
+  1: ['Beklediğim gibi çıkmadı.'],
+}
+const reviews: Review[] = []
+for (const p of products) {
+  const n = Math.min(p.reviewCount, rInt(2, 14))
+  let sum = 0
+  for (let i = 0; i < n; i++) {
+    const rating = rPick([5, 5, 5, 4, 4, 4, 3, 2, 1])
+    sum += rating
+    const day = Date.UTC(2025, 0, 1) + rRand() * (Date.UTC(2026, 11, 15) - Date.UTC(2025, 0, 1))
+    reviews.push({
+      id: `r-${p.id}-${i + 1}`,
+      productId: p.id,
+      productTitle: p.title,
+      userId: `ornek-kullanici-${rInt(1, 40)}`,
+      userName: rPick(REVIEW_NAMES),
+      rating,
+      comment: rPick(REVIEW_TEXT[rating] ?? REVIEW_TEXT[5] ?? []),
+      createdAt: new Date(day).toISOString(),
+    })
+  }
+  p.reviewCount = n
+  p.rating = n > 0 ? round2(sum / n) : 0
+}
+
 // ---------- Kategori ürün sayıları (ana kategoriler alt kategorileri kapsar) ----------
 for (const c of categories) {
   const childIds = categories.filter((x) => x.parentId === c.id).map((x) => x.id)
@@ -373,11 +421,12 @@ const files: Record<string, unknown> = {
   'home-sections.json': homeSections,
   'shipping-methods.json': shippingMethods,
   'faq.json': faq,
+  'reviews.json': reviews,
 }
 for (const [name, data] of Object.entries(files)) {
   writeFileSync(join(DATA_DIR, name), JSON.stringify(data, null, 2) + '\n', 'utf8')
 }
 console.log(
   `Veri üretildi: ${products.length} ürün, ${categories.length} kategori, ${brands.length} marka, ` +
-    `${campaigns.length} kampanya, ${banners.length} banner, ${faq.length} SSS.`,
+    `${campaigns.length} kampanya, ${banners.length} banner, ${faq.length} SSS, ${reviews.length} yorum.`,
 )

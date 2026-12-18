@@ -45,8 +45,8 @@
         "stock": 20
       }
     ],
-    "rating": 4.69,
-    "reviewCount": 123
+    "rating": 3.7,
+    "reviewCount": 10
   },
   {
     "id": "p002",
@@ -72,8 +72,8 @@
     "stock": 25,
     "tags": [],
     "variants": [],
-    "rating": 4.93,
-    "reviewCount": 70
+    "rating": 4,
+    "reviewCount": 4
   },
   {
     "id": "p003",
@@ -99,8 +99,8 @@
     "stock": 0,
     "tags": [],
     "variants": [],
-    "rating": 3.84,
-    "reviewCount": 18
+    "rating": 3.5,
+    "reviewCount": 12
   },
   {
     "id": "p004",
@@ -128,8 +128,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.45,
-    "reviewCount": 137
+    "rating": 4.2,
+    "reviewCount": 10
   },
   {
     "id": "p005",
@@ -155,8 +155,8 @@
     "stock": 27,
     "tags": [],
     "variants": [],
-    "rating": 3.95,
-    "reviewCount": 77
+    "rating": 4,
+    "reviewCount": 14
   },
   {
     "id": "p006",
@@ -182,8 +182,8 @@
     "stock": 25,
     "tags": [],
     "variants": [],
-    "rating": 3.93,
-    "reviewCount": 131
+    "rating": 3.88,
+    "reviewCount": 8
   },
   {
     "id": "p007",
@@ -209,7 +209,7 @@
     "stock": 54,
     "tags": [],
     "variants": [],
-    "rating": 4.17,
+    "rating": 3.5,
     "reviewCount": 4
   },
   {
@@ -258,8 +258,8 @@
         "stock": 3
       }
     ],
-    "rating": 3.73,
-    "reviewCount": 74
+    "rating": 3.5,
+    "reviewCount": 8
   },
   {
     "id": "p009",
@@ -285,8 +285,8 @@
     "stock": 39,
     "tags": [],
     "variants": [],
-    "rating": 4.76,
-    "reviewCount": 94
+    "rating": 3.14,
+    "reviewCount": 14
   },
   {
     "id": "p010",
@@ -314,8 +314,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 3.76,
-    "reviewCount": 54
+    "rating": 3.33,
+    "reviewCount": 9
   },
   {
     "id": "p011",
@@ -341,8 +341,8 @@
     "stock": 65,
     "tags": [],
     "variants": [],
-    "rating": 4.31,
-    "reviewCount": 45
+    "rating": 2.67,
+    "reviewCount": 3
   },
   {
     "id": "p012",
@@ -390,8 +390,8 @@
         "stock": 20
       }
     ],
-    "rating": 3.72,
-    "reviewCount": 35
+    "rating": 3,
+    "reviewCount": 8
   },
   {
     "id": "p013",
@@ -439,8 +439,8 @@
         "stock": 0
       }
     ],
-    "rating": 4.36,
-    "reviewCount": 85
+    "rating": 3.89,
+    "reviewCount": 9
   },
   {
     "id": "p014",
@@ -467,7 +467,7 @@
     "tags": [],
     "variants": [],
     "rating": 4,
-    "reviewCount": 82
+    "reviewCount": 5
   },
   {
     "id": "p015",
@@ -493,8 +493,8 @@
     "stock": 6,
     "tags": [],
     "variants": [],
-    "rating": 3.57,
-    "reviewCount": 67
+    "rating": 4.33,
+    "reviewCount": 3
   },
   {
     "id": "p016",
@@ -520,8 +520,8 @@
     "stock": 6,
     "tags": [],
     "variants": [],
-    "rating": 3.95,
-    "reviewCount": 42
+    "rating": 3.4,
+    "reviewCount": 5
   },
   {
     "id": "p017",
@@ -547,8 +547,8 @@
     "stock": 73,
     "tags": [],
     "variants": [],
-    "rating": 4.84,
-    "reviewCount": 75
+    "rating": 3.2,
+    "reviewCount": 5
   },
   {
     "id": "p018",
@@ -574,8 +574,8 @@
     "stock": 23,
     "tags": [],
     "variants": [],
-    "rating": 4,
-    "reviewCount": 71
+    "rating": 4.13,
+    "reviewCount": 8
   },
   {
     "id": "p019",
@@ -601,8 +601,8 @@
     "stock": 54,
     "tags": [],
     "variants": [],
-    "rating": 4.99,
-    "reviewCount": 56
+    "rating": 2.67,
+    "reviewCount": 3
   },
   {
     "id": "p020",
@@ -650,8 +650,8 @@
         "stock": 5
       }
     ],
-    "rating": 3.55,
-    "reviewCount": 108
+    "rating": 4.6,
+    "reviewCount": 5
   },
   {
     "id": "p021",
@@ -677,7 +677,7 @@
     "stock": 33,
     "tags": [],
     "variants": [],
-    "rating": 3.9,
+    "rating": 4,
     "reviewCount": 2
   },
   {
@@ -704,8 +704,8 @@
     "stock": 78,
     "tags": [],
     "variants": [],
-    "rating": 4.69,
-    "reviewCount": 49
+    "rating": 4.5,
+    "reviewCount": 2
   },
   {
     "id": "p023",
@@ -731,8 +731,8 @@
     "stock": 15,
     "tags": [],
     "variants": [],
-    "rating": 4.7,
-    "reviewCount": 64
+    "rating": 4.29,
+    "reviewCount": 14
   },
   {
     "id": "p024",
@@ -758,8 +758,8 @@
     "stock": 71,
     "tags": [],
     "variants": [],
-    "rating": 4.66,
-    "reviewCount": 90
+    "rating": 4.33,
+    "reviewCount": 3
   },
   {
     "id": "p025",
@@ -787,8 +787,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.14,
-    "reviewCount": 103
+    "rating": 3.4,
+    "reviewCount": 10
   },
   {
     "id": "p026",
@@ -814,8 +814,8 @@
     "stock": 80,
     "tags": [],
     "variants": [],
-    "rating": 3.7,
-    "reviewCount": 27
+    "rating": 3.83,
+    "reviewCount": 6
   },
   {
     "id": "p027",
@@ -841,8 +841,8 @@
     "stock": 18,
     "tags": [],
     "variants": [],
-    "rating": 4.05,
-    "reviewCount": 30
+    "rating": 3.69,
+    "reviewCount": 13
   },
   {
     "id": "p028",
@@ -868,8 +868,8 @@
     "stock": 42,
     "tags": [],
     "variants": [],
-    "rating": 4.14,
-    "reviewCount": 140
+    "rating": 3.92,
+    "reviewCount": 12
   },
   {
     "id": "p029",
@@ -897,8 +897,8 @@
       "yeni"
     ],
     "variants": [],
-    "rating": 4.54,
-    "reviewCount": 69
+    "rating": 4,
+    "reviewCount": 10
   },
   {
     "id": "p030",
@@ -924,8 +924,8 @@
     "stock": 17,
     "tags": [],
     "variants": [],
-    "rating": 4.47,
-    "reviewCount": 45
+    "rating": 3.8,
+    "reviewCount": 5
   },
   {
     "id": "p031",
@@ -951,8 +951,8 @@
     "stock": 0,
     "tags": [],
     "variants": [],
-    "rating": 3.68,
-    "reviewCount": 15
+    "rating": 4.25,
+    "reviewCount": 4
   },
   {
     "id": "p032",
@@ -1000,8 +1000,8 @@
         "stock": 12
       }
     ],
-    "rating": 4.05,
-    "reviewCount": 53
+    "rating": 4.5,
+    "reviewCount": 2
   },
   {
     "id": "p033",
@@ -1027,8 +1027,8 @@
     "stock": 55,
     "tags": [],
     "variants": [],
-    "rating": 4.54,
-    "reviewCount": 85
+    "rating": 3.58,
+    "reviewCount": 12
   },
   {
     "id": "p034",
@@ -1054,7 +1054,7 @@
     "stock": 8,
     "tags": [],
     "variants": [],
-    "rating": 4.97,
+    "rating": 1,
     "reviewCount": 1
   },
   {
@@ -1103,8 +1103,8 @@
         "stock": 4
       }
     ],
-    "rating": 3.52,
-    "reviewCount": 91
+    "rating": 4.5,
+    "reviewCount": 8
   },
   {
     "id": "p036",
@@ -1152,8 +1152,8 @@
         "stock": 3
       }
     ],
-    "rating": 4.3,
-    "reviewCount": 137
+    "rating": 4.22,
+    "reviewCount": 9
   },
   {
     "id": "p037",
@@ -1179,8 +1179,8 @@
     "stock": 0,
     "tags": [],
     "variants": [],
-    "rating": 4.42,
-    "reviewCount": 116
+    "rating": 3.2,
+    "reviewCount": 10
   },
   {
     "id": "p038",
@@ -1208,8 +1208,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.15,
-    "reviewCount": 70
+    "rating": 3,
+    "reviewCount": 2
   },
   {
     "id": "p039",
@@ -1235,8 +1235,8 @@
     "stock": 51,
     "tags": [],
     "variants": [],
-    "rating": 3.93,
-    "reviewCount": 29
+    "rating": 4.09,
+    "reviewCount": 11
   },
   {
     "id": "p040",
@@ -1262,8 +1262,8 @@
     "stock": 14,
     "tags": [],
     "variants": [],
-    "rating": 5,
-    "reviewCount": 99
+    "rating": 4.11,
+    "reviewCount": 9
   },
   {
     "id": "p041",
@@ -1289,8 +1289,8 @@
     "stock": 29,
     "tags": [],
     "variants": [],
-    "rating": 4.6,
-    "reviewCount": 30
+    "rating": 3.5,
+    "reviewCount": 6
   },
   {
     "id": "p042",
@@ -1316,7 +1316,7 @@
     "stock": 18,
     "tags": [],
     "variants": [],
-    "rating": 4.1,
+    "rating": 5,
     "reviewCount": 2
   },
   {
@@ -1343,8 +1343,8 @@
     "stock": 41,
     "tags": [],
     "variants": [],
-    "rating": 4.9,
-    "reviewCount": 53
+    "rating": 3,
+    "reviewCount": 10
   },
   {
     "id": "p044",
@@ -1392,8 +1392,8 @@
         "stock": 13
       }
     ],
-    "rating": 4.89,
-    "reviewCount": 10
+    "rating": 3.25,
+    "reviewCount": 4
   },
   {
     "id": "p045",
@@ -1422,8 +1422,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.47,
-    "reviewCount": 132
+    "rating": 4,
+    "reviewCount": 7
   },
   {
     "id": "p046",
@@ -1449,8 +1449,8 @@
     "stock": 21,
     "tags": [],
     "variants": [],
-    "rating": 4.6,
-    "reviewCount": 85
+    "rating": 3.7,
+    "reviewCount": 10
   },
   {
     "id": "p047",
@@ -1498,8 +1498,8 @@
         "stock": 16
       }
     ],
-    "rating": 4.7,
-    "reviewCount": 9
+    "rating": 4.33,
+    "reviewCount": 3
   },
   {
     "id": "p048",
@@ -1527,8 +1527,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.77,
-    "reviewCount": 92
+    "rating": 3.2,
+    "reviewCount": 10
   },
   {
     "id": "p049",
@@ -1554,8 +1554,8 @@
     "stock": 47,
     "tags": [],
     "variants": [],
-    "rating": 4.21,
-    "reviewCount": 15
+    "rating": 3,
+    "reviewCount": 8
   },
   {
     "id": "p050",
@@ -1605,8 +1605,8 @@
         "stock": 0
       }
     ],
-    "rating": 3.94,
-    "reviewCount": 64
+    "rating": 3.92,
+    "reviewCount": 12
   },
   {
     "id": "p051",
@@ -1632,8 +1632,8 @@
     "stock": 5,
     "tags": [],
     "variants": [],
-    "rating": 3.87,
-    "reviewCount": 109
+    "rating": 3.56,
+    "reviewCount": 9
   },
   {
     "id": "p052",
@@ -1659,8 +1659,8 @@
     "stock": 30,
     "tags": [],
     "variants": [],
-    "rating": 4.49,
-    "reviewCount": 96
+    "rating": 3,
+    "reviewCount": 9
   },
   {
     "id": "p053",
@@ -1686,7 +1686,7 @@
     "stock": 36,
     "tags": [],
     "variants": [],
-    "rating": 3.83,
+    "rating": 3.44,
     "reviewCount": 9
   },
   {
@@ -1713,8 +1713,8 @@
     "stock": 59,
     "tags": [],
     "variants": [],
-    "rating": 4.33,
-    "reviewCount": 96
+    "rating": 2,
+    "reviewCount": 2
   },
   {
     "id": "p055",
@@ -1762,8 +1762,8 @@
         "stock": 0
       }
     ],
-    "rating": 4.42,
-    "reviewCount": 59
+    "rating": 3.14,
+    "reviewCount": 14
   },
   {
     "id": "p056",
@@ -1789,8 +1789,8 @@
     "stock": 9,
     "tags": [],
     "variants": [],
-    "rating": 3.69,
-    "reviewCount": 39
+    "rating": 2.5,
+    "reviewCount": 2
   },
   {
     "id": "p057",
@@ -1816,8 +1816,8 @@
     "stock": 22,
     "tags": [],
     "variants": [],
-    "rating": 3.94,
-    "reviewCount": 107
+    "rating": 4.11,
+    "reviewCount": 9
   },
   {
     "id": "p058",
@@ -1843,8 +1843,8 @@
     "stock": 22,
     "tags": [],
     "variants": [],
-    "rating": 3.93,
-    "reviewCount": 129
+    "rating": 3.25,
+    "reviewCount": 4
   },
   {
     "id": "p059",
@@ -1870,8 +1870,8 @@
     "stock": 32,
     "tags": [],
     "variants": [],
-    "rating": 4.49,
-    "reviewCount": 97
+    "rating": 3.77,
+    "reviewCount": 13
   },
   {
     "id": "p060",
@@ -1919,8 +1919,8 @@
         "stock": 15
       }
     ],
-    "rating": 4.68,
-    "reviewCount": 53
+    "rating": 3.69,
+    "reviewCount": 13
   },
   {
     "id": "p061",
@@ -1946,8 +1946,8 @@
     "stock": 50,
     "tags": [],
     "variants": [],
-    "rating": 3.7,
-    "reviewCount": 140
+    "rating": 4.2,
+    "reviewCount": 5
   },
   {
     "id": "p062",
@@ -1973,8 +1973,8 @@
     "stock": 61,
     "tags": [],
     "variants": [],
-    "rating": 4.27,
-    "reviewCount": 78
+    "rating": 3,
+    "reviewCount": 4
   },
   {
     "id": "p063",
@@ -2000,8 +2000,8 @@
     "stock": 45,
     "tags": [],
     "variants": [],
-    "rating": 4.85,
-    "reviewCount": 39
+    "rating": 4.86,
+    "reviewCount": 7
   },
   {
     "id": "p064",
@@ -2029,7 +2029,7 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.05,
+    "rating": 3.56,
     "reviewCount": 9
   },
   {
@@ -2056,8 +2056,8 @@
     "stock": 25,
     "tags": [],
     "variants": [],
-    "rating": 4.1,
-    "reviewCount": 136
+    "rating": 4.25,
+    "reviewCount": 8
   },
   {
     "id": "p066",
@@ -2083,8 +2083,8 @@
     "stock": 46,
     "tags": [],
     "variants": [],
-    "rating": 4.6,
-    "reviewCount": 29
+    "rating": 3.92,
+    "reviewCount": 13
   },
   {
     "id": "p067",
@@ -2110,8 +2110,8 @@
     "stock": 48,
     "tags": [],
     "variants": [],
-    "rating": 4.54,
-    "reviewCount": 125
+    "rating": 4.57,
+    "reviewCount": 7
   },
   {
     "id": "p068",
@@ -2137,8 +2137,8 @@
     "stock": 5,
     "tags": [],
     "variants": [],
-    "rating": 4.76,
-    "reviewCount": 129
+    "rating": 4,
+    "reviewCount": 2
   },
   {
     "id": "p069",
@@ -2186,8 +2186,8 @@
         "stock": 20
       }
     ],
-    "rating": 4.13,
-    "reviewCount": 139
+    "rating": 3,
+    "reviewCount": 4
   },
   {
     "id": "p070",
@@ -2237,8 +2237,8 @@
         "stock": 19
       }
     ],
-    "rating": 3.73,
-    "reviewCount": 44
+    "rating": 4.44,
+    "reviewCount": 9
   },
   {
     "id": "p071",
@@ -2264,8 +2264,8 @@
     "stock": 23,
     "tags": [],
     "variants": [],
-    "rating": 3.63,
-    "reviewCount": 88
+    "rating": 3.3,
+    "reviewCount": 10
   },
   {
     "id": "p072",
@@ -2294,8 +2294,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.06,
-    "reviewCount": 119
+    "rating": 3.44,
+    "reviewCount": 9
   },
   {
     "id": "p073",
@@ -2323,8 +2323,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.38,
-    "reviewCount": 80
+    "rating": 3.33,
+    "reviewCount": 12
   },
   {
     "id": "p074",
@@ -2350,8 +2350,8 @@
     "stock": 25,
     "tags": [],
     "variants": [],
-    "rating": 3.99,
-    "reviewCount": 106
+    "rating": 3.11,
+    "reviewCount": 9
   },
   {
     "id": "p075",
@@ -2399,8 +2399,8 @@
         "stock": 3
       }
     ],
-    "rating": 4.51,
-    "reviewCount": 67
+    "rating": 3.33,
+    "reviewCount": 3
   },
   {
     "id": "p076",
@@ -2448,8 +2448,8 @@
         "stock": 16
       }
     ],
-    "rating": 3.78,
-    "reviewCount": 125
+    "rating": 4.08,
+    "reviewCount": 12
   },
   {
     "id": "p077",
@@ -2477,7 +2477,7 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 3.86,
+    "rating": 3.57,
     "reviewCount": 7
   },
   {
@@ -2526,8 +2526,8 @@
         "stock": 16
       }
     ],
-    "rating": 3.68,
-    "reviewCount": 27
+    "rating": 3.4,
+    "reviewCount": 10
   },
   {
     "id": "p079",
@@ -2577,8 +2577,8 @@
         "stock": 19
       }
     ],
-    "rating": 3.75,
-    "reviewCount": 32
+    "rating": 4,
+    "reviewCount": 5
   },
   {
     "id": "p080",
@@ -2606,8 +2606,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.8,
-    "reviewCount": 72
+    "rating": 3.71,
+    "reviewCount": 7
   },
   {
     "id": "p081",
@@ -2655,8 +2655,8 @@
         "stock": 19
       }
     ],
-    "rating": 4.49,
-    "reviewCount": 83
+    "rating": 3.73,
+    "reviewCount": 11
   },
   {
     "id": "p082",
@@ -2682,8 +2682,8 @@
     "stock": 78,
     "tags": [],
     "variants": [],
-    "rating": 3.76,
-    "reviewCount": 102
+    "rating": 3.67,
+    "reviewCount": 3
   },
   {
     "id": "p083",
@@ -2709,8 +2709,8 @@
     "stock": 63,
     "tags": [],
     "variants": [],
-    "rating": 4.98,
-    "reviewCount": 93
+    "rating": 2.83,
+    "reviewCount": 6
   },
   {
     "id": "p084",
@@ -2736,8 +2736,8 @@
     "stock": 32,
     "tags": [],
     "variants": [],
-    "rating": 4.66,
-    "reviewCount": 62
+    "rating": 4.33,
+    "reviewCount": 3
   },
   {
     "id": "p085",
@@ -2765,8 +2765,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.76,
-    "reviewCount": 37
+    "rating": 4.17,
+    "reviewCount": 6
   },
   {
     "id": "p086",
@@ -2814,8 +2814,8 @@
         "stock": 13
       }
     ],
-    "rating": 4.01,
-    "reviewCount": 98
+    "rating": 3.2,
+    "reviewCount": 5
   },
   {
     "id": "p087",
@@ -2841,8 +2841,8 @@
     "stock": 75,
     "tags": [],
     "variants": [],
-    "rating": 4,
-    "reviewCount": 48
+    "rating": 2.75,
+    "reviewCount": 12
   },
   {
     "id": "p088",
@@ -2868,8 +2868,8 @@
     "stock": 0,
     "tags": [],
     "variants": [],
-    "rating": 4.57,
-    "reviewCount": 98
+    "rating": 4,
+    "reviewCount": 3
   },
   {
     "id": "p089",
@@ -2895,8 +2895,8 @@
     "stock": 45,
     "tags": [],
     "variants": [],
-    "rating": 4.3,
-    "reviewCount": 36
+    "rating": 3.57,
+    "reviewCount": 14
   },
   {
     "id": "p090",
@@ -2922,8 +2922,8 @@
     "stock": 24,
     "tags": [],
     "variants": [],
-    "rating": 3.78,
-    "reviewCount": 67
+    "rating": 3.5,
+    "reviewCount": 2
   },
   {
     "id": "p091",
@@ -2971,8 +2971,8 @@
         "stock": 15
       }
     ],
-    "rating": 4.02,
-    "reviewCount": 22
+    "rating": 4,
+    "reviewCount": 4
   },
   {
     "id": "p092",
@@ -2998,8 +2998,8 @@
     "stock": 23,
     "tags": [],
     "variants": [],
-    "rating": 4.68,
-    "reviewCount": 126
+    "rating": 3.75,
+    "reviewCount": 8
   },
   {
     "id": "p093",
@@ -3027,8 +3027,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 3.95,
-    "reviewCount": 75
+    "rating": 3.7,
+    "reviewCount": 10
   },
   {
     "id": "p094",
@@ -3054,8 +3054,8 @@
     "stock": 0,
     "tags": [],
     "variants": [],
-    "rating": 3.58,
-    "reviewCount": 130
+    "rating": 3.5,
+    "reviewCount": 6
   },
   {
     "id": "p095",
@@ -3081,8 +3081,8 @@
     "stock": 72,
     "tags": [],
     "variants": [],
-    "rating": 4.81,
-    "reviewCount": 8
+    "rating": 4.33,
+    "reviewCount": 3
   },
   {
     "id": "p096",
@@ -3108,8 +3108,8 @@
     "stock": 15,
     "tags": [],
     "variants": [],
-    "rating": 3.63,
-    "reviewCount": 41
+    "rating": 4.67,
+    "reviewCount": 6
   },
   {
     "id": "p097",
@@ -3135,8 +3135,8 @@
     "stock": 43,
     "tags": [],
     "variants": [],
-    "rating": 4.97,
-    "reviewCount": 52
+    "rating": 3.44,
+    "reviewCount": 9
   },
   {
     "id": "p098",
@@ -3184,8 +3184,8 @@
         "stock": 8
       }
     ],
-    "rating": 4.56,
-    "reviewCount": 128
+    "rating": 3.86,
+    "reviewCount": 7
   },
   {
     "id": "p099",
@@ -3211,8 +3211,8 @@
     "stock": 33,
     "tags": [],
     "variants": [],
-    "rating": 3.87,
-    "reviewCount": 40
+    "rating": 4.33,
+    "reviewCount": 3
   },
   {
     "id": "p100",
@@ -3238,8 +3238,8 @@
     "stock": 40,
     "tags": [],
     "variants": [],
-    "rating": 3.66,
-    "reviewCount": 120
+    "rating": 4,
+    "reviewCount": 6
   },
   {
     "id": "p101",
@@ -3267,8 +3267,8 @@
       "kargo-bedava"
     ],
     "variants": [],
-    "rating": 4.07,
-    "reviewCount": 138
+    "rating": 5,
+    "reviewCount": 2
   },
   {
     "id": "p102",
@@ -3294,8 +3294,8 @@
     "stock": 0,
     "tags": [],
     "variants": [],
-    "rating": 3.67,
-    "reviewCount": 115
+    "rating": 4.5,
+    "reviewCount": 4
   },
   {
     "id": "p103",
@@ -3321,8 +3321,8 @@
     "stock": 47,
     "tags": [],
     "variants": [],
-    "rating": 4.13,
-    "reviewCount": 139
+    "rating": 3.17,
+    "reviewCount": 12
   },
   {
     "id": "p104",
@@ -3370,8 +3370,8 @@
         "stock": 7
       }
     ],
-    "rating": 3.69,
-    "reviewCount": 93
+    "rating": 3.43,
+    "reviewCount": 7
   },
   {
     "id": "p105",
@@ -3397,8 +3397,8 @@
     "stock": 45,
     "tags": [],
     "variants": [],
-    "rating": 4.87,
-    "reviewCount": 103
+    "rating": 3.14,
+    "reviewCount": 7
   },
   {
     "id": "p106",
@@ -3446,8 +3446,8 @@
         "stock": 14
       }
     ],
-    "rating": 3.78,
-    "reviewCount": 44
+    "rating": 4.33,
+    "reviewCount": 6
   },
   {
     "id": "p107",
@@ -3473,8 +3473,8 @@
     "stock": 68,
     "tags": [],
     "variants": [],
-    "rating": 3.77,
-    "reviewCount": 58
+    "rating": 3.33,
+    "reviewCount": 9
   },
   {
     "id": "p108",
@@ -3500,8 +3500,8 @@
     "stock": 5,
     "tags": [],
     "variants": [],
-    "rating": 3.89,
-    "reviewCount": 138
+    "rating": 3.83,
+    "reviewCount": 6
   },
   {
     "id": "p109",
@@ -3527,8 +3527,8 @@
     "stock": 0,
     "tags": [],
     "variants": [],
-    "rating": 4.94,
-    "reviewCount": 17
+    "rating": 4.33,
+    "reviewCount": 3
   },
   {
     "id": "p110",
@@ -3554,8 +3554,8 @@
     "stock": 46,
     "tags": [],
     "variants": [],
-    "rating": 4.12,
-    "reviewCount": 99
+    "rating": 4.11,
+    "reviewCount": 9
   },
   {
     "id": "p111",
@@ -3603,8 +3603,8 @@
         "stock": 12
       }
     ],
-    "rating": 3.72,
-    "reviewCount": 16
+    "rating": 3.92,
+    "reviewCount": 12
   },
   {
     "id": "p112",
@@ -3632,8 +3632,8 @@
       "yeni"
     ],
     "variants": [],
-    "rating": 4.17,
-    "reviewCount": 125
+    "rating": 4.5,
+    "reviewCount": 2
   },
   {
     "id": "p113",
@@ -3659,8 +3659,8 @@
     "stock": 35,
     "tags": [],
     "variants": [],
-    "rating": 4.83,
-    "reviewCount": 125
+    "rating": 4.33,
+    "reviewCount": 3
   },
   {
     "id": "p114",
@@ -3686,8 +3686,8 @@
     "stock": 22,
     "tags": [],
     "variants": [],
-    "rating": 3.87,
-    "reviewCount": 53
+    "rating": 4.11,
+    "reviewCount": 9
   },
   {
     "id": "p115",
@@ -3713,8 +3713,8 @@
     "stock": 45,
     "tags": [],
     "variants": [],
-    "rating": 4.72,
-    "reviewCount": 129
+    "rating": 4,
+    "reviewCount": 10
   },
   {
     "id": "p116",
@@ -3740,8 +3740,8 @@
     "stock": 29,
     "tags": [],
     "variants": [],
-    "rating": 3.57,
-    "reviewCount": 22
+    "rating": 2.9,
+    "reviewCount": 10
   },
   {
     "id": "p117",
@@ -3767,8 +3767,8 @@
     "stock": 0,
     "tags": [],
     "variants": [],
-    "rating": 4.22,
-    "reviewCount": 92
+    "rating": 4,
+    "reviewCount": 10
   },
   {
     "id": "p118",
@@ -3794,8 +3794,8 @@
     "stock": 27,
     "tags": [],
     "variants": [],
-    "rating": 4.4,
-    "reviewCount": 85
+    "rating": 3.83,
+    "reviewCount": 12
   },
   {
     "id": "p119",
@@ -3821,7 +3821,7 @@
     "stock": 24,
     "tags": [],
     "variants": [],
-    "rating": 3.7,
+    "rating": 2.57,
     "reviewCount": 7
   },
   {
@@ -3851,8 +3851,8 @@
       "dukkan-ozel"
     ],
     "variants": [],
-    "rating": 4.29,
-    "reviewCount": 80
+    "rating": 4,
+    "reviewCount": 5
   },
   {
     "id": "p121",
@@ -3881,8 +3881,8 @@
       "dukkan-ozel"
     ],
     "variants": [],
-    "rating": 4.87,
-    "reviewCount": 81
+    "rating": 2,
+    "reviewCount": 3
   },
   {
     "id": "p122",
@@ -3911,8 +3911,8 @@
       "dukkan-ozel"
     ],
     "variants": [],
-    "rating": 3.66,
-    "reviewCount": 81
+    "rating": 4,
+    "reviewCount": 11
   },
   {
     "id": "p123",
@@ -3941,8 +3941,8 @@
       "dukkan-ozel"
     ],
     "variants": [],
-    "rating": 4.94,
-    "reviewCount": 128
+    "rating": 3.79,
+    "reviewCount": 14
   },
   {
     "id": "p124",
@@ -3971,8 +3971,8 @@
       "dukkan-ozel"
     ],
     "variants": [],
-    "rating": 3.85,
-    "reviewCount": 131
+    "rating": 3.46,
+    "reviewCount": 13
   },
   {
     "id": "p125",
@@ -4001,8 +4001,8 @@
       "dukkan-ozel"
     ],
     "variants": [],
-    "rating": 4.57,
-    "reviewCount": 92
+    "rating": 3.5,
+    "reviewCount": 10
   },
   {
     "id": "p126",
@@ -4031,8 +4031,8 @@
       "limitli"
     ],
     "variants": [],
-    "rating": 4.17,
-    "reviewCount": 123
+    "rating": 3.73,
+    "reviewCount": 11
   },
   {
     "id": "p127",
@@ -4061,8 +4061,8 @@
       "limitli"
     ],
     "variants": [],
-    "rating": 4.9,
-    "reviewCount": 8
+    "rating": 4.2,
+    "reviewCount": 5
   },
   {
     "id": "p128",
@@ -4091,8 +4091,8 @@
       "limitli"
     ],
     "variants": [],
-    "rating": 4.58,
-    "reviewCount": 58
+    "rating": 3.78,
+    "reviewCount": 9
   },
   {
     "id": "p129",
@@ -4121,8 +4121,8 @@
       "limitli"
     ],
     "variants": [],
-    "rating": 4,
-    "reviewCount": 15
+    "rating": 4.27,
+    "reviewCount": 11
   },
   {
     "id": "p130",
@@ -4151,8 +4151,8 @@
       "limitli"
     ],
     "variants": [],
-    "rating": 4.08,
-    "reviewCount": 106
+    "rating": 2.25,
+    "reviewCount": 4
   },
   {
     "id": "p131",
@@ -4181,7 +4181,7 @@
       "limitli"
     ],
     "variants": [],
-    "rating": 4.14,
-    "reviewCount": 59
+    "rating": 5,
+    "reviewCount": 2
   }
 ]
