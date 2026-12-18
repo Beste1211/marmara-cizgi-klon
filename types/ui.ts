@@ -46,6 +46,15 @@ export interface FilterOption {
   count?: number
 }
 
+/** Listeleme sayfalarındaki filtre durumu (URL sorgusuyla eşlenir) */
+export interface ListingFilters {
+  brands: string[] // marka slug'ları
+  minPrice?: number
+  maxPrice?: number
+  tag?: string
+  inStock: boolean
+}
+
 export interface NavLink {
   label: string
   to: string
