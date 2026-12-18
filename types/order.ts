@@ -1,0 +1,67 @@
+// Sepet ve sipariş tipleri. Ödeme ve kargo SİMÜLE edilir (gerçek entegrasyon yok).
+import type { Address } from './user'
+
+/** Firestore: carts/{uid} -> items[] */
+export interface CartItem {
+  productId: string
+  slug: string
+  title: string
+  image: string
+  unitPrice: number
+  oldPrice: number | null
+  quantity: number
+  variantId: string | null
+  variantName: string | null
+  maxStock: number
+}
+
+export interface CartTotals {
+  subtotal: number
+  discount: number
+  shipping: number
+  total: number
+}
+
+export type ShippingMethodId = 'standart' | 'hizli' | 'magazadan-teslim'
+
+export interface ShippingMethod {
+  id: ShippingMethodId
+  name: string
+  description: string
+  price: number
+  estimatedDays: string
+}
+
+export type PaymentMethod = 'kredi-karti' | 'havale' | 'kapida-odeme'
+
+/** Ödeme formu (simülasyon) — kart verisi hiçbir yere kaydedilmez */
+export interface PaymentForm {
+  method: PaymentMethod
+  cardHolder: string
+  cardNumber: string
+  expiry: string // AA/YY
+  cvc: string
+  installments: number
+  acceptAgreement: boolean
+}
+
+export type OrderStatus = 'hazirlaniyor' | 'kargoda' | 'teslim-edildi' | 'iptal'
+
+/** Firestore: orders/{id} */
+export interface Order {
+  id: string
+  orderNumber: string
+  userId: string
+  items: CartItem[]
+  totals: CartTotals
+  shippingAddress: Address
+  billingAddress: Address
+  shippingMethod: ShippingMethodId
+  paymentMethod: PaymentMethod
+  status: OrderStatus
+  trackingCode: string | null
+  createdAt: string
+}
+
+/** Ödeme sihirbazının adımları */
+export type CheckoutStep = 'adres' | 'kargo' | 'odeme'
