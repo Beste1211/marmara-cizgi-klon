@@ -103,20 +103,20 @@ export async function useProductListing(options: ProductListingOptions) {
     filters.value = { brands: [], inStock: false }
   }
 
-  /** API'ye gidecek sorgu (sabit filtre + URL filtreleri) */
+  /**
+   * API'ye gidecek sorgu. Sayfanın sabit filtresi (fixed) URL filtrelerinden SONRA yazılır ve her zaman kazanır:
+   * aksi halde marka sayfasında URL'de marka seçilmemişken `brand: undefined` sabit markayı silip tüm ürünleri getirir.
+   */
   const apiQuery = computed<QueryParams>(() => {
     const f = filters.value
-    return {
-      ...options.fixed?.(),
+    const fromUrl: QueryParams = {
       brand: f.brands.length ? f.brands.join(',') : undefined,
       minPrice: f.minPrice,
       maxPrice: f.maxPrice,
-      tag: f.tag ?? options.fixed?.().tag,
+      tag: f.tag,
       inStock: f.inStock || undefined,
-      sort: sort.value,
-      page: page.value,
-      limit: options.limit ?? 24,
     }
+    return { ...fromUrl, ...options.fixed?.(), sort: sort.value, page: page.value, limit: options.limit ?? 24 }
   })
 
   const empty: PaginatedResponse<Product> = {
