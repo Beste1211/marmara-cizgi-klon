@@ -13,6 +13,18 @@ export interface CartItem {
   variantId: string | null
   variantName: string | null
   maxStock: number
+  freeShipping: boolean // "Kargo Sıfırlayan Ürün" etiketi
+}
+
+/** Firestore: favorites/{uid} -> items[] (liste sayfası için ürün özeti saklanır) */
+export interface FavoriteItem {
+  productId: string
+  slug: string
+  title: string
+  image: string
+  price: number
+  oldPrice: number | null
+  addedAt: string
 }
 
 export interface CartTotals {
