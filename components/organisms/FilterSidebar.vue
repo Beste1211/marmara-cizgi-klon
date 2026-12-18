@@ -5,9 +5,14 @@ import type { FilterOption, ListingFilters, NavLink } from '~/types'
 
 const filters = defineModel<ListingFilters>({ required: true })
 
-withDefaults(defineProps<{ brandOptions: FilterOption[]; subcategories?: NavLink[] }>(), {
-  subcategories: () => [],
-})
+// hide: sayfanın sabitlediği filtreyi gizler (ör. marka sayfasında "Markalar", yeni ürünlerde "Özellik")
+withDefaults(
+  defineProps<{ brandOptions: FilterOption[]; subcategories?: NavLink[]; hide?: Array<'brands' | 'tag'> }>(),
+  { subcategories: () => [], hide: () => [] },
+)
+
+// Panel sayfada iki kez bulunabilir (masaüstü kenar çubuğu + mobil çekmece): radyo grubu adları çakışmasın
+const tagGroupName = `tag-${useId()}`
 
 const TAG_OPTIONS: FilterOption[] = [
   { label: 'Tümü', value: '' },
@@ -49,14 +54,14 @@ function clearAll(): void {
       </ul>
     </section>
 
-    <FilterGroup v-model="brands" title="Markalar" :options="brandOptions" />
+    <FilterGroup v-if="!hide.includes('brands') && brandOptions.length" v-model="brands" title="Markalar" :options="brandOptions" />
 
     <PriceRangeFilter :min="filters.minPrice" :max="filters.maxPrice" @apply="applyPrice" />
 
-    <section class="filters__section">
+    <section v-if="!hide.includes('tag')" class="filters__section">
       <h3 class="filters__title">ÖZELLİK</h3>
       <div class="filters__radios" role="radiogroup" aria-label="Ürün özelliği">
-        <BaseRadio v-for="o in TAG_OPTIONS" :key="o.value" v-model="tag" name="tag" :value="o.value">{{ o.label }}</BaseRadio>
+        <BaseRadio v-for="o in TAG_OPTIONS" :key="o.value" v-model="tag" :name="tagGroupName" :value="o.value">{{ o.label }}</BaseRadio>
       </div>
     </section>
 
