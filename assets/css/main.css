@@ -86,6 +86,20 @@ button {
   padding: 0 var(--space-4);
 }
 
+/* Klavye kullanıcıları için "İçeriğe geç" bağlantısı */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 999;
+  padding: 8px 16px;
+  background: var(--c-black);
+  color: #fff;
+}
+.skip-link:focus {
+  left: 8px;
+}
+
 /* Modal/çekmece açıkken arka plan kaymasın */
 body.no-scroll {
   overflow: hidden;

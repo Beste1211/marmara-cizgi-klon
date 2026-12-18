@@ -1,9 +1,34 @@
 <script setup lang="ts">
-// Kök bileşen: layout + sayfa. Global modal/çekmece/toast katmanları 3. adımda eklenecek.
+// Kök bileşen: layout + sayfa + her sayfada erişilebilen global pencereler
+// (mini sepet, mobil menü, giriş modalı, hızlı önizleme, bildirimler).
+const catalog = useCatalogStore()
+const cart = useCartStore()
+const favorites = useFavoritesStore()
+
+// Menü için kategoriler/markalar: SSR sırasında bir kez çekilir, istemciye payload ile aktarılır.
+await callOnce('catalog-base', () => catalog.fetchBase())
+
+// localStorage yalnızca hidrasyon tamamlandıktan sonra okunur (SSR/istemci HTML'i aynı kalsın).
+onMounted(() => {
+  cart.restore()
+  favorites.restore()
+})
+
+useSeoMeta({
+  ogSiteName: 'Marmara Çizgi Dükkan (Klon)',
+  ogType: 'website',
+  ogLocale: 'tr_TR',
+})
 </script>
 
 <template>
+  <NuxtLoadingIndicator color="#19d3c5" />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <MiniCart />
+  <MobileMenu />
+  <LoginModal />
+  <QuickViewModal />
+  <ToastContainer />
 </template>
