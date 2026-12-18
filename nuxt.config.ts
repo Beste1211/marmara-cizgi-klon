@@ -59,6 +59,7 @@ export default defineNuxtConfig({
     // ---- SSR: SEO gerekir, içerik sık değişir ----
     '/': { ssr: true },
     '/kategori/**': { ssr: true },
+    '/kategoriler': { ssr: true },
     '/urun/**': { ssr: true },
     '/arama': { ssr: true },
     '/marka/**': { ssr: true },
