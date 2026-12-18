@@ -68,3 +68,19 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Çıktı:** 18 organism, 5 layout (default, auth, checkout, account, info), global pencereler `app.vue`'da. Ana sayfa SSR ile `/banners` ve `/home` verisini çekiyor; yükleniyor/hata/boş durumları var.
 - **Değerlendirme:** Tarayıcıda masaüstü (1366px) ve mobil (375px) denendi: sepete ekleme → toast → mini sepet, Hızlı Gör modalı (varyant + adet), mobil menü akordeonu, giriş formu doğrulama mesajları, Türkçe karakter duyarsız arama önerileri çalışıyor. Konsolda hata ve hidrasyon uyarısı yok.
 - **Düzeltme:** (1) Teleport hedefi `body` idi; Nuxt 3 SSR'de yalnızca `#teleports` desteklendiği için değiştirildi. (2) Mobil banner başlığı taşıyordu; SVG üreticisine satır kaydırma eklendi. (3) Kapaktaki marka bandı ürün rozetlerinin altında kalıyordu; banda alta taşındı. (4) Menü sırası header ve mobil menüde farklıydı; sıralama catalog store'a alındı. (5) Görsel önbelleği geliştirmede eski görselleri gösterdiği için `no-cache` yapıldı (üretimde 1 gün).
+
+## #8 — Ürün yorumları uç noktası
+- **Tarih:** 2026-12-18
+- **Araç:** Claude Code (Claude Opus 5.5)
+- **İstem:** "Ürün detayındaki Yorumlar sekmesi için API'den gerçek örnek veri gelsin."
+- **Çıktı:** Veri üretecine yorum üretimi, `GET /api/products/:slug/reviews` (sıralama + sayfalama, 400/404 hataları). 965 örnek yorum.
+- **Değerlendirme:** Yorumlar ana üreteçle üretilseydi rastgele sayı dizisi kayacak ve tüm ürünlerin fiyat/tarih/stok verisi değişecekti. Ayrı tohumlu üreteç kullanıldı; script ile "puan ve yorum sayısı dışında değişen ürün: 0" doğrulandı. Ürünün `rating`/`reviewCount` alanları artık yorumlardan hesaplanıyor (önceden rastgeleydi ve yorum listesiyle tutarsız olurdu).
+- **Düzeltme:** — (8 API isteği testi: 200 ×4, 404 ×1, 400 ×3; hepsi beklendiği gibi)
+
+## #9 — Listeleme altyapısı ve kategori sayfaları
+- **Tarih:** 2026-12-18
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **İstem:** "Kategori sayfalarında filtreleme, sıralama ve sayfalama gerçekten çalışmalı; hedef sitedeki 3'lü/4'lü görünüm ve filtre paneli olsun."
+- **Çıktı:** `useProductListing` composable (URL sorgusu ↔ filtre/sıralama/sayfa ↔ `useAsyncData`), `ProductListing` organism, `GridToggle` ve `TileCard` molecule'leri, `/kategori/[slug]` ve `/kategoriler` sayfaları.
+- **Değerlendirme (tarayıcıda, sonuçlar API ile karşılaştırılarak):** marka filtresi 11 = API 11; fiyat 300–400 → 4 = API 4; fiyat artan sıralama gerçekten artan; 2. sayfa API ile birebir aynı ve 1. sayfayla çakışmıyor; geri tuşu önceki filtreye dönüyor; URL ile doğrudan açılış (SSR) filtreleri koruyor; imkânsız filtrede boş durum + "Filtreleri Temizle"; olmayan kategori HTTP 404; mobilde filtre çekmecesi "Sonuçları Göster (64)" = API 64. Hidrasyon uyarısı yok.
+- **Düzeltme:** (1) Filtre paneli sayfada iki kez (kenar çubuğu + mobil çekmece) bulunduğu için iki radyo grubu aynı `name="tag"` değerini paylaşıyor ve tarayıcı bunları tek grup sayıyordu; `useId` ile benzersiz ad verildi. (2) Kategori yer tutucu görsellerinde uzun adlar taşıyordu; SVG üretecine satır kaydırma ve otomatik küçültme eklendi. (3) Hata mesajı çıkarılırken yanlış nesne (`error.data`) veriliyordu; bu yüzden API'nin kendi hata mesajı yerine her zaman genel mesaj görünecekti; düzeltildi.
