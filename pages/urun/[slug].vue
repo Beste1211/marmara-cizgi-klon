@@ -18,6 +18,10 @@ const {
 
 if (productError.value?.statusCode === 404) {
   throw createError({ statusCode: 404, statusMessage: 'Ürün bulunamadı', fatal: true })
+} else if (productError.value && import.meta.server) {
+  // API'ye ulaşılamadı: sayfa hata kutusunu gösterir; arama motorları bunu geçici hata (503) olarak görsün
+  const event = useRequestEvent()
+  if (event) setResponseStatus(event, 503)
 }
 
 const [related, reviews] = await Promise.all([
@@ -26,6 +30,11 @@ const [related, reviews] = await Promise.all([
     api.getPage<Review>(`/products/${slug}/reviews`, { sort: 'yeni', page: 1, limit: 5 }),
   ),
 ])
+
+/** "Tekrar Dene": ürünle birlikte ilk yüklemede düşmüş olabilecek her şeyi yeniden çeker */
+async function retryAll(): Promise<void> {
+  await Promise.all([refreshProduct(), related.refresh(), reviews.refresh(), catalog.fetchBase()])
+}
 
 const brand = computed(() => (product.value ? (catalog.brandById(product.value.brandId) ?? null) : null))
 const category = computed(() => (product.value ? catalog.categoryById(product.value.categoryId) : undefined))
@@ -116,7 +125,7 @@ useHead({
     <ErrorState
       v-if="productError"
       message="Ürün yüklenemedi. Katalog API'si çalışıyor mu? (npm run api)"
-      @retry="refreshProduct()"
+      @retry="retryAll()"
     />
     <template v-else-if="product">
       <Breadcrumb :items="breadcrumb" />

@@ -44,6 +44,17 @@ async function load(p: number): Promise<void> {
 
 watch(sort, () => load(1))
 
+// Sayfa ilk yorumları yeniden çektiyse (ör. "Tekrar Dene") onları kullan
+watch(
+  () => props.initial,
+  (v) => {
+    if (!v) return
+    page.value = v
+    sort.value = 'yeni'
+    error.value = null
+  },
+)
+
 function writeReview(): void {
   if (!auth.isLoggedIn) ui.openModal('login')
 }

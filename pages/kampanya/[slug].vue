@@ -16,6 +16,10 @@ const {
 
 if (campaignError.value?.statusCode === 404) {
   throw createError({ statusCode: 404, statusMessage: 'Kampanya bulunamadı', fatal: true })
+} else if (campaignError.value && import.meta.server) {
+  // API'ye ulaşılamadı: sayfa hata kutusunu gösterir; arama motorları bunu geçici hata (503) olarak görsün
+  const event = useRequestEvent()
+  if (event) setResponseStatus(event, 503)
 }
 
 const listing = await useProductListing({ key: `kampanya-urunler-${slug}`, fixed: () => ({ campaign: slug }), defaultSort: 'indirim' })

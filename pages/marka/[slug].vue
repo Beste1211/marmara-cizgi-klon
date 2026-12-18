@@ -14,6 +14,10 @@ const { data: brand, error: brandError, refresh: refreshBrand } = await useAsync
 
 if (brandError.value?.statusCode === 404) {
   throw createError({ statusCode: 404, statusMessage: 'Marka bulunamadı', fatal: true })
+} else if (brandError.value && import.meta.server) {
+  // API'ye ulaşılamadı: sayfa hata kutusunu gösterir; arama motorları bunu geçici hata (503) olarak görsün
+  const event = useRequestEvent()
+  if (event) setResponseStatus(event, 503)
 }
 
 const listing = await useProductListing({ key: `marka-urunler-${slug}`, fixed: () => ({ brand: slug }) })

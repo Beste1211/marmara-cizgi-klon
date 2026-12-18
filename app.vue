@@ -12,6 +12,8 @@ await callOnce('catalog-base', () => catalog.fetchBase())
 onMounted(() => {
   cart.restore()
   favorites.restore()
+  // SSR sırasında API'ye ulaşılamadıysa menü verisini istemcide bir kez daha dene
+  if (!catalog.loaded) catalog.fetchBase()
 })
 
 useSeoMeta({

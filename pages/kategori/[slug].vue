@@ -17,6 +17,10 @@ const {
 // Olmayan kategori: gerçek 404 (SSR'de HTTP 404 döner, error.vue gösterilir)
 if (detailError.value?.statusCode === 404) {
   throw createError({ statusCode: 404, statusMessage: 'Kategori bulunamadı', fatal: true })
+} else if (detailError.value && import.meta.server) {
+  // API'ye ulaşılamadı: sayfa hata kutusunu gösterir; arama motorları bunu geçici hata (503) olarak görsün
+  const event = useRequestEvent()
+  if (event) setResponseStatus(event, 503)
 }
 
 const listing = await useProductListing({ key: `kategori-urunler-${slug}`, fixed: () => ({ category: slug }) })
