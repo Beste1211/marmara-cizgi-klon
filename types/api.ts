@@ -41,6 +41,7 @@ export interface ProductQuery {
   sort?: SortOption
   category?: string // kategori slug
   brand?: string // marka slug (virgülle çoklu)
+  campaign?: string // kampanya slug
   minPrice?: number
   maxPrice?: number
   tag?: string

@@ -85,6 +85,28 @@ export interface HomeSection {
   productIds: string[]
 }
 
+/** GET /api/categories/:slug — kategori + üst ve alt kategoriler (breadcrumb ve yan menü için) */
+export interface CategoryDetail {
+  category: Category
+  parent: Category | null
+  children: Category[]
+}
+
+/** SSS sayfası maddeleri */
+export interface FaqItem {
+  id: string
+  group: string // "Sipariş", "Kargo", "İade" ...
+  question: string
+  answer: string
+}
+
+/** Ana sayfa vitrini: şerit + ürünleri birlikte (GET /api/home) */
+export interface HomeSectionWithProducts {
+  id: string
+  title: string
+  products: Product[]
+}
+
 /** Arama kutusu öneri listesi */
 export interface SearchSuggestion {
   type: 'product' | 'category' | 'brand'
