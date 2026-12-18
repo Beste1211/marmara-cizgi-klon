@@ -28,3 +28,19 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Çıktı:** `package.json`, `nuxt.config.ts` (routeRules ile render dağılımı, runtimeConfig), `tsconfig.json` (strict), `types/` (25+ tip/arayüz), Atomic Design klasörleri, `AGENTS.md`, `.env.example`, `README.md` taslağı.
 - **Değerlendirme:** `npm install` en güncel TypeScript'i (7.x) kurdu; `vue-tsc` 2.x ile uyumluluk riski olduğu için sürüm kontrol edildi.
 - **Düzeltme:** TypeScript `~5.9` sürümüne sabitlendi. Nuxt sürümü PDF gereği `^3` olarak sabitlendi (Nuxt 4 kurulmadı).
+
+## #3 — Örnek katalog verisi üreteci
+- **Tarih:** 2026-12-18
+- **Araç:** Claude Code (Claude Opus 5.5)
+- **İstem:** "En az 100 ürün, 10 kategori, 8 marka; hedef sitenin metinlerini kopyalamadan kurgusal örnek veri üret."
+- **Çıktı:** `server-api/scripts/generate-data.ts` — sabit tohumlu (mulberry32) üreteç; 22 kurgusal seri, kutulu setler, imzalı ve varyant ürünler. Sonuç: 131 ürün, 15 kategori, 10 marka, 4 kampanya, 4 banner, 12 SSS.
+- **Değerlendirme:** Veriyi elle yazmak yerine üreteç kullanmak, veriyi tekrar üretilebilir ve savunmada açıklanabilir kılıyor. Hedef sitedeki gerçek ürün adları (lisanslı seriler) bilerek kullanılmadı.
+- **Düzeltme:** `a ?? b < c ? x : y` ifadesinde operatör önceliği okunaksızdı; ayrı bir değişkene bölündü.
+
+## #4 — Express katalog API'si
+- **Tarih:** 2026-12-18
+- **Araç:** Claude Code (Claude Opus 5.5)
+- **İstem:** "Express ile en az 12 GET ucu; en az 2 uçta filtre/sıralama/sayfalama; tutarlı hata kodları; CORS; tipli yanıtlar."
+- **Çıktı:** `server-api/src/` — 16 JSON ucu + yer tutucu SVG görsel ucu; `/products` ve `/search` filtre/sıralama/sayfalama destekliyor; `ApiResponse<T>` / `PaginatedResponse<T>` / `ApiError` zarfları; `HttpError` + merkezi hata yakalayıcı.
+- **Değerlendirme:** 25 istek elle test edildi (geçerli istekler 200; geçersiz sıralama ve sayfa 400; olmayan ürün, kategori ve uç 404). CORS başlığı doğrulandı. `tsc` strict hatasız.
+- **Düzeltme:** `NodeNext` modül çözümü, `types/` içindeki uzantısız importlarla çakıştı; sunucu tsconfig'i `Bundler` çözümüne alındı. Express 5 rota sözdiziminde `:id.svg` gibi kalıplardan kaçınıldı, `/images/:kind/:id` kullanıldı.

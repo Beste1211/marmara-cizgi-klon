@@ -61,6 +61,36 @@ Diğer komutlar: `npm run build`, `npm run generate`, `npm run typecheck`.
 | `/hesabim/*` | CSR | Giriş gerektirir |
 | `/giris`, `/kayit`, `/sifre-sifirlama`, `/siparis-takip` | CSR | Firebase Auth istemci tarafında; SEO gerekmez |
 
+## Katalog API'si (Express + yerel JSON)
+`server-api/` altında kendi yazdığımız Express 5 sunucusu (json-server vb. hazır araç kullanılmadı).
+Veri `server-api/data/*.json` dosyalarındadır: **131 ürün, 15 kategori, 10 marka, 4 kampanya, 4 banner, 12 SSS**.
+Tüm ad ve metinler kurgusaldır; veri `npm run api:seed` ile sabit tohumlu üreteçten yeniden üretilebilir.
+
+Yanıt biçimi: `{ success: true, data }`, sayfalı uçlarda ek olarak `meta: { page, limit, total, totalPages }`,
+hatada `{ success: false, error: { code, message } }` (400 geçersiz parametre, 404 bulunamadı, 500 sunucu hatası).
+
+| # | Uç (GET) | Açıklama |
+|---|---|---|
+| 1 | `/api/products` | Ürün listesi — **filtre** (`category`, `brand`, `campaign`, `minPrice`, `maxPrice`, `tag`, `inStock`, `q`), **sıralama** (`sort`), **sayfalama** (`page`, `limit`) |
+| 2 | `/api/products/:slug` | Ürün detayı |
+| 3 | `/api/products/:slug/related` | Benzer ürünler (aynı seri, sonra aynı kategori) |
+| 4 | `/api/categories` | Kategoriler (`?root=true` yalnızca ana kategoriler) |
+| 5 | `/api/categories/:slug` | Kategori + üst + alt kategoriler |
+| 6 | `/api/brands` | Markalar |
+| 7 | `/api/brands/:slug` | Marka detayı |
+| 8 | `/api/campaigns` | Kampanyalar (`?active=true`) |
+| 9 | `/api/campaigns/:slug` | Kampanya detayı |
+| 10 | `/api/banners` | Ana sayfa slider |
+| 11 | `/api/home` | Ana sayfa ürün şeritleri |
+| 12 | `/api/search` | Arama — `q` zorunlu; `/products` ile aynı **filtre/sıralama/sayfalama** |
+| 13 | `/api/search/suggestions` | Arama kutusu önerileri (en fazla 8) |
+| 14 | `/api/shipping-methods` | Kargo seçenekleri (simülasyon) |
+| 15 | `/api/faq` | SSS (`?group=Kargo`) |
+| 16 | `/api/health` | Sağlık kontrolü |
+| 17 | `/api/images/:kind/:id` | Yer tutucu SVG görseller (kapak, banner, marka, kategori) |
+
+Yükleme ekranlarını denemek için `.env` içine `API_DELAY_MS=800` yazılabilir.
+
 ## Sayfa listesi
 _(Sayfalar eklendikçe güncellenecek.)_
 
