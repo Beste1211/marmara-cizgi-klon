@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "nuxt dev",
     "api": "tsx server-api/src/index.ts",
+    "api:seed": "tsx server-api/scripts/generate-data.ts",
+    "typecheck:api": "tsc -p server-api/tsconfig.json",
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
