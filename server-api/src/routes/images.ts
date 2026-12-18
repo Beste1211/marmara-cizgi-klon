@@ -60,11 +60,11 @@ function coverSvg(title: string, subtitle: string, key: string): string {
 <rect width="400" height="600" fill="${bg}"/><rect width="400" height="600" fill="url(#dots)"/>
 <polygon points="0,420 400,180 400,600 0,600" fill="${accent}" opacity="0.35"/>
 <circle cx="200" cy="190" r="110" fill="${accent}" opacity="0.9"/><circle cx="200" cy="190" r="70" fill="${bg}"/>
-<rect x="0" y="0" width="400" height="56" fill="#000"/>
-<text x="20" y="37" font-size="20" font-weight="700" fill="#fff" font-family="Arial, sans-serif">${esc(subtitle.toLocaleUpperCase('tr'))}</text>
-<rect x="326" y="8" width="62" height="40" fill="#fff"/><text x="357" y="35" font-size="18" font-weight="900" text-anchor="middle" font-family="Arial, sans-serif">MÇ</text>
 <g font-family="Arial Black, Arial, sans-serif">${text}</g>
-<text x="200" y="580" font-size="12" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" opacity="0.8">YER TUTUCU KAPAK — EĞİTİM AMAÇLI</text>
+<text x="200" y="520" font-size="12" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" opacity="0.8">YER TUTUCU KAPAK — EĞİTİM AMAÇLI</text>
+<rect x="0" y="544" width="400" height="56" fill="#000"/>
+<text x="20" y="580" font-size="20" font-weight="700" fill="#fff" font-family="Arial, sans-serif">${esc(subtitle.toLocaleUpperCase('tr'))}</text>
+<rect x="326" y="552" width="62" height="40" fill="#fff"/><text x="357" y="579" font-size="18" font-weight="900" text-anchor="middle" font-family="Arial, sans-serif">MÇ</text>
 </svg>`
 }
 
@@ -72,12 +72,19 @@ function bannerSvg(title: string, key: string, mobile: boolean): string {
   const [bg, mid, accent] = palette(key)
   const w = mobile ? 800 : 1600
   const h = mobile ? 800 : 600
+  const size = mobile ? 64 : 72
+  const lines = wrap(title.toLocaleUpperCase('tr'), mobile ? 14 : 26)
+  const startY = h * 0.45 - ((lines.length - 1) * size * 1.1) / 2
+  const titleSvg = lines
+    .map((l, i) => `<text x="${w * 0.06}" y="${startY + i * size * 1.1}" font-size="${size}" font-weight="900" fill="#fff" font-family="Arial Black, Arial, sans-serif" stroke="#000" stroke-width="2">${esc(l)}</text>`)
+    .join('')
+  const ctaY = startY + (lines.length - 1) * size * 1.1 + 64
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
 <defs><pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="4" fill="${mid}" opacity="0.5"/></pattern></defs>
 <rect width="${w}" height="${h}" fill="${bg}"/><rect width="${w}" height="${h}" fill="url(#d)"/>
 <polygon points="${w * 0.55},0 ${w},0 ${w},${h} ${w * 0.35},${h}" fill="${accent}" opacity="0.85"/>
-<text x="${w * 0.06}" y="${h * 0.5}" font-size="${mobile ? 56 : 72}" font-weight="900" fill="#fff" font-family="Arial Black, Arial, sans-serif" stroke="#000" stroke-width="2">${esc(title.toLocaleUpperCase('tr'))}</text>
-<text x="${w * 0.06}" y="${h * 0.5 + 60}" font-size="28" fill="#fff" font-family="Arial, sans-serif">Hemen keşfet →</text>
+${titleSvg}
+<text x="${w * 0.06}" y="${ctaY}" font-size="28" fill="#fff" font-family="Arial, sans-serif">Hemen keşfet →</text>
 </svg>`
 }
 
@@ -119,6 +126,7 @@ imagesRouter.get('/images/:kind/:id', (req, res) => {
   }
 
   res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8')
-  res.setHeader('Cache-Control', 'public, max-age=86400')
+  // Üretimde 1 gün önbellek; geliştirmede her istekte yeniden doğrula
+  res.setHeader('Cache-Control', process.env.NODE_ENV === 'production' ? 'public, max-age=86400' : 'no-cache')
   res.send(svg)
 })
