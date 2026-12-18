@@ -31,6 +31,8 @@ useSeoMeta({
 
 <template>
   <div class="home">
+    <!-- Sayfanın tek h1 başlığı: görsel tasarımda yer almaz, ekran okuyucu ve arama motorları için -->
+    <h1 class="visually-hidden">Marmara Çizgi Dükkan (Klon) — Çizgi Roman, Manga ve Özel Ürünler</h1>
     <!-- Yükleniyor -->
     <div v-if="status === 'pending'" class="container home__loading">
       <BaseSkeleton ratio="16 / 6" />
