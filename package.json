@@ -13,7 +13,10 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "typecheck": "nuxt typecheck",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "emulators": "firebase emulators:start --only auth,firestore",
+    "dev:emulator": "nuxt dev --dotenv .env.emulator",
+    "test:rules": "firebase emulators:exec --only firestore \"tsx --test tests/rules/firestore.test.ts\""
   },
   "dependencies": {
     "@pinia/nuxt": "^1.0.4",
@@ -26,9 +29,11 @@
     "vue-router": "^4.6.5"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "firebase-tools": "^15.40.0",
     "tsx": "^4.23.16",
     "typescript": "~5.9",
     "vue-tsc": "^2.2.12"
