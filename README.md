@@ -22,7 +22,26 @@ cp .env.example .env      # Windows: copy .env.example .env  — sonra Firebase 
 npm run api               # Express katalog API'si: http://localhost:3001/api
 npm run dev               # Nuxt: http://localhost:3000   (ayrı terminalde)
 ```
-Diğer komutlar: `npm run build`, `npm run generate`, `npm run typecheck`.
+Diğer komutlar: `npm run build`, `npm run generate`, `npm run typecheck`, `npm run test:rules`.
+
+### Firebase olmadan denemek (yerel emülatör)
+Gerçek proje açmadan üyelik özellikleri denenebilir. **Java 21+** gerekir; üç ayrı terminalde:
+```bash
+npm run emulators         # Auth :9099, Firestore :8080, arayüz http://localhost:4000
+npm run api
+npm run dev:emulator      # .env yerine .env.emulator (gizli bilgi içermeyen demo değerler) kullanır
+```
+Emülatör kapanınca veriler silinir. `npm run test:rules` güvenlik kuralı testlerini kendi emülatörüyle çalıştırır.
+
+### Gerçek Firebase projesi
+1. Firebase Console'da proje açın; **Authentication > E-posta/Şifre**'yi ve **Firestore Database**'i etkinleştirin.
+2. Web uygulaması ekleyip yapılandırma değerlerini `.env` dosyasına yazın (`NUXT_PUBLIC_FIREBASE_USE_EMULATOR=false`).
+3. Kuralları ve indeksleri yükleyin:
+```bash
+npx firebase login
+npx firebase deploy --only firestore --project PROJE_KIMLIGI
+```
+Değerler eksikse site çalışır, yalnızca üyelik özellikleri kapalı kalır.
 
 **Build notları**
 - `npm run build` ve `npm run generate` sırasında **katalog API'si çalışıyor olmalıdır** (`npm run api`):
@@ -41,13 +60,14 @@ Diğer komutlar: `npm run build`, `npm run generate`, `npm run typecheck`.
 ├── layouts/            # Template katmanı: default, auth, checkout, account, info
 ├── pages/              # Rotalar (dosya tabanlı)
 ├── stores/             # Pinia: auth, cart, favorites, catalog, ui
-├── composables/        # useApi, useImageUrl, useDebounce, useToast, useFormValidation, useAuth, useProductListing
-├── middleware/         # (henüz boş) Firebase adımında: auth, guest, cart-not-empty
+├── composables/        # useApi, useImageUrl, useDebounce, useToast, useFormValidation, useProductListing, useFirebase, useAuth, useAuthReady, useAddresses, useOrders, useReviews
+├── middleware/         # auth, guest, cart-not-empty
 ├── types/              # Merkezi TypeScript tipleri
 ├── utils/              # Saf yardımcı fonksiyonlar (fiyat biçimleme, kampanya durumu, etiket adları)
-├── plugins/            # (henüz boş) Firebase adımında: firebase.client.ts
+├── plugins/            # firebase.client.ts, sync-favorites.client.ts
 ├── server-api/         # Express uygulaması + data/*.json
-├── firebase/           # (henüz yok) Firebase adımında: firestore.rules
+├── firebase/           # firestore.rules, firestore.indexes.json
+├── tests/rules/        # Güvenlik kuralı testleri
 ├── error.vue           # 404 / 500 hata sayfası (bir "page" sayılmaz)
 ├── nuxt.config.ts      # routeRules, runtimeConfig
 ├── AGENTS.md           # Yapay zeka ajanı kural dosyası
@@ -59,11 +79,24 @@ Diğer komutlar: `npm run build`, `npm run generate`, `npm run typecheck`.
 |---|---|---|
 | Atom | 18 | BaseButton, BaseLink, BaseInput, BaseTextarea, BaseCheckbox, BaseRadio, BaseSelect, BaseBadge, BaseTag, BaseRating, BasePrice, BaseSpinner, BaseSkeleton, BaseImage, BaseLogo, BaseIcon, BaseDivider, BaseNotice |
 | Molecule | 28 | SearchBar, ProductPrice, ProductTagList, QuantitySelector, VariantSelector, ProductGallery, FormField, Breadcrumb, CartLineItem, PriceRow, StepIndicator, AddressCard, FilterGroup, PriceRangeFilter, SortSelect, Pagination, EmptyState, ErrorState, ToastItem, ReviewItem, NewsletterForm, AccordionItem, ModalDialog, DrawerPanel, GridToggle, TileCard, TabGroup, InstallmentTable |
-| Organism | 24 | AnnouncementBar, SiteHeader, SiteFooter, ProductCard, ProductGrid, ProductCarousel, HeroCarousel, FilterSidebar, MobileFilterDrawer, MiniCart, MobileMenu, LoginModal, QuickViewModal, AddressFormModal, ToastContainer, CheckoutSummary, AccountSidebar, InfoSidebar, ProductListing, ProductInfo, ProductReviews, ProductShare, ContactForm, DealerForm |
+| Organism | 29 | AnnouncementBar, SiteHeader, SiteFooter, ProductCard, ProductGrid, ProductCarousel, HeroCarousel, FilterSidebar, MobileFilterDrawer, MiniCart, MobileMenu, LoginModal, QuickViewModal, AddressFormModal, ToastContainer, CheckoutSummary, AccountSidebar, InfoSidebar, ProductListing, ProductInfo, ProductReviews, ProductShare, ContactForm, DealerForm, LoginForm, RegisterForm, PasswordResetForm, ProfileForm, ReviewForm |
 | Template (layout) | 5 | default, auth, checkout (adım göstergeli), account (yan menülü), info |
 
 **Pinia store (5):** ui, cart, favorites, catalog, auth ·
-**Composable (7):** useApi, useImageUrl, useDebounce, useToast, useFormValidation, useAuth (Firebase adımında tamamlanacak), useProductListing
+**Composable (12):** useApi, useImageUrl, useDebounce, useToast, useFormValidation, useProductListing, useFirebase, useAuth, useAuthReady, useAddresses, useOrders, useReviews ·
+**Middleware (3):** auth, guest, cart-not-empty
+
+## Firebase
+| Koleksiyon | İçerik | Okuma | Yazma |
+|---|---|---|---|
+| `users/{uid}` | Profil | Sahibi | Sahibi (silinemez) |
+| `users/{uid}/addresses/{id}` | Adresler | Sahibi | Sahibi |
+| `users/{uid}/favorites/{productId}` | Favoriler | Sahibi | Sahibi |
+| `orders/{id}` | Siparişler (simülasyon) | Sahibi | Sahibi oluşturur; yalnızca "hazırlanıyor" iken iptal eder |
+| `reviews/{productId_uid}` | Üye yorumları (ürün başına 1) | Herkes | Üye kendi adıyla yazar, kendi yorumunu siler |
+
+Kurallar alan türlerini ve uzunluklarını da doğrular (`firebase/firestore.rules`). Sunucu tarafı (Cloud Functions)
+olmadığı için sipariş tutarı istemciden gelir; gerçek bir mağazada sunucuda hesaplanmalıdır.
 
 ## Render stratejisi (sayfa → mod)
 | Rota | Mod | Gerekçe | Durum |
@@ -77,8 +110,9 @@ Diğer komutlar: `npm run build`, `npm run generate`, `npm run typecheck`.
 | `/yeni-urunler` | SSR | İçerik sık değişir | ✅ |
 | `/hakkimizda`, `/sss`, `/iletisim`, `/kvkk`, `/iade-ve-degisim`, `/kullanim-kosullari`, `/teslimat-kosullari`, `/satis-sozlesmesi`, `/bayi-basvuru` | SSG (prerender) | İçerik nadiren değişir; build sırasında HTML üretilir | ✅ |
 | `/sepet`, `/odeme/*`, `/siparis-onay/[id]` | CSR | Kullanıcıya özel, SEO gerekmez | ⏳ routeRules hazır, sayfalar yazılmadı |
-| `/hesabim/*` | CSR | Giriş gerektirir | ⏳ routeRules hazır, sayfalar yazılmadı |
-| `/giris`, `/kayit`, `/sifre-sifirlama`, `/siparis-takip` | CSR | Firebase Auth istemci tarafında; SEO gerekmez | ⏳ routeRules hazır, sayfalar yazılmadı |
+| `/hesabim/*` | CSR | Giriş gerektirir | 🔶 `/hesabim/profil` hazır; diğerleri yazılmadı |
+| `/giris`, `/kayit`, `/sifre-sifirlama` | CSR | Firebase Auth istemci tarafında; SEO gerekmez | ✅ |
+| `/siparis-takip` | CSR | Siparişler istemciden okunur | ⏳ routeRules hazır, sayfa yazılmadı |
 
 API'ye ulaşılamazsa dinamik SSR sayfaları (ürün, kategori, marka, kampanya) hata kutusunu **HTTP 503** ile döndürür;
 olmayan kayıt veya adres **HTTP 404** ile `error.vue`'yu gösterir.
@@ -116,8 +150,8 @@ hatada `{ success: false, error: { code, message } }` (400 geçersiz parametre, 
 Yükleme ekranlarını denemek için `.env` içine `API_DELAY_MS=800` yazılabilir.
 
 ## Sayfa listesi
-Şu an **19 sayfa dosyası** var: **10 SSR + 9 SSG + 0 CSR**. 4'ü dinamik rotadır. `error.vue` sayfa sayılmaz.
-CSR sayfaları (sepet, ödeme, hesap, giriş/kayıt) sonraki adımda eklenecek.
+Şu an **23 sayfa dosyası** var: **10 SSR + 9 SSG + 4 CSR**. 4'ü dinamik rotadır. `error.vue` sayfa sayılmaz.
+Kalan CSR sayfaları (sepet, ödeme, diğer hesap sayfaları, sipariş takip) sonraki adımda eklenecek.
 
 | # | Rota | Dosya | Mod | İşlev |
 |---|---|---|---|---|
@@ -140,6 +174,10 @@ CSR sayfaları (sepet, ödeme, hesap, giriş/kayıt) sonraki adımda eklenecek.
 | 17 | `/kvkk` | `pages/kvkk.vue` | SSG | Örnek aydınlatma metni |
 | 18 | `/kullanim-kosullari` | `pages/kullanim-kosullari.vue` | SSG | Örnek kullanım koşulları |
 | 19 | `/bayi-basvuru` | `pages/bayi-basvuru.vue` | SSG | Doğrulamalı bayi başvuru formu (simülasyon) |
+| 20 | `/giris` | `pages/giris.vue` | CSR | Giriş; `?redirect=` ile geldiği sayfaya döner (yalnızca site içi) |
+| 21 | `/kayit` | `pages/kayit.vue` | CSR | Üye olma |
+| 22 | `/sifre-sifirlama` | `pages/sifre-sifirlama.vue` | CSR | Sıfırlama e-postası isteme |
+| 23 | `/hesabim/profil` | `pages/hesabim/profil.vue` | CSR | Profil bilgileri (giriş gerekir) |
 
 Hukuki sayfalar ve teslimat koşulları **eğitim amaçlı örnek metinlerdir**; gerçek bir şirketin onaylı sözleşmesi
 değildir ve sayfanın başında bu açıkça yazar. İletişim bilgileri uydurmadır (`.test` alan adı).
@@ -148,19 +186,22 @@ değildir ve sayfanın başında bu açıkça yazar. İletişim bilgileri uydurm
 - `npm run typecheck`: hata yok. Kodda `any`, `@ts-ignore` veya `@ts-nocheck` yok.
 - `nuxt build` (API çalışırken): başarılı; 9 SSG sayfası prerender edildi. Production sunucusunda 11 rota doğru
   durum koduyla geldi (200 / 404), hata yığını sızmadı; 11 istemci gezintisinde JS hatası ve hidrasyon uyarısı yok.
-- `nuxt generate` (API çalışırken): başarılı; 354 rota (177 HTML + payload), 131 ürün sayfasının hepsi üretildi.
+- `nuxt generate` (API çalışırken): başarılı; 354 rota (177 HTML + payload; 5. adımda yeniden çalıştırıldı, 183 HTML), 131 ürün sayfasının hepsi üretildi.
 - Build çıktısında bir Nitro uyarısı var (`cache-driver.js ... treating it as an external dependency`).
   Nuxt'un kendi iç dosyasıyla ilgili; build ve çalışan sunucu etkilenmedi.
 
+- `npm run test:rules`: 18 testin 18'i geçti (izin verilen ve reddedilen durumlar).
+- Üyelik akışları **yalnızca Firebase Emulator** ile denendi; gerçek bir Firebase projesine karşı denenmedi.
+
 ## Bilinen eksikler
 _Bu liste her adımda güncellenir; tamamlanmamış hiçbir özellik tamamlanmış gösterilmez._
-- **CSR sayfaları yok:** sepet, ödeme, sipariş onayı, hesabım, giriş, kayıt, şifre sıfırlama, sipariş takip.
-  routeRules tanımlı ama sayfalar yazılmadı. Header'daki "Favorilerim" ve "Kargo Takip" bağlantıları şimdilik 404 veriyor.
-- **Firebase yok:** `plugins/firebase.client.ts`, Firestore koleksiyonları, güvenlik kuralları ve middleware
-  (auth, guest, cart-not-empty) henüz yazılmadı. `useAuth` şimdilik taslak. Ürün sayfasındaki "Yorum Yaz"
-  yalnızca giriş penceresini açıyor; yorum kaydetme Firebase adımında gelecek.
-- **Formlar:** PDF'in istediği 4 formdan bu adımda 2'si (İletişim, Bayi Başvuru) bitti. Giriş/kayıt formu ve
-  adres/ödeme formları CSR adımında tamamlanacak.
+- **Yazılmamış CSR sayfaları:** sepet, ödeme, sipariş onayı, sipariş takip, hesabım (siparişlerim, adreslerim, favorilerim,
+  yorumlarım). Bu sayfalara giden menü bağlantıları şimdilik 404 veriyor.
+- **Ekranı olmayan kod:** `useAddresses` ve `useOrders` emülatörde doğrudan çağrılarak denendi, sayfaları yok.
+  `cart-not-empty` middleware'i yazıldı ama ödeme sayfası olmadığı için **denenmedi**.
+- **Formlar:** İletişim, Bayi Başvuru, Giriş, Kayıt, Şifre Sıfırlama, Profil ve Yorum hazır. Adres ve ödeme formları sonraki adımda.
+- **Üye yorumları** ürünün yıldız ortalamasına ve yorum sayısına katılmaz (o sayılar Express'teki örnek veriden gelir).
+- **Araç sürümü:** `firebase-tools` 16 Java 25 istediği için 15 sürümü kullanılıyor.
 - **Bilinen görsel kusur:** toast bildirimi mini sepet açıkken sepet başlığının üstüne biniyor.
 - **Geliştirme modu:** Vue Transition `_leaveCb` hatası, açık sayfanın dosyası düzenlenirken (HMR) konsolda
   görüldü. Temiz yüklemede, istemci gezintilerinde ve production build'de tekrarlanmadı.

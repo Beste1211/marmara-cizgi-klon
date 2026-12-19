@@ -136,3 +136,20 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Production testi:** `node .output/server/index.mjs` 3100 portunda açıldı. 11 rotanın durum kodları doğru (200/404); hata yığını sızmıyor; geliştirme modundaki hata paneli yok. İstemci gezintisi ilk denemede kategori sayfasında hata kutusu gösterdi. Sebep uygulama değil, testin kendisiydi: API'nin `CORS_ORIGIN` ayarı yalnızca 3000'e izin veriyordu. Ayar zaten ortam değişkeniyle yapılabildiği için koda dokunulmadı; README'ye not eklendi. API iki portla başlatılınca 11 istemci gezintisinde JS hatası, hidrasyon uyarısı ve `_leaveCb` hatası görülmedi.
 - **Doğrulama sırasında düzeltilen ölçüm hataları:** Windows 260 karakter yol sınırı nedeniyle PowerShell 4 ürün dosyasını "yok" saydı; Node ile sayınca 131/131 çıktı. Ürün HTML'inde 4 sekme sayıldı; aktif sekmenin sınıf sırası farklı olduğu için biri kaçmıştı, 5 sekme var.
 - **README:** Klasör yapısındaki olmayan composable adları (`useCart`, `useProducts`) düzeltildi. Boş olan `middleware/`, `plugins/` ve `firebase/` "henüz boş" diye işaretlendi. Bileşen sayıları güncellendi (18/28/24). Render tablosuna durum sütunu ve sayfa listesi eklendi (19 dosya: 10 SSR + 9 SSG + 0 CSR). Doğrulama durumu ve bilinen eksikler bölümleri yazıldı.
+## #16 — Firebase Emulator ve Firestore güvenlik kuralları
+- **Tarih:** 2026-12-19
+- **Araç:** Claude Code (Claude Opus 5.5)
+- **İstem:** "Evet, 5. adıma geç" → sunulan plan (emülatörle başlama, 5 koleksiyon, kural testleri) "Evet, başla" ile onaylandı.
+- **Çıktı:** `firebase.json`, `.firebaserc` (yalnızca demo proje), `.env.emulator`, `firebase/firestore.rules`, `firebase/firestore.indexes.json`, `tests/rules/firestore.test.ts`.
+- **Güvenlik:** Gerçek Firebase değerleri ajana verilmedi; ajan `demo-` kimlikli yerel emülatörle çalıştı. Gerçek projeyi kullanıcı kendisi bağlayacak.
+- **Değerlendirme:** 18 kural testinin 18'i geçti: başkasının profil/adres/favori/siparişine erişim, başkası adına yorum, ikinci yorum, 0/6/4,5 puan, "kargoda" siparişi iptal reddediliyor.
+- **Hata/düzeltme:** (1) İlk paket kurulumu ağ hatasıyla (EHOSTUNREACH) düştü, yeniden denendi. (2) `firebase-tools` 16, Java 25 istediği için (bilgisayarda 23 var) çalışmadı; sistem Java'sı değiştirilmeden 15 sürümüne geçildi.
+
+## #17 — Üyelik, profil, yorum yazma ve favori eşitleme
+- **Tarih:** 2026-12-19
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **Çıktı:** `firebase.client.ts` ve `sync-favorites.client.ts` plugin'leri; gerçek `useAuth`; `useFirebase`, `useAuthReady`, `useAddresses`, `useOrders`, `useReviews`; 3 middleware; `/giris`, `/kayit`, `/sifre-sifirlama`, `/hesabim/profil`; 5 form organism'i. Giriş penceresi ve giriş sayfası aynı `LoginForm`'u kullanıyor.
+- **Değerlendirme (tarayıcı + emülatör verisi):** Kayıt → profil belgesi oluştu; yanlış şifre "E-posta veya şifre hatalı."; kullanılan e-posta uyarısı; misafir `/hesabim/profil` → giriş → geri dönüş; `?redirect=//evil.example` site dışına çıkarmıyor. Şifre sıfırlama kayıtlı olmayan adreste de aynı mesajı gösteriyor, e-posta yalnızca kayıtlı adrese üretiliyor. Yorum yazıldı, ikinci yorum engellendi, "Sil" yalnızca kendi yorumunda çıktı. Misafir favorisi girişte hesaba taşındı, çıkışta yerelden silindi, yeniden girişte geri geldi. 375 px'te taşma, girişli yenilemede hidrasyon uyarısı yok.
+- **Build:** `nuxt typecheck`, `nuxt build` ve `nuxt generate` başarılı (183 HTML). Production sürümü emülatörle ve Firebase ayarı olmadan ayrı ayrı denendi; ayar yokken site çalışıyor, girişte açıklayıcı mesaj çıkıyor.
+- **Düzeltme:** `layouts/account.vue` sütunu, `info.vue`'daki mobil taşma hatasının aynısı oluşmasın diye `minmax(0, 1fr)` yapıldı.
+- **Denenmeyen:** Gerçek Firebase projesi; `cart-not-empty` (ödeme sayfası henüz yok). Adres ve sipariş işlemleri ekran olmadığı için konsoldan çağrılarak denendi.
