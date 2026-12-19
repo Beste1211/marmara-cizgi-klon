@@ -9,7 +9,7 @@ const LINKS: NavLink[] = [
   { label: 'Teslimat Koşulları', to: '/teslimat-kosullari' },
   { label: 'İade ve Değişim', to: '/iade-ve-degisim' },
   { label: 'Satış Sözleşmesi', to: '/satis-sozlesmesi' },
-  { label: 'Kişisel Verilerin Korunması', to: '/kvkk' },
+  { label: 'Gizlilik ve KVKK', to: '/kvkk' },
   { label: 'Kullanım Koşulları', to: '/kullanim-kosullari' },
   { label: 'Bayi Başvuru', to: '/bayi-basvuru' },
 ]

@@ -7,7 +7,7 @@ const toast = useToast()
 
 const INFO_LINKS: NavLink[] = [
   { label: 'Hakkımızda', to: '/hakkimizda' },
-  { label: 'Kişisel Verilerin Korunması', to: '/kvkk' },
+  { label: 'Gizlilik ve KVKK', to: '/kvkk' },
   { label: 'Teslimat Koşulları', to: '/teslimat-kosullari' },
   { label: 'Satış Sözleşmesi', to: '/satis-sozlesmesi' },
   { label: 'Sipariş Takibi', to: '/siparis-takip' },
