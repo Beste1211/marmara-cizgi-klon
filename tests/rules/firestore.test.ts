@@ -100,6 +100,23 @@ describe('favorites', () => {
   })
 })
 
+describe('carts', () => {
+  const cart = (over: Record<string, unknown> = {}) => ({ items: [{ productId: 'p001', quantity: 1 }], updatedAt: serverTimestamp(), ...over })
+  it('sahibi yazar, okur, boşaltır', async () => {
+    await assertSucceeds(setDoc(doc(ayse(), 'carts/ayse'), cart()))
+    await assertSucceeds(getDoc(doc(ayse(), 'carts/ayse')))
+    await assertSucceeds(setDoc(doc(ayse(), 'carts/ayse'), cart({ items: [] })))
+  })
+  it('başkası erişemez; geçersiz sepet reddedilir', async () => {
+    await seed('carts/ayse', cart())
+    await assertFails(getDoc(doc(mehmet(), 'carts/ayse')))
+    await assertFails(setDoc(doc(mehmet(), 'carts/ayse'), cart()))
+    await assertFails(getDoc(doc(guest(), 'carts/ayse')))
+    await assertFails(setDoc(doc(ayse(), 'carts/ayse'), cart({ items: Array.from({ length: 51 }, () => ({})) })))
+    await assertFails(setDoc(doc(ayse(), 'carts/ayse'), cart({ not: 'x' })))
+  })
+})
+
 describe('orders', () => {
   it('sahibi oluşturur ve yalnızca kendi siparişlerini listeler', async () => {
     await assertSucceeds(setDoc(doc(ayse(), 'orders/o1'), order()))

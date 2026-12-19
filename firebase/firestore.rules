@@ -76,6 +76,16 @@ service cloud.firestore {
       }
     }
 
+    // ---- Sepet: yalnızca sahibi ----
+    match /carts/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['items', 'updatedAt'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 50
+        && request.resource.data.updatedAt == request.time;
+    }
+
     // ---- Siparişler: sahibi oluşturur ve okur; tek değişiklik "hazırlanıyor" iken iptal ----
     match /orders/{orderId} {
       function validOrder(d) {

@@ -1,7 +1,7 @@
 // Sepet ve sipariş tipleri. Ödeme ve kargo SİMÜLE edilir (gerçek entegrasyon yok).
 import type { Address } from './user'
 
-/** Sepet satırı — tarayıcıda (localStorage) tutulur; sipariş verilince orders/{id}.items'a yazılır */
+/** Sepet satırı — misafirde localStorage, üyede ayrıca Firestore: carts/{uid}.items */
 export interface CartItem {
   productId: string
   slug: string

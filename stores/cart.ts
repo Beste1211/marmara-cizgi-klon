@@ -1,4 +1,5 @@
-// Sepet durumu. Tarayıcıda localStorage'da tutulur (misafir ve üye için aynı).
+// Sepet durumu. localStorage'da tutulur; giriş yapılınca plugins/sync-cart.client.ts
+// Firestore carts/{uid} ile eşitler.
 // Hidrasyon uyuşmazlığı olmaması için localStorage yalnızca sayfa monte edildikten sonra okunur (app.vue).
 import type { CartItem, CartTotals, Product, ProductVariant } from '~/types'
 import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_PRICE } from '~/utils/format'
@@ -109,6 +110,7 @@ export const useCartStore = defineStore('cart', () => {
 
   return {
     items,
+    restored,
     count,
     totals,
     hasFreeShipping,
