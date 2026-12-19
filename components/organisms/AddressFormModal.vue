@@ -30,13 +30,13 @@ function empty(): AddressForm {
 const form = reactive<AddressForm>(empty())
 const { errors, validate, validateField, reset } = useFormValidation(form, {
   title: [rules.required('Adres başlığı zorunludur.'), rules.maxLength(20)],
-  firstName: [rules.required('Ad zorunludur.'), rules.minLength(2)],
-  lastName: [rules.required('Soyad zorunludur.'), rules.minLength(2)],
+  firstName: [rules.required('Ad zorunludur.'), rules.minLength(2), rules.maxLength(50)],
+  lastName: [rules.required('Soyad zorunludur.'), rules.minLength(2), rules.maxLength(50)],
   phone: [rules.required('Telefon zorunludur.'), rules.phone()],
   city: [rules.required('İl seçin.')],
-  district: [rules.required('İlçe zorunludur.')],
-  neighborhood: [rules.required('Mahalle zorunludur.')],
-  addressLine: [rules.required('Adres zorunludur.'), rules.minLength(10, 'Adresi en az 10 karakter olarak girin.')],
+  district: [rules.required('İlçe zorunludur.'), rules.maxLength(50)],
+  neighborhood: [rules.required('Mahalle zorunludur.'), rules.maxLength(80)],
+  addressLine: [rules.required('Adres zorunludur.'), rules.minLength(10, 'Adresi en az 10 karakter olarak girin.'), rules.maxLength(300)],
   postalCode: [rules.required('Posta kodu zorunludur.'), rules.digits(5, 'Posta kodu 5 haneli olmalıdır.')],
 })
 
@@ -55,7 +55,8 @@ watch(
 
 function submit(): void {
   if (!validate()) return
-  emit('save', { id: props.address?.id ?? `adr-${Date.now()}`, ...form })
+  // Kimlik en sonda: form, daha önce düzenlenen adresin kimliğini taşıyor olabilir
+  emit('save', { ...form, id: props.address?.id ?? `adr-${Date.now()}` })
 }
 </script>
 
