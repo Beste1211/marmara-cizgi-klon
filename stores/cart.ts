@@ -1,4 +1,4 @@
-// Sepet durumu. Misafir kullanıcıda localStorage'da, girişli kullanıcıda (5. adım) Firestore'da tutulur.
+// Sepet durumu. Tarayıcıda localStorage'da tutulur (misafir ve üye için aynı).
 // Hidrasyon uyuşmazlığı olmaması için localStorage yalnızca sayfa monte edildikten sonra okunur (app.vue).
 import type { CartItem, CartTotals, Product, ProductVariant } from '~/types'
 import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_PRICE } from '~/utils/format'

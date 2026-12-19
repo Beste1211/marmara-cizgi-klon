@@ -51,6 +51,8 @@ export default defineNuxtConfig({
         storageBucket: process.env.NUXT_PUBLIC_FIREBASE_STORAGE_BUCKET || '',
         messagingSenderId: process.env.NUXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || '',
         appId: process.env.NUXT_PUBLIC_FIREBASE_APP_ID || '',
+        // true ise yerel Firebase Emulator kullanılır (npm run emulators + npm run dev:emulator)
+        useEmulator: process.env.NUXT_PUBLIC_FIREBASE_USE_EMULATOR === 'true',
       },
     },
   },

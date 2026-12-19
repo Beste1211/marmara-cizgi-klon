@@ -1,5 +1,5 @@
-// Kimlik durumu. Firebase Authentication bağlantısı 5. adımda useAuth composable'ı ile eklenecek;
-// store yalnızca durumu tutar, Firebase çağrılarını composable yapar.
+// Kimlik durumu. Store yalnızca durumu tutar; oturumu plugins/firebase.client.ts dinler,
+// giriş/kayıt/çıkış çağrılarını useAuth composable'ı yapar.
 import type { User } from '~/types'
 
 export const useAuthStore = defineStore('auth', () => {

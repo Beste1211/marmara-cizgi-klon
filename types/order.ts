@@ -1,7 +1,7 @@
 // Sepet ve sipariş tipleri. Ödeme ve kargo SİMÜLE edilir (gerçek entegrasyon yok).
 import type { Address } from './user'
 
-/** Firestore: carts/{uid} -> items[] */
+/** Sepet satırı — tarayıcıda (localStorage) tutulur; sipariş verilince orders/{id}.items'a yazılır */
 export interface CartItem {
   productId: string
   slug: string
@@ -16,7 +16,7 @@ export interface CartItem {
   freeShipping: boolean // "Kargo Sıfırlayan Ürün" etiketi
 }
 
-/** Firestore: favorites/{uid} -> items[] (liste sayfası için ürün özeti saklanır) */
+/** Firestore: users/{uid}/favorites/{productId} (liste sayfası için ürün özeti saklanır) */
 export interface FavoriteItem {
   productId: string
   slug: string

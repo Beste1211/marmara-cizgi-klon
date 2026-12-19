@@ -27,7 +27,7 @@ export interface Address {
   isDefault: boolean
 }
 
-/** Firestore: reviews/{id} */
+/** Firestore: reviews/{productId_uid} — API'deki örnek yorumlar da aynı biçimdedir */
 export interface Review {
   id: string
   productId: string
@@ -38,6 +38,9 @@ export interface Review {
   comment: string
   createdAt: string
 }
+
+/** Profil formunda düzenlenebilen alanlar */
+export type ProfileInput = Pick<User, 'firstName' | 'lastName' | 'phone' | 'birthDate' | 'newsletter'>
 
 export interface LoginCredentials {
   email: string
