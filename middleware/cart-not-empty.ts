@@ -1,4 +1,4 @@
-// Ödeme sayfaları: sepet boşsa sepete yollar. (Sepet ve ödeme sayfaları 6. adımda eklenecek.)
+// Ödeme sayfaları: sepet boşsa sepete yollar.
 export default defineNuxtRouteMiddleware(() => {
   if (import.meta.server) return
   const cart = useCartStore()

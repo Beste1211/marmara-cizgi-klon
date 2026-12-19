@@ -74,6 +74,7 @@ export function useAuth() {
     await navigateTo('/')
     if (firebase) await signOut(firebase.auth)
     store.setUser(null)
+    useCheckoutStore().reset() // seçilen adres bellekte kalmasın
   }
 
   return {

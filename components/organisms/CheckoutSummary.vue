@@ -1,8 +1,12 @@
 <script setup lang="ts">
 // ORGANISM: sipariş özeti kutusu (sepet ve ödeme adımlarında sağ sütun). Eylem düğmesi slot ile.
-withDefaults(defineProps<{ showItems?: boolean }>(), { showItems: false })
+import type { CartTotals } from '~/types'
+
+// totals verilmezse sepetin tutarları gösterilir (ödemede kargo yöntemi ve vade farkı eklenir)
+const props = withDefaults(defineProps<{ showItems?: boolean; totals?: CartTotals }>(), { showItems: false, totals: undefined })
 
 const cart = useCartStore()
+const amounts = computed(() => props.totals ?? cart.totals)
 const imageUrl = useImageUrl()
 </script>
 
@@ -16,10 +20,11 @@ const imageUrl = useImageUrl()
         <BasePrice :amount="item.unitPrice * item.quantity" />
       </li>
     </ul>
-    <PriceRow :label="`Ürünler (${cart.count})`" :amount="cart.totals.subtotal" />
-    <PriceRow v-if="cart.totals.discount > 0" label="İndirim" :amount="cart.totals.discount" variant="discount" />
-    <PriceRow label="Kargo" :amount="cart.totals.shipping" free-label="Ücretsiz" />
-    <PriceRow label="Toplam" :amount="cart.totals.total" variant="total" />
+    <PriceRow :label="`Ürünler (${cart.count})`" :amount="amounts.subtotal" />
+    <PriceRow v-if="amounts.discount > 0" label="İndirim" :amount="amounts.discount" variant="discount" />
+    <PriceRow label="Kargo" :amount="amounts.shipping" free-label="Ücretsiz" />
+    <PriceRow v-if="amounts.surcharge" label="Vade farkı" :amount="amounts.surcharge" />
+    <PriceRow label="Toplam" :amount="amounts.total" variant="total" />
     <div v-if="$slots.default" class="summary__actions"><slot /></div>
     <p class="summary__secure"><BaseIcon name="lock" :size="14" /> Ödeme simülasyondur; gerçek ödeme alınmaz.</p>
   </aside>
