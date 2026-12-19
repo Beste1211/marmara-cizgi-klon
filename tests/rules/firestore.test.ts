@@ -25,7 +25,7 @@ const favorite = (over: Record<string, unknown> = {}) => ({
 const order = (over: Record<string, unknown> = {}) => ({
   orderNumber: 'MC123456', userId: 'ayse', items: [{ productId: 'p001', quantity: 1 }],
   totals: { subtotal: 100, discount: 0, shipping: 89.9, total: 189.9 }, shippingAddress: address(), billingAddress: address(),
-  shippingMethod: 'standart', paymentMethod: 'kredi-karti', status: 'hazirlaniyor', trackingCode: null,
+  shippingMethod: 'standart', paymentMethod: 'kredi-karti', installments: 1, status: 'hazirlaniyor', trackingCode: null,
   createdAt: serverTimestamp(), ...over,
 })
 const review = (over: Record<string, unknown> = {}) => ({
@@ -113,6 +113,13 @@ describe('orders', () => {
     await assertFails(setDoc(doc(ayse(), 'orders/o1'), order({ status: 'teslim-edildi' })))
     await assertFails(setDoc(doc(ayse(), 'orders/o1'), order({ items: [] })))
     await assertFails(setDoc(doc(guest(), 'orders/o1'), order()))
+  })
+  it('taksit yalnızca kartla ve tanımlı sayılarla olur; kart bilgisi yazılamaz', async () => {
+    const totals = { subtotal: 100, discount: 0, shipping: 89.9, surcharge: 12.34, total: 202.24 }
+    await assertSucceeds(setDoc(doc(ayse(), 'orders/o1'), order({ installments: 6, totals })))
+    await assertFails(setDoc(doc(ayse(), 'orders/o2'), order({ installments: 5 })))
+    await assertFails(setDoc(doc(ayse(), 'orders/o2'), order({ installments: 6, paymentMethod: 'havale' })))
+    await assertFails(setDoc(doc(ayse(), 'orders/o2'), order({ cardNumber: '4242424242424242' })))
   })
   it('hazırlanan siparişi sahibi iptal eder', async () => {
     await seed('orders/o1', order())

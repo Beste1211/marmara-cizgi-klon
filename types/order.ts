@@ -31,6 +31,8 @@ export interface CartTotals {
   subtotal: number
   discount: number
   shipping: number
+  /** Vade farkı — yalnızca vade farklı taksitte bulunur */
+  surcharge?: number
   total: number
 }
 
@@ -46,6 +48,12 @@ export interface ShippingMethod {
 
 export type PaymentMethod = 'kredi-karti' | 'havale' | 'kapida-odeme'
 
+/** Ödeme formunun siparişe aktarılan kısmı; kart bilgisi bilerek yoktur */
+export interface PaymentChoice {
+  method: PaymentMethod
+  installments: number
+}
+
 /** Ödeme formu (simülasyon) — kart verisi hiçbir yere kaydedilmez */
 export interface PaymentForm {
   method: PaymentMethod
@@ -53,7 +61,7 @@ export interface PaymentForm {
   cardNumber: string
   expiry: string // AA/YY
   cvc: string
-  installments: number
+  installments: string // <select> değeri
   acceptAgreement: boolean
 }
 
@@ -70,6 +78,7 @@ export interface Order {
   billingAddress: Address
   shippingMethod: ShippingMethodId
   paymentMethod: PaymentMethod
+  installments: number // 1 = tek çekim
   status: OrderStatus
   trackingCode: string | null
   createdAt: string

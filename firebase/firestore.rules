@@ -79,17 +79,19 @@ service cloud.firestore {
     // ---- Siparişler: sahibi oluşturur ve okur; tek değişiklik "hazırlanıyor" iken iptal ----
     match /orders/{orderId} {
       function validOrder(d) {
-        return d.keys().hasOnly(['orderNumber', 'userId', 'items', 'totals', 'shippingAddress', 'billingAddress', 'shippingMethod', 'paymentMethod', 'status', 'trackingCode', 'createdAt'])
+        return d.keys().hasOnly(['orderNumber', 'userId', 'items', 'totals', 'shippingAddress', 'billingAddress', 'shippingMethod', 'paymentMethod', 'installments', 'status', 'trackingCode', 'createdAt'])
           && d.userId == request.auth.uid
           && d.orderNumber is string && d.orderNumber.matches('^MC[0-9]{6}$')
           && d.items is list && d.items.size() >= 1 && d.items.size() <= 50
-          && d.totals.keys().hasOnly(['subtotal', 'discount', 'shipping', 'total'])
+          && d.totals.keys().hasOnly(['subtotal', 'discount', 'shipping', 'surcharge', 'total'])
           && d.totals.subtotal is number && d.totals.subtotal >= 0
           && d.totals.total is number && d.totals.total >= 0
           && d.shippingAddress is map
           && d.billingAddress is map
           && d.shippingMethod in ['standart', 'hizli', 'magazadan-teslim']
           && d.paymentMethod in ['kredi-karti', 'havale', 'kapida-odeme']
+          && d.installments in [1, 2, 3, 6, 9]
+          && (d.installments == 1 || d.paymentMethod == 'kredi-karti')
           && d.status == 'hazirlaniyor'
           && d.trackingCode == null
           && d.createdAt == request.time;

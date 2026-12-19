@@ -1,9 +1,10 @@
 // Siparişler: orders/{id}. Ödeme ve kargo SİMÜLE edilir; sipariş yalnızca kayıt olarak saklanır.
 // Sunucu tarafı olmadığı için tutarlar istemciden gelir; gerçek bir mağazada sunucuda hesaplanmalıdır.
+import { FirebaseError } from 'firebase/app'
 import { addDoc, collection, doc, getDoc, getDocs, orderBy, query, serverTimestamp, updateDoc, where } from 'firebase/firestore'
 import type { Order } from '~/types'
 
-export type NewOrder = Pick<Order, 'items' | 'totals' | 'shippingAddress' | 'billingAddress' | 'shippingMethod' | 'paymentMethod'>
+export type NewOrder = Pick<Order, 'items' | 'totals' | 'shippingAddress' | 'billingAddress' | 'shippingMethod' | 'paymentMethod' | 'installments'>
 
 function toOrder(id: string, data: Record<string, unknown>): Order {
   return { ...(data as unknown as Order), id, createdAt: toIso(data.createdAt) }
@@ -47,10 +48,24 @@ export function useOrders() {
     }
   }
 
+  /** Sipariş yoksa ya da başkasına aitse null (ikisi ayırt edilmez: kural ikisini de reddeder) */
   async function get(id: string): Promise<Order | null> {
     try {
       const snap = await getDoc(doc(context().col, id))
       return snap.exists() ? toOrder(snap.id, snap.data()) : null
+    } catch (e: unknown) {
+      if (e instanceof FirebaseError && e.code === 'permission-denied') return null
+      throw new Error(firebaseErrorMessage(e))
+    }
+  }
+
+  /** Sipariş numarasıyla arar (yalnızca üyenin kendi siparişleri içinde) */
+  async function findByNumber(orderNumber: string): Promise<Order | null> {
+    try {
+      const { col, uid } = context()
+      const snap = await getDocs(query(col, where('userId', '==', uid), where('orderNumber', '==', orderNumber)))
+      const found = snap.docs[0]
+      return found ? toOrder(found.id, found.data()) : null
     } catch (e: unknown) {
       throw new Error(firebaseErrorMessage(e))
     }
@@ -65,5 +80,5 @@ export function useOrders() {
     }
   }
 
-  return { create, list, get, cancel }
+  return { create, list, get, findByNumber, cancel }
 }
