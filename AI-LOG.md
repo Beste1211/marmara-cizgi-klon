@@ -153,3 +153,12 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Build:** `nuxt typecheck`, `nuxt build` ve `nuxt generate` başarılı (183 HTML). Production sürümü emülatörle ve Firebase ayarı olmadan ayrı ayrı denendi; ayar yokken site çalışıyor, girişte açıklayıcı mesaj çıkıyor.
 - **Düzeltme:** `layouts/account.vue` sütunu, `info.vue`'daki mobil taşma hatasının aynısı oluşmasın diye `minmax(0, 1fr)` yapıldı.
 - **Denenmeyen:** Gerçek Firebase projesi; `cart-not-empty` (ödeme sayfası henüz yok). Adres ve sipariş işlemleri ekran olmadığı için konsoldan çağrılarak denendi.
+
+## #18 — Sepet, ödeme, sipariş ve hesap sayfaları (CSR)
+- **Tarih:** 2026-12-19
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **İstem:** "devam edelim" (önceki mesajda 6. adım olarak sunulan kapsam: sepet, ödeme, sipariş onayı, sipariş takip, kalan hesap sayfaları).
+- **Çıktı:** 11 CSR sayfası, `checkout` store'u, `AddressBook`, `CheckoutPaymentForm`, `OrderDetail`, `ConfirmDialog` organism'leri; `OrderCard`, `OrderTimeline`, `ShippingOption`, `FavoriteCard` molecule'leri.
+- **Güvenlik:** Ödeme simülasyon. Kart bilgisi form bileşeninden dışarı çıkmıyor; emülatördeki sipariş belgesinde ve tarayıcı depolamasında kart numarası olmadığı kontrol edildi. Kurallar siparişe tanımsız alan (ör. kart no.) yazılmasını reddediyor; ekranda "gerçek kart bilgisi girmeyin" uyarısı var.
+- **Değerlendirme (tarayıcı):** Misafir sepeti → kayıt → adres → hızlı kargo → 6 taksit → onay: 1.170 + 149,90 + 85,79 vade farkı = 1.405,69 TL, veritabanındaki tutarla aynı. Düğmeye iki kez basınca tek sipariş oluştu. Boş sepetle ödeme sayfası sepete yönlendiriyor (5. adımda denenemeyen `cart-not-empty`). İptal, sipariş arama, favori ve yorum silme, varsayılan adres silme doğru. Production build'de havale + mağazadan teslim siparişi de tamamlandı. 375 px'te taşma ve konsol hatası yok.
+- **Hata/düzeltme:** (1) `AddressFormModal` önceki düzenlemenin kimliğini taşıyordu; düzenlemeden sonra "yeni adres" eski adresin üzerine yazacaktı. Düzeltildi, iki ayrı adres oluştuğu doğrulandı. (2) Adres alanlarına, kurallardaki üst sınırlarla aynı uzunluk doğrulaması eklendi. (3) Taksit oranları ürün sayfası ile ödeme arasında tek dosyaya (`utils/installments.ts`) taşındı. (4) Siparişe `installments` ve `surcharge` eklendi, kurallar ve test güncellendi (19/19).
