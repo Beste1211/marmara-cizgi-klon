@@ -16,7 +16,9 @@
     "postinstall": "nuxt prepare",
     "emulators": "firebase emulators:start --only auth,firestore",
     "dev:emulator": "nuxt dev --dotenv .env.emulator",
-    "test:rules": "firebase emulators:exec --only firestore \"tsx --test tests/rules/firestore.test.ts\""
+    "test:rules": "firebase emulators:exec --only firestore \"tsx --test tests/rules/firestore.test.ts\"",
+    "seed:emulator": "tsx --env-file=.env.emulator scripts/seed-firebase.ts",
+    "seed:firebase": "tsx --env-file=.env scripts/seed-firebase.ts"
   },
   "dependencies": {
     "@pinia/nuxt": "^1.0.4",
