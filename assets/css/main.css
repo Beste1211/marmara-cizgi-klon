@@ -149,3 +149,11 @@ body.no-scroll {
 .auth-lead { margin: calc(var(--space-4) * -1) 0 var(--space-6); color: var(--c-muted); font-size: var(--fs-sm); }
 .auth-note { margin-bottom: var(--space-4); }
 .auth-alt { margin: var(--space-6) 0 0; text-align: center; font-size: var(--fs-sm); }
+
+/* ---- Ödeme adımları (checkout layout) ---- */
+.checkout-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-8); align-items: start; }
+.checkout-title { margin: 0 0 var(--space-4); font-size: var(--fs-xl); font-weight: 900; }
+@media (max-width: 1023px) { .checkout-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } }
+
+/* ---- Hesap sayfalarındaki listeler ---- */
+.account-list { display: flex; flex-direction: column; gap: var(--space-3); }
