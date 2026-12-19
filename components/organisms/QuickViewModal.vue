@@ -53,7 +53,7 @@ function add(): void {
     return
   }
   if (cart.add(p, quantity.value, variant.value)) {
-    toast.success(`"${p.title}" sepete eklendi.`)
+    // Açılan mini sepet zaten onay yerine geçer; bildirim sepetin başlığını örtüyordu
     ui.openDrawer('mini-cart')
   } else {
     toast.error('Bu ürün stokta yok.')

@@ -44,7 +44,7 @@ function addToCart(): void {
     return
   }
   if (cart.add(props.product, quantity.value, variant.value)) {
-    toast.success(`"${props.product.title}" sepete eklendi.`)
+    // Açılan mini sepet zaten onay yerine geçer; bildirim sepetin başlığını örtüyordu
     ui.openDrawer('mini-cart')
   } else {
     toast.error('Bu ürün stokta yok ya da sepetteki adet stok sınırına ulaştı.')
