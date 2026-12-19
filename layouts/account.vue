@@ -16,9 +16,9 @@
 
 <style scoped>
 .layout { min-height: 100vh; display: flex; flex-direction: column; }
-.account-layout { flex: 1; display: grid; grid-template-columns: 260px 1fr; gap: var(--space-8); padding-top: var(--space-8); align-items: start; }
+.account-layout { flex: 1; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-8); padding-top: var(--space-8); align-items: start; }
 .account-layout__content { min-width: 0; }
 @media (max-width: 1023px) {
-  .account-layout { grid-template-columns: 1fr; gap: var(--space-4); padding-top: var(--space-4); }
+  .account-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding-top: var(--space-4); }
 }
 </style>
