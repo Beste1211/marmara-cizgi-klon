@@ -1,6 +1,12 @@
 <script setup lang="ts">
 // PAGE (CSR): sepet. Veri cart store'undan (localStorage) gelir.
-useSeoMeta({ title: 'Sepetim', robots: 'noindex' })
+useSeoMeta({
+  title: 'Sepetim',
+  description: 'Sepetinizdeki ürünler ve sipariş özeti.',
+  ogTitle: 'Sepetim | Marmara Çizgi Dükkan (Klon)',
+  ogDescription: 'Sepetinizdeki ürünler ve sipariş özeti.',
+  robots: 'noindex',
+})
 
 const cart = useCartStore()
 const imageUrl = useImageUrl()

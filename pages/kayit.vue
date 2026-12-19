@@ -1,7 +1,13 @@
 <script setup lang="ts">
 // PAGE (CSR): üye olma.
 definePageMeta({ layout: 'auth', middleware: 'guest' })
-useSeoMeta({ title: 'Üye Ol', robots: 'noindex' })
+useSeoMeta({
+  title: 'Üye Ol',
+  description: 'Marmara Çizgi Dükkan klonuna üye olun.',
+  ogTitle: 'Üye Ol | Marmara Çizgi Dükkan (Klon)',
+  ogDescription: 'Marmara Çizgi Dükkan klonuna üye olun.',
+  robots: 'noindex',
+})
 
 const route = useRoute()
 const loginLink = computed(() =>

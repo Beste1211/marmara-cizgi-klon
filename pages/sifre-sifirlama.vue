@@ -1,7 +1,13 @@
 <script setup lang="ts">
 // PAGE (CSR): şifre sıfırlama bağlantısı isteme.
 definePageMeta({ layout: 'auth', middleware: 'guest' })
-useSeoMeta({ title: 'Şifre Sıfırlama', robots: 'noindex' })
+useSeoMeta({
+  title: 'Şifre Sıfırlama',
+  description: 'Şifrenizi yenilemek için e-posta ile bağlantı isteyin.',
+  ogTitle: 'Şifre Sıfırlama | Marmara Çizgi Dükkan (Klon)',
+  ogDescription: 'Şifrenizi yenilemek için e-posta ile bağlantı isteyin.',
+  robots: 'noindex',
+})
 </script>
 
 <template>

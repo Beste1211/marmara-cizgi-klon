@@ -2,7 +2,13 @@
 // PAGE (CSR): sipariş numarasıyla durum sorgulama. Güvenlik kuralları gereği üye yalnızca kendi siparişini görür.
 import type { Order } from '~/types'
 
-useSeoMeta({ title: 'Sipariş Takip', robots: 'noindex' })
+useSeoMeta({
+  title: 'Sipariş Takip',
+  description: 'Sipariş numaranızla siparişinizin durumunu öğrenin.',
+  ogTitle: 'Sipariş Takip | Marmara Çizgi Dükkan (Klon)',
+  ogDescription: 'Sipariş numaranızla siparişinizin durumunu öğrenin.',
+  robots: 'noindex',
+})
 
 const auth = useAuthStore()
 const { findByNumber } = useOrders()
