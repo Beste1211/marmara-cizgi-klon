@@ -3,21 +3,7 @@
 // TEMSİLÎDİR: gerçek banka/kart programı ve vade oranı içermez; ödeme bu projede simüle edilir.
 const props = defineProps<{ price: number }>()
 
-// Taksit sayısı -> toplam fiyata eklenen vade farkı oranı (örnek değerler)
-const PLANS: ReadonlyArray<{ count: number; rate: number }> = [
-  { count: 1, rate: 0 },
-  { count: 2, rate: 0 },
-  { count: 3, rate: 0 },
-  { count: 6, rate: 0.065 },
-  { count: 9, rate: 0.105 },
-]
-
-const rows = computed(() =>
-  PLANS.map(({ count, rate }) => {
-    const total = Math.round(props.price * (1 + rate) * 100) / 100
-    return { count, rate, total, monthly: Math.round((total / count) * 100) / 100 }
-  }),
-)
+const rows = computed(() => installmentOptions(props.price))
 </script>
 
 <template>
