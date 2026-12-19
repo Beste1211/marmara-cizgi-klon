@@ -172,3 +172,12 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Değerlendirme:** Misafir sepeti girişte hesaba taşındı, çıkışta tarayıcıdan silindi, yeniden girişte ve sayfa yenilemede hesaptan geldi. Üç sipariş durumu ekranda doğru. Kural testleri 21/21. Temiz klonda `npm install`, build ve generate başarılı. 768 px'te 27 sayfada taşma yok.
 - **Teslim belgeleri:** `docs/RAPOR.docx` (taslak; kişisel bölümler öğrenci tarafından doldurulacak), `docs/VIDEO-AKISI.md`.
 - **Denenmeyen:** Gerçek Firebase projesi.
+
+## #20 — Gerçek Firebase projesinin bağlanması
+- **Tarih:** 2026-12-19
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi + firebase-tools
+- **İstem:** "Evet, başlayalım" (gerçek Firebase projesinin adım adım kurulumu).
+- **İş bölümü:** Projeyi, veritabanını ve web uygulamasını öğrenci açtı, `.env` değerlerini kendisi yazdı ve siteye kendisi giriş yaptı. Ajan yalnızca satırların dolu ve biçimlerinin doğru olduğunu denetledi; anahtar ve şifre değerleri ajana gösterilmedi.
+- **Değerlendirme:** Kurallar ve 3 indeks yüklendi. Girişsiz okuma ve yazma denemeleri 403 ile reddedildi. Hesap sayfaları, sepet eşitleme, havale siparişi ve iptal gerçek projede çalıştı, konsol temiz.
+- **Hata/düzeltme:** İlk test şifresi 8 karakterden kısaydı, öğrenci uzattı. Yorum sorgusu ilk dakikalarda indeks hazırlanırken hata verdi; README'ye not eklendi.
+- **Denenmeyen:** Gerçek projede yeni üye kaydı ve şifre sıfırlama e-postası.

@@ -43,6 +43,7 @@ Emülatör kapanınca veriler silinir. `npm run test:rules` güvenlik kuralı te
 npx firebase login
 npx firebase deploy --only firestore --project PROJE_KIMLIGI
 ```
+   İndeksler birkaç dakikada hazır olur; o sürede sipariş listesi ve yorumlar hata verebilir.
 4. İsteğe bağlı: `.env` içindeki `TEST_USER_*` satırlarını doldurup `npm run seed:firebase` ile test kullanıcısı ve örnek sipariş oluşturun.
 
 Değerler eksikse site çalışır, yalnızca üyelik özellikleri kapalı kalır.
@@ -208,7 +209,9 @@ değildir ve sayfanın başında bu açıkça yazar. İletişim bilgileri uydurm
   Nuxt'un kendi iç dosyasıyla ilgili; build ve çalışan sunucu etkilenmedi.
 
 - `npm run test:rules`: 21 testin 21'i geçti (izin verilen ve reddedilen durumlar).
-- Üyelik akışları **yalnızca Firebase Emulator** ile denendi; gerçek bir Firebase projesine karşı denenmedi.
+- Üyelik akışlarının tamamı Firebase Emulator ile denendi. **Gerçek Firebase projesinde** (geliştirme sunucusuyla) kurallar ve indeksler yüklendi;
+  giriş, hesap sayfaları, sepetin hesaptan geri gelmesi, havale ile sipariş ve sipariş iptali denendi. Giriş yapmadan
+  `users`, `carts` ve `orders` okuma istekleri reddedildi. Kayıt ve şifre sıfırlama e-postası gerçek projede denenmedi.
 
 - **Temiz kurulum:** depo ayrı bir klasöre klonlandı; `npm install`, `nuxt build` ve `nuxt generate` hatasız tamamlandı (190 HTML).
 - Mobil (375 px), tablet (768 px) ve masaüstü (1280 px) genişliklerinde denendi; gezilen sayfalarda yatay taşma yok.
