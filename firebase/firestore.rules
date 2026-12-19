@@ -1,0 +1,135 @@
+rules_version = '2';
+
+// Marmara Çizgi Dükkan klonu — Firestore güvenlik kuralları.
+// Testleri: npm run test:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Yardımcılar ----
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function text(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    // ---- Profil: yalnızca sahibi ----
+    match /users/{uid} {
+      function validProfile(d) {
+        return d.keys().hasOnly(['uid', 'email', 'firstName', 'lastName', 'phone', 'birthDate', 'newsletter', 'createdAt'])
+          && d.keys().hasAll(['uid', 'email', 'firstName', 'lastName', 'phone', 'birthDate', 'newsletter', 'createdAt'])
+          && d.uid == uid
+          && d.email == request.auth.token.email
+          && text(d.firstName, 2, 50)
+          && text(d.lastName, 2, 50)
+          && text(d.phone, 0, 20)
+          && (d.birthDate == null || text(d.birthDate, 10, 10))
+          && d.newsletter is bool
+          && d.createdAt is timestamp;
+      }
+
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && validProfile(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(uid) && validProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+
+      // ---- Adresler: yalnızca sahibi ----
+      match /addresses/{addressId} {
+        function validAddress(d) {
+          return d.keys().hasOnly(['title', 'firstName', 'lastName', 'phone', 'city', 'district', 'neighborhood', 'addressLine', 'postalCode', 'isDefault'])
+            && text(d.title, 1, 20)
+            && text(d.firstName, 2, 50)
+            && text(d.lastName, 2, 50)
+            && text(d.phone, 10, 20)
+            && text(d.city, 2, 30)
+            && text(d.district, 1, 50)
+            && text(d.neighborhood, 1, 80)
+            && text(d.addressLine, 10, 300)
+            && d.postalCode is string && d.postalCode.matches('^[0-9]{5}$')
+            && d.isDefault is bool;
+        }
+
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validAddress(request.resource.data);
+      }
+
+      // ---- Favoriler: yalnızca sahibi; belge kimliği ürün kimliğidir ----
+      match /favorites/{productId} {
+        function validFavorite(d) {
+          return d.keys().hasOnly(['productId', 'slug', 'title', 'image', 'price', 'oldPrice', 'addedAt'])
+            && d.productId == productId
+            && text(d.slug, 1, 200)
+            && text(d.title, 1, 200)
+            && text(d.image, 0, 300)
+            && d.price is number && d.price >= 0
+            && (d.oldPrice == null || d.oldPrice is number)
+            && text(d.addedAt, 10, 40);
+        }
+
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validFavorite(request.resource.data);
+      }
+    }
+
+    // ---- Siparişler: sahibi oluşturur ve okur; tek değişiklik "hazırlanıyor" iken iptal ----
+    match /orders/{orderId} {
+      function validOrder(d) {
+        return d.keys().hasOnly(['orderNumber', 'userId', 'items', 'totals', 'shippingAddress', 'billingAddress', 'shippingMethod', 'paymentMethod', 'status', 'trackingCode', 'createdAt'])
+          && d.userId == request.auth.uid
+          && d.orderNumber is string && d.orderNumber.matches('^MC[0-9]{6}$')
+          && d.items is list && d.items.size() >= 1 && d.items.size() <= 50
+          && d.totals.keys().hasOnly(['subtotal', 'discount', 'shipping', 'total'])
+          && d.totals.subtotal is number && d.totals.subtotal >= 0
+          && d.totals.total is number && d.totals.total >= 0
+          && d.shippingAddress is map
+          && d.billingAddress is map
+          && d.shippingMethod in ['standart', 'hizli', 'magazadan-teslim']
+          && d.paymentMethod in ['kredi-karti', 'havale', 'kapida-odeme']
+          && d.status == 'hazirlaniyor'
+          && d.trackingCode == null
+          && d.createdAt == request.time;
+      }
+
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn() && validOrder(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.userId == request.auth.uid
+        && resource.data.status == 'hazirlaniyor'
+        && request.resource.data.status == 'iptal'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if false;
+    }
+
+    // ---- Üye yorumları: herkes okur; üye her ürüne bir kez, kendi adıyla yazar; yalnızca sahibi siler ----
+    match /reviews/{reviewId} {
+      // Herkese açık ad profildeki addan türetilir: "Ayşe Yılmaz" -> "Ayşe Y."
+      function publicName() {
+        let p = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+        return p.firstName + ' ' + p.lastName[0:1] + '.';
+      }
+      function validReview(d) {
+        return d.keys().hasOnly(['productId', 'productTitle', 'userId', 'userName', 'rating', 'comment', 'createdAt'])
+          && d.userId == request.auth.uid
+          && text(d.productId, 1, 40)
+          && reviewId == d.productId + '_' + request.auth.uid
+          && text(d.productTitle, 1, 200)
+          && d.rating is int && d.rating >= 1 && d.rating <= 5
+          && text(d.comment, 10, 1000)
+          && d.createdAt == request.time
+          && d.userName == publicName();
+      }
+
+      allow read: if true;
+      allow create: if signedIn() && validReview(request.resource.data);
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Yukarıda izin verilmeyen her şey reddedilir (Firestore'un varsayılanı).
+  }
+}
