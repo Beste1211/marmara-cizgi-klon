@@ -143,3 +143,9 @@ body.no-scroll {
   .page-head { padding-bottom: var(--space-4); }
   .page-head__title { font-size: var(--fs-lg); }
 }
+
+/* ---- Giriş / kayıt / şifre sayfaları (auth layout) ---- */
+.auth-title { margin: 0 0 var(--space-6); font-size: var(--fs-xl); font-weight: 900; }
+.auth-lead { margin: calc(var(--space-4) * -1) 0 var(--space-6); color: var(--c-muted); font-size: var(--fs-sm); }
+.auth-note { margin-bottom: var(--space-4); }
+.auth-alt { margin: var(--space-6) 0 0; text-align: center; font-size: var(--fs-sm); }
