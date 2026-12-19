@@ -1,4 +1,5 @@
-// Favoriler. Misafirde localStorage; girişli kullanıcıda (5. adım) Firestore favorites/{uid}.
+// Favoriler. localStorage'da tutulur; giriş yapılınca plugins/sync-favorites.client.ts
+// Firestore users/{uid}/favorites ile eşitler.
 import type { FavoriteItem, Product } from '~/types'
 
 const STORAGE_KEY = 'mc-favorites'
@@ -59,5 +60,5 @@ export const useFavoritesStore = defineStore('favorites', () => {
     { deep: true },
   )
 
-  return { items, count, has, toggle, remove, replaceAll, restore }
+  return { items, restored, count, has, toggle, remove, replaceAll, restore }
 })
