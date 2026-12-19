@@ -31,6 +31,8 @@ npm run emulators         # Auth :9099, Firestore :8080, arayüz http://localhos
 npm run api
 npm run dev:emulator      # .env yerine .env.emulator (gizli bilgi içermeyen demo değerler) kullanır
 ```
+Dördüncü bir terminalde `npm run seed:emulator` test kullanıcısını, 3 örnek siparişi (hazırlanıyor, kargoda, teslim edildi),
+bir adres, favori ve yorum oluşturur. Giriş bilgileri `.env.emulator` içindeki `TEST_USER_*` satırlarındadır.
 Emülatör kapanınca veriler silinir. `npm run test:rules` güvenlik kuralı testlerini kendi emülatörüyle çalıştırır.
 
 ### Gerçek Firebase projesi
@@ -41,6 +43,8 @@ Emülatör kapanınca veriler silinir. `npm run test:rules` güvenlik kuralı te
 npx firebase login
 npx firebase deploy --only firestore --project PROJE_KIMLIGI
 ```
+4. İsteğe bağlı: `.env` içindeki `TEST_USER_*` satırlarını doldurup `npm run seed:firebase` ile test kullanıcısı ve örnek sipariş oluşturun.
+
 Değerler eksikse site çalışır, yalnızca üyelik özellikleri kapalı kalır.
 
 **Build notları**
@@ -64,10 +68,12 @@ Değerler eksikse site çalışır, yalnızca üyelik özellikleri kapalı kalı
 ├── middleware/         # auth, guest, cart-not-empty
 ├── types/              # Merkezi TypeScript tipleri
 ├── utils/              # Saf yardımcı fonksiyonlar (fiyat biçimleme, kampanya durumu, etiket adları)
-├── plugins/            # firebase.client.ts, sync-favorites.client.ts
+├── plugins/            # firebase.client.ts, sync-favorites.client.ts, sync-cart.client.ts
 ├── server-api/         # Express uygulaması + data/*.json
 ├── firebase/           # firestore.rules, firestore.indexes.json
+├── scripts/            # seed-firebase.ts (test kullanıcısı)
 ├── tests/rules/        # Güvenlik kuralı testleri
+├── docs/               # Kısa rapor ve demo videosu akışı
 ├── error.vue           # 404 / 500 hata sayfası (bir "page" sayılmaz)
 ├── nuxt.config.ts      # routeRules, runtimeConfig
 ├── AGENTS.md           # Yapay zeka ajanı kural dosyası
@@ -92,6 +98,7 @@ Değerler eksikse site çalışır, yalnızca üyelik özellikleri kapalı kalı
 | `users/{uid}` | Profil | Sahibi | Sahibi (silinemez) |
 | `users/{uid}/addresses/{id}` | Adresler | Sahibi | Sahibi |
 | `users/{uid}/favorites/{productId}` | Favoriler | Sahibi | Sahibi |
+| `carts/{uid}` | Sepet (misafirde yalnızca tarayıcıda) | Sahibi | Sahibi |
 | `orders/{id}` | Siparişler (simülasyon) | Sahibi | Sahibi oluşturur; yalnızca "hazırlanıyor" iken iptal eder |
 | `reviews/{productId_uid}` | Üye yorumları (ürün başına 1) | Herkes | Üye kendi adıyla yazar, kendi yorumunu siler |
 
@@ -200,18 +207,20 @@ değildir ve sayfanın başında bu açıkça yazar. İletişim bilgileri uydurm
 - Build çıktısında bir Nitro uyarısı var (`cache-driver.js ... treating it as an external dependency`).
   Nuxt'un kendi iç dosyasıyla ilgili; build ve çalışan sunucu etkilenmedi.
 
-- `npm run test:rules`: 19 testin 19'u geçti (izin verilen ve reddedilen durumlar).
+- `npm run test:rules`: 21 testin 21'i geçti (izin verilen ve reddedilen durumlar).
 - Üyelik akışları **yalnızca Firebase Emulator** ile denendi; gerçek bir Firebase projesine karşı denenmedi.
+
+- **Temiz kurulum:** depo ayrı bir klasöre klonlandı; `npm install`, `nuxt build` ve `nuxt generate` hatasız tamamlandı (190 HTML).
+- Mobil (375 px), tablet (768 px) ve masaüstü (1280 px) genişliklerinde denendi; gezilen sayfalarda yatay taşma yok.
 
 ## Bilinen eksikler
 _Bu liste her adımda güncellenir; tamamlanmamış hiçbir özellik tamamlanmış gösterilmez._
 - **Sipariş durumu kendiliğinden ilerlemez:** yönetim paneli veya gerçek kargo yok; sipariş "Hazırlanıyor" kalır ya da üye iptal eder.
-  "Kargoda" ve "Teslim Edildi" görünümleri hazır ama bu durumdaki bir siparişle ekranda denenmedi.
+  "Kargoda" ve "Teslim Edildi" görünümleri yalnızca emülatördeki örnek siparişlerle görülebilir.
 - **Stok düşmez:** sipariş verilince Express'teki ürün stoğu değişmez (simülasyon).
 - **Ödeme sırasında sayfa yenilenirse** adres adımına dönülür; seçimler bilerek yalnızca bellekte tutulur.
 - **Misafir siparişi yok:** ödeme ve sipariş takip için giriş gerekir.
 - **Üye yorumları** ürünün yıldız ortalamasına ve yorum sayısına katılmaz (o sayılar Express'teki örnek veriden gelir).
 - **Araç sürümü:** `firebase-tools` 16 Java 25 istediği için 15 sürümü kullanılıyor.
-- **Bilinen görsel kusur:** toast bildirimi mini sepet açıkken sepet başlığının üstüne biniyor.
 - **Geliştirme modu:** Vue Transition `_leaveCb` hatası, açık sayfanın dosyası düzenlenirken (HMR) konsolda
   görüldü. Temiz yüklemede, istemci gezintilerinde ve production build'de tekrarlanmadı.

@@ -162,3 +162,13 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Güvenlik:** Ödeme simülasyon. Kart bilgisi form bileşeninden dışarı çıkmıyor; emülatördeki sipariş belgesinde ve tarayıcı depolamasında kart numarası olmadığı kontrol edildi. Kurallar siparişe tanımsız alan (ör. kart no.) yazılmasını reddediyor; ekranda "gerçek kart bilgisi girmeyin" uyarısı var.
 - **Değerlendirme (tarayıcı):** Misafir sepeti → kayıt → adres → hızlı kargo → 6 taksit → onay: 1.170 + 149,90 + 85,79 vade farkı = 1.405,69 TL, veritabanındaki tutarla aynı. Düğmeye iki kez basınca tek sipariş oluştu. Boş sepetle ödeme sayfası sepete yönlendiriyor (5. adımda denenemeyen `cart-not-empty`). İptal, sipariş arama, favori ve yorum silme, varsayılan adres silme doğru. Production build'de havale + mağazadan teslim siparişi de tamamlandı. 375 px'te taşma ve konsol hatası yok.
 - **Hata/düzeltme:** (1) `AddressFormModal` önceki düzenlemenin kimliğini taşıyordu; düzenlemeden sonra "yeni adres" eski adresin üzerine yazacaktı. Düzeltildi, iki ayrı adres oluştuğu doğrulandı. (2) Adres alanlarına, kurallardaki üst sınırlarla aynı uzunluk doğrulaması eklendi. (3) Taksit oranları ürün sayfası ile ödeme arasında tek dosyaya (`utils/installments.ts`) taşındı. (4) Siparişe `installments` ve `surcharge` eklendi, kurallar ve test güncellendi (19/19).
+
+## #19 — PDF kontrolü, eksiklerin kapatılması ve teslim belgeleri
+- **Tarih:** 2026-12-19
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **İstem:** "7. adıma geç" (PDF maddelerinin tek tek kontrolü, görsel düzeltmeler, rapor taslağı).
+- **Kontrolde bulunan eksikler:** (1) PDF sepeti kullanıcıya özel veri olarak Firebase'de istiyor, sepet yalnızca tarayıcıdaydı → `carts/{uid}`, kuralı ve eşitleme plugin'i eklendi. (2) "En az 1 test kullanıcısı ve örnek sipariş" yoktu → `scripts/seed-firebase.ts`. (3) Gizlilik politikası ayrı adıyla yoktu → KVKK sayfası genişletildi. (4) Beş CSR sayfasında açıklama ve Open Graph etiketi yoktu → eklendi.
+- **Hata/düzeltme:** Gizlilik metni yorumları "yalnızca size ait" diye anlatıyordu, oysa yorumlar herkese açık; düzeltildi. Sepete ekleme bildirimi mini sepetin başlığını örtüyordu; açılan sepet zaten onay olduğu için bildirim kaldırıldı.
+- **Değerlendirme:** Misafir sepeti girişte hesaba taşındı, çıkışta tarayıcıdan silindi, yeniden girişte ve sayfa yenilemede hesaptan geldi. Üç sipariş durumu ekranda doğru. Kural testleri 21/21. Temiz klonda `npm install`, build ve generate başarılı. 768 px'te 27 sayfada taşma yok.
+- **Teslim belgeleri:** `docs/RAPOR.docx` (taslak; kişisel bölümler öğrenci tarafından doldurulacak), `docs/VIDEO-AKISI.md`.
+- **Denenmeyen:** Gerçek Firebase projesi.
