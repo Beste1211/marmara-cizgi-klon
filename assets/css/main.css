@@ -5,23 +5,24 @@
    ========================================================== */
 :root {
   --c-black: #000000;
-  --c-text: #1a1a1a;
-  --c-muted: #6b6b6b;
+  --c-text: #3c363c;
+  --c-muted: #747474;
   --c-border: #e5e5e5;
   --c-bg: #ffffff;
-  --c-bg-soft: #f2f2f2;
-  --c-accent: #19d3c5;       /* turkuaz vurgu (buton) */
-  --c-accent-dark: #10b3a7;
+  --c-bg-soft: #f3f3f3;
+  --c-bg-softer: #f9f9f9;
+  --c-accent: #00d8c1;       /* turkuaz vurgu (buton) */
+  --c-accent-dark: #00b8a4;
   --c-danger: #e53935;       /* indirim rozeti / hata */
   --c-success: #2e7d32;
   --c-warning: #f9a825;
 
-  --font-base: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-base: 'Kanit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --fs-xs: 12px;
-  --fs-sm: 14px;
-  --fs-md: 16px;
-  --fs-lg: 20px;
-  --fs-xl: 28px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 18px;
+  --fs-xl: 30px;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -59,7 +60,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-base);
-  font-size: var(--fs-md);
+  font-size: var(--fs-sm);
   color: var(--c-text);
   background: var(--c-bg);
   -webkit-font-smoothing: antialiased;

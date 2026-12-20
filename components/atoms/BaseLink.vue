@@ -29,10 +29,11 @@ withDefaults(
 .base-link--muted:hover { color: var(--c-text); }
 .base-link--underline { text-decoration: underline; text-underline-offset: 3px; }
 .base-link--nav {
-  font-weight: 800;
-  font-size: 13px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #111;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.1px;
 }
 .base-link--nav:hover,
 .base-link--nav.router-link-active { color: var(--c-accent-dark); }

@@ -33,8 +33,8 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        // Nunito: SIL Open Font License — serbest kullanımlı yazı tipi
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap' },
+        // Kanit: SIL Open Font License — serbest kullanımlı yazı tipi (hedef sitedeki yazı tipi)
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap' },
       ],
     },
     pageTransition: { name: 'page', mode: 'out-in' },

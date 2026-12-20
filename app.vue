@@ -24,7 +24,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <NuxtLoadingIndicator color="#19d3c5" />
+  <NuxtLoadingIndicator color="#00d8c1" />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
