@@ -1,11 +1,12 @@
 // Arayüz durumu: açık modal, açık çekmece ve bildirimler (toast).
 // Aynı anda yalnızca bir modal ve bir çekmece açık olabilir.
-import type { DrawerName, ModalName, Toast, ToastType } from '~/types'
+import type { AddedToCartInfo, DrawerName, ModalName, Toast, ToastType } from '~/types'
 
 export const useUiStore = defineStore('ui', () => {
   const activeModal = ref<ModalName>(null)
   const activeDrawer = ref<DrawerName>(null)
   const quickViewSlug = ref<string | null>(null)
+  const addedToCart = ref<AddedToCartInfo | null>(null)
   const toasts = ref<Toast[]>([])
   let nextToastId = 1
 
@@ -22,6 +23,12 @@ export const useUiStore = defineStore('ui', () => {
   function openQuickView(slug: string): void {
     quickViewSlug.value = slug
     openModal('quick-view')
+  }
+
+  /** Hedef sitedeki gibi ortada "Ürün Başarıyla Sepete Eklendi" kutusunu açar */
+  function showAddedToCart(info: AddedToCartInfo): void {
+    addedToCart.value = info
+    openModal('added-to-cart')
   }
 
   function openDrawer(name: Exclude<DrawerName, null>): void {
@@ -47,10 +54,12 @@ export const useUiStore = defineStore('ui', () => {
     activeModal,
     activeDrawer,
     quickViewSlug,
+    addedToCart,
     toasts,
     openModal,
     closeModal,
     openQuickView,
+    showAddedToCart,
     openDrawer,
     closeDrawer,
     addToast,

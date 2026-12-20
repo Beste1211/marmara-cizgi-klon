@@ -63,6 +63,8 @@ withDefaults(
 .btn--primary { background: #000; color: #fff; }
 .btn--primary:hover:not(:disabled) { background: #333; }
 .btn--secondary { background: var(--c-black); color: #fff; }
+.btn--accent { background: var(--c-accent); color: #fff; }
+.btn--accent:hover:not(:disabled) { background: var(--c-accent-dark); }
 .btn--secondary:hover:not(:disabled) { background: #333; }
 .btn--outline { background: #fff; color: var(--c-text); border-color: var(--c-text); }
 .btn--outline:hover:not(:disabled) { border-color: var(--c-black); }

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 // MOLECULE: modal pencere kabuğu. Teleport ile body'ye taşınır; Esc ve arka plan tıklaması kapatır;
 // açıkken sayfa kaydırması kilitlenir ve odak pencereye taşınır. İçerik slot ile gelir.
-const props = withDefaults(defineProps<{ open: boolean; title: string; size?: 'sm' | 'md' | 'lg' }>(), { size: 'md' })
+// variant="plain": hedef sitedeki sepet onayı gibi çizgisiz başlık, köşeli panel, küçük başlık yazısı
+const props = withDefaults(
+  defineProps<{ open: boolean; title: string; size?: 'sm' | 'md' | 'lg'; variant?: 'default' | 'plain' }>(),
+  { size: 'md', variant: 'default' },
+)
 const emit = defineEmits<{ close: [] }>()
 
 const panel = ref<HTMLElement | null>(null)
@@ -40,14 +44,14 @@ onBeforeUnmount(() => {
         <div
           ref="panel"
           class="modal__panel"
-          :class="`modal__panel--${size}`"
+          :class="[`modal__panel--${size}`, `modal__panel--${variant}`]"
           role="dialog"
           aria-modal="true"
           :aria-labelledby="titleId"
           tabindex="-1"
         >
           <header class="modal__head">
-            <h2 :id="titleId" class="modal__title">{{ title }}</h2>
+            <h2 :id="titleId" class="modal__title">{{ title }} <slot name="title-extra" /></h2>
             <button type="button" class="modal__close" aria-label="Kapat" @click="emit('close')">
               <BaseIcon name="close" />
             </button>
@@ -95,6 +99,10 @@ onBeforeUnmount(() => {
 .modal__title { margin: 0; font-size: var(--fs-lg); }
 .modal__close { border: none; background: none; cursor: pointer; padding: 4px; display: grid; }
 .modal__body { padding: var(--space-6); }
+.modal__panel--plain { max-width: 510px; border-radius: 0; }
+.modal__panel--plain .modal__head { border-bottom: none; padding: 15px 15px 0; }
+.modal__panel--plain .modal__title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.modal__panel--plain .modal__body { padding: 15px; }
 
 .modal-enter-active,
 .modal-leave-active { transition: opacity 0.2s; }
@@ -107,6 +115,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 767px) {
   .modal { padding: 0; place-items: end center; }
+  .modal:has(.modal__panel--plain) { padding: var(--space-4); place-items: center; }
   .modal__panel { border-radius: var(--radius-md) var(--radius-md) 0 0; max-height: 92vh; }
   .modal__body { padding: var(--space-4); }
   .modal__head { padding: var(--space-3) var(--space-4); }

@@ -17,17 +17,14 @@ const isFavorite = computed(() => favorites.has(props.product.id))
 const link = computed(() => `/urun/${props.product.slug}`)
 
 function addToCart(): void {
-  // Varyantlı ürünlerde önce kapak türü seçilmeli: hızlı önizlemeyi aç
-  if (props.product.variants.length > 0) {
-    ui.openQuickView(props.product.slug)
+  // Hedef sitedeki gibi karttan doğrudan eklenir; kapak seçenekli üründe stokta olan ilk kapak seçilir
+  const p = props.product
+  const variant = p.variants.length ? p.variants.find((v) => v.stock > 0) ?? null : null
+  if ((p.variants.length && !variant) || !cart.add(p, 1, variant)) {
+    toast.error('Bu ürün stokta yok.')
     return
   }
-  if (cart.add(props.product)) {
-    // Açılan mini sepet zaten onay yerine geçer; bildirim sepetin başlığını örtüyordu
-    ui.openDrawer('mini-cart')
-  } else {
-    toast.error('Bu ürün stokta yok.')
-  }
+  ui.showAddedToCart({ productId: p.id, variantId: variant?.id ?? null, brandId: p.brandId })
 }
 
 function toggleFavorite(): void {
@@ -126,11 +123,19 @@ function toggleFavorite(): void {
 .card__title:hover { color: var(--c-accent-dark); }
 .card__price { margin-top: auto; }
 
-@media (max-width: 767px) {
-  .card { padding: 8px 8px 12px; }
+/* Hedef: tablet ve telefonda başlık 12px, fiyat 16px; favori/sepet simgeleri hep görünür */
+@media (max-width: 1023px) {
+  .card { padding: 10px 10px 14px; }
   .card__title { font-size: 12px; }
-  .card__price :deep(.price--current) { font-size: 15px; }
-  .card__price :deep(.price--old) { font-size: 12px; }
+  .card__price :deep(.price--current) { font-size: 16px; }
+  .card__price :deep(.price--old) { font-size: 13px; }
+  .card__actions { opacity: 1; }
+  .card__quick { display: none; }
+  .card:hover .card__image { opacity: 1; }
+  .card:hover .card__tags { opacity: 1; }
+}
+@media (max-width: 575px) {
+  .card { padding: 8px 8px 12px; }
 }
 /* Dokunmatik cihazlarda hover yok: simgeler hep görünür, görsel soluklaşmaz */
 @media (hover: none) {

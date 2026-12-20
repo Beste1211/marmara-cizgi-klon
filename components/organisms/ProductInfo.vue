@@ -44,8 +44,8 @@ function addToCart(): void {
     return
   }
   if (cart.add(props.product, quantity.value, variant.value)) {
-    // Açılan mini sepet zaten onay yerine geçer; bildirim sepetin başlığını örtüyordu
-    ui.openDrawer('mini-cart')
+    // Hedef sitedeki gibi ortada onay kutusu açılır
+    ui.showAddedToCart({ productId: props.product.id, variantId: variant.value?.id ?? null, brandId: props.product.brandId })
   } else {
     toast.error('Bu ürün stokta yok ya da sepetteki adet stok sınırına ulaştı.')
   }

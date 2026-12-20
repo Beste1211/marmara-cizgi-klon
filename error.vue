@@ -79,6 +79,7 @@ if (import.meta.dev && !is404.value) console.error(props.error)
   <MobileMenu />
   <LoginModal />
   <QuickViewModal />
+  <AddedToCartModal />
   <ToastContainer />
 </template>
 

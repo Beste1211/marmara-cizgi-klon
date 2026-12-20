@@ -53,8 +53,7 @@ function add(): void {
     return
   }
   if (cart.add(p, quantity.value, variant.value)) {
-    // Açılan mini sepet zaten onay yerine geçer; bildirim sepetin başlığını örtüyordu
-    ui.openDrawer('mini-cart')
+    ui.showAddedToCart({ productId: p.id, variantId: variant.value?.id ?? null, brandId: p.brandId })
   } else {
     toast.error('Bu ürün stokta yok.')
   }

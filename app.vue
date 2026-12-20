@@ -32,5 +32,6 @@ useSeoMeta({
   <MobileMenu />
   <LoginModal />
   <QuickViewModal />
+  <AddedToCartModal />
   <ToastContainer />
 </template>
