@@ -37,7 +37,7 @@ export type ValidationRule = (value: unknown) => string | true
 
 export type IconName =
   | 'search' | 'user' | 'bag' | 'cart' | 'heart' | 'truck' | 'close' | 'menu'
-  | 'chevron-left' | 'chevron-right' | 'chevron-down' | 'chevron-up'
+  | 'chevron-left' | 'chevron-right' | 'chevron-down' | 'chevron-up' | 'arrow-up'
   | 'plus' | 'minus' | 'trash' | 'star' | 'eye' | 'check' | 'filter'
   | 'map-pin' | 'package' | 'logout' | 'info' | 'alert' | 'phone' | 'mail'
   | 'lock' | 'home' | 'message' | 'instagram' | 'youtube' | 'facebook' | 'edit'

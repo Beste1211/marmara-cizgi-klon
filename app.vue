@@ -33,5 +33,6 @@ useSeoMeta({
   <LoginModal />
   <QuickViewModal />
   <AddedToCartModal />
+  <ScrollToTop />
   <ToastContainer />
 </template>

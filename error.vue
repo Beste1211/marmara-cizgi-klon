@@ -80,6 +80,7 @@ if (import.meta.dev && !is404.value) console.error(props.error)
   <LoginModal />
   <QuickViewModal />
   <AddedToCartModal />
+  <ScrollToTop />
   <ToastContainer />
 </template>
 

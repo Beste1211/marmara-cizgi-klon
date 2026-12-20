@@ -18,6 +18,7 @@ export const ICON_PATHS: Record<IconName, string[]> = {
   'chevron-right': ['M9 5l7 7-7 7'],
   'chevron-down': ['M5 9l7 7 7-7'],
   'chevron-up': ['M5 15l7-7 7 7'],
+  'arrow-up': ['M12 19V5', 'M6 11l6-6 6 6'],
   plus: ['M12 5v14', 'M5 12h14'],
   minus: ['M5 12h14'],
   trash: ['M4 7h16', 'M10 11v6', 'M14 11v6', 'M6 7l1 13h10l1-13', 'M9 7V4h6v3'],
