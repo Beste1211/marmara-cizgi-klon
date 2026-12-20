@@ -15,7 +15,12 @@ const redirect = computed(() => (typeof route.query.redirect === 'string' ? safe
 
 <template>
   <div>
-    <h1 class="auth-title">Giriş Yap</h1>
+    <!-- Hedef sitedeki "ÜYE GİRİŞİ | ÜYE KAYIT" sekmeleri -->
+    <nav class="auth-tabs" aria-label="Üyelik">
+      <NuxtLink to="/giris" class="auth-tabs__link is-active" aria-current="page">Üye Girişi</NuxtLink>
+      <NuxtLink to="/kayit" class="auth-tabs__link">Üye Kayıt</NuxtLink>
+    </nav>
+    <h1 class="auth-title visually-hidden">Giriş Yap</h1>
     <BaseNotice v-if="redirect" class="auth-note"><p>Devam etmek için giriş yapın.</p></BaseNotice>
     <LoginForm :redirect="redirect" @success="navigateTo(safeRedirect(redirect))" />
   </div>

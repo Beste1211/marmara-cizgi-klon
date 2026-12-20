@@ -17,7 +17,11 @@ const loginLink = computed(() =>
 
 <template>
   <div>
-    <h1 class="auth-title">Üye Ol</h1>
+    <nav class="auth-tabs" aria-label="Üyelik">
+      <NuxtLink :to="loginLink" class="auth-tabs__link">Üye Girişi</NuxtLink>
+      <NuxtLink to="/kayit" class="auth-tabs__link is-active" aria-current="page">Üye Kayıt</NuxtLink>
+    </nav>
+    <h1 class="auth-title visually-hidden">Üye Ol</h1>
     <RegisterForm @success="navigateTo(safeRedirect(route.query.redirect))" />
     <p class="auth-alt">Zaten üye misiniz? <BaseLink :to="loginLink" variant="underline">Giriş yapın</BaseLink></p>
   </div>

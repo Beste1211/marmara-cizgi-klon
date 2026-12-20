@@ -147,6 +147,10 @@ body.no-scroll {
 
 /* ---- Giriş / kayıt / şifre sayfaları (auth layout) ---- */
 .auth-title { margin: 0 0 var(--space-6); font-size: var(--fs-xl); font-weight: 900; }
+/* Giriş/kayıt sekmeleri (hedef sitedeki "ÜYE GİRİŞİ | ÜYE KAYIT") */
+.auth-tabs { display: flex; justify-content: center; gap: 18px; margin-bottom: 24px; }
+.auth-tabs__link { font-size: 12px; text-transform: uppercase; color: var(--c-muted); }
+.auth-tabs__link.is-active { color: var(--c-text); font-weight: 700; }
 .auth-lead { margin: calc(var(--space-4) * -1) 0 var(--space-6); color: var(--c-muted); font-size: var(--fs-sm); }
 .auth-note { margin-bottom: var(--space-4); }
 .auth-alt { margin: var(--space-6) 0 0; text-align: center; font-size: var(--fs-sm); }

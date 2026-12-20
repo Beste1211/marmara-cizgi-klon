@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // PAGE (CSR): sepet. Veri cart store'undan (localStorage) gelir.
+import type { Product } from '~/types'
+
 useSeoMeta({
   title: 'Sepetim',
   description: 'Sepetinizdeki ürünler ve sipariş özeti.',
@@ -12,6 +14,12 @@ const cart = useCartStore()
 const imageUrl = useImageUrl()
 cart.restore() // sayfa yalnızca istemcide çizilir; "sepet boş" ekranı bir an görünmesin
 
+// Boş sepette hedef sitedeki gibi "Kargo Sıfırlayan Ürünler" önerilir
+const api = useApi()
+const suggestions = useLazyAsyncData('sepet-oneriler', () =>
+  api.getPage<Product>('/products', { tag: 'kargo-bedava', limit: 8 }).then((r) => r.data),
+)
+
 const confirming = ref(false)
 function clearAll(): void {
   cart.clear()
@@ -21,13 +29,20 @@ function clearAll(): void {
 
 <template>
   <div class="container cart-page">
-    <header class="page-head">
+    <header class="page-head" :class="{ 'visually-hidden': !cart.items.length }">
       <h1 class="page-head__title">Sepetim<template v-if="cart.count"> ({{ cart.count }})</template></h1>
     </header>
 
-    <EmptyState v-if="!cart.items.length" icon="bag" title="Sepetiniz boş" description="Beğendiğiniz ürünleri sepete ekleyerek alışverişe başlayın.">
-      <BaseButton @click="navigateTo('/kategoriler')">Alışverişe Başla</BaseButton>
-    </EmptyState>
+    <template v-if="!cart.items.length">
+      <EmptyState icon="bag" title="Sepetiniz Boş" description="Alışverişe sizin için önerdiğimiz ürünlere göz atarak başlayabilirsiniz.">
+        <BaseButton @click="navigateTo('/')"><BaseIcon name="chevron-left" :size="14" /> Alışverişe Dön</BaseButton>
+      </EmptyState>
+      <ProductCarousel
+        v-if="suggestions.data.value?.length"
+        title="Kargo Sıfırlayan Ürünler"
+        :products="suggestions.data.value"
+      />
+    </template>
 
     <div v-else class="cart-page__cols">
       <section aria-label="Sepetteki ürünler">
