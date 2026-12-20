@@ -208,3 +208,11 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Bulunan farklar ve çıktı:** (1) Hedefte karttan veya ürün sayfasından eklenince ortada "Ürün Başarıyla Sepete Eklendi" kutusu açılıyor, bizde yan panel açılıyordu → `AddedToCartModal` organism'i ve `ui.showAddedToCart`. Kapak seçenekli üründe karttan eklemek önce hızlı önizlemeyi açıyordu; hedefteki gibi doğrudan (stokta olan ilk kapakla) eklenir oldu. (2) Sepet sayfası hedefteki tablolu düzene çevrildi: üstte ücretsiz kargo çubuğu, Ürün Bilgileri/Miktar/Fiyat/Toplam/Sil sütunları, sağda Alışverişe Dön, Kupon Kodu Ekle (simülasyon), Alışveriş Notu, özet ve Satın Al. (3) Boş durum yazıları 24px/600 başlık, 14px açıklama; mini sepet metni 13px, düğme 14px normal. (4) Tablette ürün ızgarası 3 sütun, sepet önerileri 2'li; kart başlığı 12px, fiyat 16px ve simgeler hep görünür.
 - **Değerlendirme:** Typecheck 0 hata, `npm run build` başarılı. Karttan ve ürün sayfasından ekleme, Sepete Git, sepet sayfası 1280/700/375 px'te tarayıcıda denendi.
 
+
+## #24 — Alt bilgi, sabit başlık ve "yukarı çık" düğmesi
+- **Tarih:** 2026-12-21
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **İstem (özet, kullanıcının sözleriyle):** "en alttaki bilgi hızlı erişim adres kısmı bizimkinde alt alta, hedef sırada yan yana görünüyor ekran bölündüğünde" / "üstteki MC simgesi biz ekranı aşağı indirdiğimizde bizde görünmeye devam ediyor … asıl sitesinde görünmüyor."
+- **Yöntem:** Hedef site 750, 800 ve 1280 px'te elle açılıp ölçüldü (kazıma yok).
+- **Bulunan farklar ve çıktı:** (1) Hedefte alt bilgi 768 px ve üzerinde 4 sütun yan yana, başlıklar 18px/700, bağlantılar 15px, düğmeler sütun genişliğinde; telefonda Bilgi ve Hızlı Erişim "+" ile açılan başlıklar → `SiteFooter` buna göre düzenlendi. (2) Hedefte üst başlık sabit değil, sayfayla birlikte kayıyor → `SiteHeader` sticky kaldırıldı. (3) Hedefte sağ altta 40×40 turkuaz "yukarı çık" düğmesi var → yeni `ScrollToTop` organism'i.
+- **Değerlendirme:** Typecheck 0 hata; 750/800/1280 px'te tarayıcıda denendi, konsol temiz.
