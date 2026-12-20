@@ -11,6 +11,7 @@ export const ICON_PATHS: Record<IconName, string[]> = {
   bag: ['M6 7h12l1 14H5L6 7z', 'M9 7V5a3 3 0 0 1 6 0v2'],
   heart: ['M12 20s-7.5-4.6-9.3-9.2A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.3 4.2C19.5 15.4 12 20 12 20z'],
   truck: ['M2 6h12v10H2z', 'M14 9h4l3 3v4h-7', circle(6.5, 18, 2), circle(17.5, 18, 2)],
+  cart: ['M2 4h3l2.4 11h11l2-8H6.2', circle(9.5, 19.5, 1.5), circle(17, 19.5, 1.5)],
   close: ['M6 6l12 12', 'M18 6L6 18'],
   menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
   'chevron-left': ['M15 5l-7 7 7 7'],

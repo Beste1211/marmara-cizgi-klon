@@ -26,15 +26,9 @@ withDefaults(defineProps<{ title: string; description?: string; icon?: IconName 
   gap: var(--space-3);
   padding: var(--space-8) var(--space-4);
 }
-.empty-state__icon {
-  display: grid;
-  place-items: center;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: var(--c-bg-soft);
-}
-.empty-state__title { margin: 0; font-size: var(--fs-lg); }
-.empty-state__desc { margin: 0; color: var(--c-muted); max-width: 420px; }
+/* Hedef: çerçevesiz simge, 24px yarı kalın başlık, 14px açıklama */
+.empty-state__icon { display: grid; place-items: center; color: var(--c-text); }
+.empty-state__title { margin: 0; font-size: 24px; font-weight: 600; }
+.empty-state__desc { margin: 0 0 var(--space-2); font-size: 14px; color: var(--c-text); max-width: 520px; }
 .empty-state__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: center; }
 </style>
