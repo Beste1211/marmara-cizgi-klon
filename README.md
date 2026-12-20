@@ -74,7 +74,7 @@ Değerler eksikse site çalışır, yalnızca üyelik özellikleri kapalı kalı
 ├── firebase/           # firestore.rules, firestore.indexes.json
 ├── scripts/            # seed-firebase.ts (test kullanıcısı)
 ├── tests/rules/        # Güvenlik kuralı testleri
-├── docs/               # Kısa rapor ve demo videosu akışı
+├── docs/               # Kısa rapor (RAPOR.docx)
 ├── error.vue           # 404 / 500 hata sayfası (bir "page" sayılmaz)
 ├── nuxt.config.ts      # routeRules, runtimeConfig
 ├── AGENTS.md           # Yapay zeka ajanı kural dosyası

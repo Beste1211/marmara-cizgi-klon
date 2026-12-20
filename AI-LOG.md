@@ -170,7 +170,7 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Kontrolde bulunan eksikler:** (1) PDF sepeti kullanıcıya özel veri olarak Firebase'de istiyor, sepet yalnızca tarayıcıdaydı → `carts/{uid}`, kuralı ve eşitleme plugin'i eklendi. (2) "En az 1 test kullanıcısı ve örnek sipariş" yoktu → `scripts/seed-firebase.ts`. (3) Gizlilik politikası ayrı adıyla yoktu → KVKK sayfası genişletildi. (4) Beş CSR sayfasında açıklama ve Open Graph etiketi yoktu → eklendi.
 - **Hata/düzeltme:** Gizlilik metni yorumları "yalnızca size ait" diye anlatıyordu, oysa yorumlar herkese açık; düzeltildi. Sepete ekleme bildirimi mini sepetin başlığını örtüyordu; açılan sepet zaten onay olduğu için bildirim kaldırıldı.
 - **Değerlendirme:** Misafir sepeti girişte hesaba taşındı, çıkışta tarayıcıdan silindi, yeniden girişte ve sayfa yenilemede hesaptan geldi. Üç sipariş durumu ekranda doğru. Kural testleri 21/21. Temiz klonda `npm install`, build ve generate başarılı. 768 px'te 27 sayfada taşma yok.
-- **Teslim belgeleri:** `docs/RAPOR.docx` (taslak; kişisel bölümler öğrenci tarafından doldurulacak), `docs/VIDEO-AKISI.md`.
+- **Teslim belgeleri:** `docs/RAPOR.docx` (taslak; kişisel bölümler öğrenci tarafından doldurulacak), `docs/VIDEO-AKISI.md` (video akışı sonradan depodan çıkarıldı).
 - **Denenmeyen:** Gerçek Firebase projesi.
 
 ## #20 — Gerçek Firebase projesinin bağlanması
