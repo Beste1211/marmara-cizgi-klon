@@ -3,7 +3,7 @@
 // CSS scroll-snap ile kayar; oklar bir ekran genişliği kaydırır.
 import type { Product } from '~/types'
 
-withDefaults(defineProps<{ title: string; products: Product[]; moreLink?: string; loading?: boolean }>(), {
+const props = withDefaults(defineProps<{ title: string; products: Product[]; moreLink?: string; loading?: boolean }>(), {
   moreLink: undefined,
   loading: false,
 })
@@ -15,6 +15,26 @@ function scroll(direction: 1 | -1): void {
   const el = track.value
   if (el) el.scrollBy({ left: direction * el.clientWidth * 0.9, behavior: 'smooth' })
 }
+
+// Tablet ve telefonda hedefteki gibi oklar yerine sayfa noktaları gösterilir
+const pageCount = ref(0)
+const activePage = ref(0)
+function measure(): void {
+  const el = track.value
+  if (!el || !el.clientWidth) return
+  pageCount.value = Math.ceil((el.scrollWidth - 2) / el.clientWidth)
+  activePage.value = Math.min(pageCount.value - 1, Math.round(el.scrollLeft / el.clientWidth))
+}
+function goPage(i: number): void {
+  const el = track.value
+  if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' })
+}
+onMounted(() => {
+  measure()
+  window.addEventListener('resize', measure)
+})
+onBeforeUnmount(() => window.removeEventListener('resize', measure))
+watch(() => props.products, () => nextTick(measure))
 </script>
 
 <template>
@@ -27,7 +47,7 @@ function scroll(direction: 1 | -1): void {
       <button type="button" class="carousel__arrow carousel__arrow--prev" aria-label="Önceki ürünler" @click="scroll(-1)">
         <BaseIcon name="chevron-left" />
       </button>
-      <div ref="track" class="carousel__track">
+      <div ref="track" class="carousel__track" @scroll.passive="measure">
         <template v-if="loading">
           <div v-for="i in 5" :key="i" class="carousel__slide"><BaseSkeleton ratio="2 / 3" /></div>
         </template>
@@ -38,6 +58,18 @@ function scroll(direction: 1 | -1): void {
       <button type="button" class="carousel__arrow carousel__arrow--next" aria-label="Sonraki ürünler" @click="scroll(1)">
         <BaseIcon name="chevron-right" />
       </button>
+    </div>
+    <div v-if="pageCount > 1" class="carousel__dots">
+      <button
+        v-for="i in pageCount"
+        :key="i"
+        type="button"
+        class="carousel__dot"
+        :class="{ 'is-active': i - 1 === activePage }"
+        :aria-label="`${i}. sayfa`"
+        :aria-current="i - 1 === activePage ? 'true' : undefined"
+        @click="goPage(i - 1)"
+      />
     </div>
   </section>
 </template>
@@ -79,16 +111,21 @@ function scroll(direction: 1 | -1): void {
   .carousel__arrow--next { right: -6px; }
 }
 
+.carousel__dots { display: none; justify-content: center; gap: 6px; margin-top: var(--space-3); }
+.carousel__dot { width: 7px; height: 7px; padding: 0; border: none; background: #d6d6d6; cursor: pointer; transition: width 0.2s; }
+.carousel__dot.is-active { width: 22px; height: 3px; margin-top: 2px; background: var(--c-text); }
+
+/* Hedef: tablette 3, telefonda 2 ürün; başlık her boyutta ortalı; oklar yerine noktalar */
 @media (max-width: 1023px) {
-  .carousel__track { grid-auto-columns: calc((100% - 2 * var(--space-4)) / 3); }
-  .carousel__arrow--prev { left: 0; }
-  .carousel__arrow--next { right: 0; }
+  .carousel__track { grid-auto-columns: calc((100% - 2 * 14px) / 3); gap: 14px; }
+  .carousel__arrow { display: none; }
+  .carousel__dots { display: flex; }
 }
 @media (max-width: 767px) {
-  .carousel__track { grid-auto-columns: 46%; gap: var(--space-3); }
-  .carousel__title { font-size: var(--fs-lg); }
-  .carousel__more { position: static; margin-left: auto; }
-  .carousel__head { justify-content: space-between; }
-  .carousel__arrow { display: none; }
+  .carousel__title { font-size: 18px; }
+  .carousel__head { margin-bottom: var(--space-4); }
+}
+@media (max-width: 575px) {
+  .carousel__track { grid-auto-columns: calc((100% - 10px) / 2); gap: 10px; }
 }
 </style>
