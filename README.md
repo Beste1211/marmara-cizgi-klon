@@ -85,7 +85,7 @@ Değerler eksikse site çalışır, yalnızca üyelik özellikleri kapalı kalı
 | Katman | Adet | Bileşenler |
 |---|---|---|
 | Atom | 18 | BaseButton, BaseLink, BaseInput, BaseTextarea, BaseCheckbox, BaseRadio, BaseSelect, BaseBadge, BaseTag, BaseRating, BasePrice, BaseSpinner, BaseSkeleton, BaseImage, BaseLogo, BaseIcon, BaseDivider, BaseNotice |
-| Molecule | 32 | SearchBar, ProductPrice, ProductTagList, QuantitySelector, VariantSelector, ProductGallery, FormField, Breadcrumb, CartLineItem, PriceRow, StepIndicator, AddressCard, FilterGroup, PriceRangeFilter, SortSelect, Pagination, EmptyState, ErrorState, ToastItem, ReviewItem, NewsletterForm, AccordionItem, ModalDialog, DrawerPanel, GridToggle, TileCard, TabGroup, InstallmentTable, OrderCard, OrderTimeline, ShippingOption, FavoriteCard |
+| Molecule | 31 | SearchBar, ProductPrice, ProductTagList, QuantitySelector, VariantSelector, ProductGallery, FormField, Breadcrumb, CartLineItem, PriceRow, StepIndicator, AddressCard, FilterGroup, PriceRangeFilter, SortSelect, Pagination, EmptyState, ErrorState, ToastItem, ReviewItem, NewsletterForm, AccordionItem, ModalDialog, DrawerPanel, GridToggle, TileCard, InstallmentTable, OrderCard, OrderTimeline, ShippingOption, FavoriteCard |
 | Organism | 33 | AnnouncementBar, SiteHeader, SiteFooter, ProductCard, ProductGrid, ProductCarousel, HeroCarousel, FilterSidebar, MobileFilterDrawer, MiniCart, MobileMenu, LoginModal, QuickViewModal, AddressFormModal, ToastContainer, CheckoutSummary, AccountSidebar, InfoSidebar, ProductListing, ProductInfo, ProductReviews, ProductShare, ContactForm, DealerForm, LoginForm, RegisterForm, PasswordResetForm, ProfileForm, ReviewForm, AddressBook, CheckoutPaymentForm, OrderDetail, ConfirmDialog |
 | Template (layout) | 5 | default, auth, checkout (adım göstergeli), account (yan menülü), info |
 
@@ -127,7 +127,7 @@ olmayan kayıt veya adres **HTTP 404** ile `error.vue`'yu gösterir.
 
 ## Katalog API'si (Express + yerel JSON)
 `server-api/` altında kendi yazdığımız Express 5 sunucusu (json-server vb. hazır araç kullanılmadı).
-Veri `server-api/data/*.json` dosyalarındadır: **131 ürün, 15 kategori, 10 marka, 4 kampanya, 4 banner, 12 SSS, 965 örnek yorum**.
+Veri `server-api/data/*.json` dosyalarındadır: **137 ürün, 22 kategori (4 ana + 18 alt: yayınevleri ve seriler), 10 marka, 4 kampanya, 4 banner, 12 SSS, 1005 örnek yorum**.
 Ürünlerin `rating` ve `reviewCount` alanları örnek yorumlardan hesaplanır (her zaman tutarlı).
 Tüm ad ve metinler kurgusaldır; veri `npm run api:seed` ile sabit tohumlu üreteçten yeniden üretilebilir.
 

@@ -181,3 +181,13 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Değerlendirme:** Kurallar ve 3 indeks yüklendi. Girişsiz okuma ve yazma denemeleri 403 ile reddedildi. Hesap sayfaları, sepet eşitleme, havale siparişi ve iptal gerçek projede çalıştı, konsol temiz.
 - **Hata/düzeltme:** İlk test şifresi 8 karakterden kısaydı, öğrenci uzattı. Yorum sorgusu ilk dakikalarda indeks hazırlanırken hata verdi; README'ye not eklendi.
 - **Denenmeyen:** Gerçek projede yeni üye kaydı ve şifre sıfırlama e-postası.
+
+## #21 — Hedef siteye görsel benzerlik için yeniden tasarım
+- **Tarih:** 2026-12-21
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **İstem:** "Yazı tipleri olsun, kitap isimleri olsun, hatta bazen kutucukların yeri olsun. Hedef siteyle aynı değil. … Özellikle 3 çizgiye basıp kategorilere baktığımızda vesaire bayağı farklı görünüyor ikisi de. Bunlara baştan yapar mısın?"
+- **Yöntem:** Hedef site tarayıcıda elle incelendi (çerez bandı "Reddet" ile kapatıldı); otomatik istek veya kazıma yapılmadı. Yazı tipi, renk, ölçü ve yerleşim gözle ve tarayıcı geliştirici araçlarıyla ölçüldü. Logo, ürün görseli ve metin kopyalanmadı; kitap adlarında yalnızca "SERİ CİLT N - ALT BAŞLIK" biçimi taklit edildi, adlar kurgusal.
+- **Çıktı:** Kanit yazı tipi (OFL) ve hedef renkler; 5 sütunlu açılır menü ve tek satırlı mobil başlık; turkuaz başlıklı, iç içe akordeonlu mobil menü; kenar çubuğu yerine "FİLTRELER" düğmesiyle açılan sağ panel; çerçeveli ürün kartı, üzerine gelince "Hızlı Gör" ve simge düğmeler; ürün sayfasında dikey küçük resimler ve sağ sütunda akordeon bölümler; köşeli siyah düğmeler; ortalı e-bülten ve 4 sütunlu alt bilgi; boş sepette öneri şeridi; giriş/kayıt sekmeleri; mini sepet paneli. Kategoriler yayınevi ve seriye göre yeniden düzenlendi (22 kategori, 137 ürün). Kullanılmayan `TabGroup` silindi.
+- **Değerlendirme:** Eski ve yeni veride aynı kimlikli 131 üründe fiyat, stok, slug ve kimlik değişmedi; yalnızca başlık ve kategori değişti, bu yüzden Firestore'daki sipariş, yorum ve favori bağlantıları bozulmadı. Her adımdan sonra typecheck 0 hata; 1280 ve 375 px'te tarayıcıda kontrol edildi.
+- **Hata/düzeltme:** Mobil araç çubuğunda FİLTRELER düğmesi taşıyordu → stok kutusu mobilde gizlendi. İç içe akordeonda alt ok üst okla birlikte dönüyordu → doğrudan çocuk seçicisi kullanıldı. Nesne biçimli rota `BaseLink` tipine uymuyordu → metin adrese çevrildi.
+
