@@ -1,10 +1,11 @@
 <script setup lang="ts">
-// ORGANISM: ürün detayının satın alma kutusu — rozetler, başlık, marka, puan, fiyat (varyant farkıyla),
-// kapak türü, stok durumu, adet, Sepete Ekle, Favori ve kargo bilgisi. Store kullandığı için organism.
+// ORGANISM: ürün detayının satın alma kutusu — hedef sitedeki sağ sütun düzeni: marka, başlık, barkod (ISBN),
+// fiyat ve "%33 İNDİRİM" kutusu, kapak türü, adet + siyah "SEPETE EKLE" + favori, "Daha Fazla" bağlantıları.
+// Store kullandığı için organism.
 import type { Brand, Product } from '~/types'
 
 const props = defineProps<{ product: Product; brand: Brand | null }>()
-const emit = defineEmits<{ 'show-reviews': [] }>()
+const emit = defineEmits<{ 'show-reviews': []; 'show-share': [] }>()
 /** Seçili kapak türüne göre birim fiyat — sayfa bunu "Ödeme Seçenekleri" taksit tablosunda kullanır */
 const selectedPrice = defineModel<number>('price')
 
@@ -23,7 +24,6 @@ const unitPrice = computed(() => props.product.price + priceDiff.value)
 const oldPrice = computed(() => (props.product.oldPrice ? props.product.oldPrice + priceDiff.value : null))
 const stock = computed(() => (props.product.variants.length ? (variant.value?.stock ?? 0) : props.product.stock))
 const isFavorite = computed(() => favorites.has(props.product.id))
-const freeShipping = computed(() => props.product.tags.includes('kargo-bedava') || unitPrice.value >= FREE_SHIPPING_THRESHOLD)
 
 const stockText = computed(() => {
   if (stock.value === 0) return 'Tükendi'
@@ -59,61 +59,68 @@ function toggleFavorite(): void {
 
 <template>
   <div class="info">
-    <!-- İndirim rozeti fiyatın yanında gösterildiği için burada tekrarlanmaz -->
-    <ProductTagList :tags="product.tags" :sold-out="stock === 0" :vertical="false" />
-    <BaseLink v-if="brand" :to="`/marka/${brand.slug}`" variant="underline" class="info__brand">{{ brand.name }}</BaseLink>
+    <BaseLink v-if="brand" :to="`/marka/${brand.slug}`" class="info__brand">{{ brand.name }}</BaseLink>
     <h1 class="info__title">{{ product.title }}</h1>
-    <p class="info__meta">Yazar: <strong>{{ product.author }}</strong> · Çizer: <strong>{{ product.illustrator }}</strong></p>
+    <ProductTagList v-if="product.tags.length || stock === 0" :tags="product.tags" :sold-out="stock === 0" :vertical="false" />
+    <p class="info__barcode">BARKOD: <strong>{{ product.isbn.replace(/-/g, '') }}</strong></p>
 
     <button type="button" class="info__rating" @click="emit('show-reviews')">
       <BaseRating :value="product.rating" />
       <span>{{ product.reviewCount ? `${product.rating.toLocaleString('tr-TR')} · ${product.reviewCount} değerlendirme` : 'Henüz değerlendirme yok' }}</span>
     </button>
 
-    <ProductPrice :price="unitPrice" :old-price="oldPrice" :discount-rate="product.discountRate" size="lg" show-badge />
+    <div class="info__price-row">
+      <div class="info__prices">
+        <BasePrice v-if="oldPrice" :amount="oldPrice" variant="old" />
+        <BasePrice :amount="unitPrice" variant="large" />
+      </div>
+      <div v-if="product.discountRate > 0" class="info__discount">
+        <span>%{{ product.discountRate }}</span>
+        <small>İndirim</small>
+      </div>
+    </div>
 
     <VariantSelector v-if="product.variants.length" v-model="variantId" :variants="product.variants" />
 
     <p class="info__stock" :class="{ 'is-out': stock === 0, 'is-low': stock > 0 && stock <= 5 }">
-      <BaseIcon :name="stock === 0 ? 'alert' : 'check'" :size="16" /> {{ stockText }}
+      <BaseIcon :name="stock === 0 ? 'alert' : 'check'" :size="14" /> {{ stockText }}
     </p>
 
     <div class="info__buy">
-      <QuantitySelector v-model="quantity" :max="Math.max(1, stock)" />
-      <BaseButton size="lg" class="info__add" :disabled="stock === 0" @click="addToCart">
-        <BaseIcon name="bag" :size="18" /> {{ stock === 0 ? 'Tükendi' : 'Sepete Ekle' }}
-      </BaseButton>
-      <BaseButton
-        variant="outline"
-        size="lg"
-        icon-only
+      <QuantitySelector v-model="quantity" :max="Math.max(1, stock)" class="info__qty" />
+      <button type="button" class="info__add" :disabled="stock === 0" @click="addToCart">
+        {{ stock === 0 ? 'Tükendi' : 'Sepete Ekle' }}
+      </button>
+      <button
+        type="button"
+        class="info__fav"
+        :class="{ 'is-fav': isFavorite }"
         :aria-label="isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'"
         :aria-pressed="isFavorite"
-        :class="{ 'is-fav': isFavorite }"
         @click="toggleFavorite"
       >
-        <BaseIcon name="heart" :size="20" />
-      </BaseButton>
+        <BaseIcon name="heart" :filled="isFavorite" :size="20" />
+      </button>
     </div>
 
-    <ul class="info__perks">
-      <li>
-        <BaseIcon name="truck" :size="18" />
-        <span v-if="product.tags.includes('kargo-bedava')"><strong>Kargo Sıfırlayan Ürün:</strong> sepetinizdeki tüm ürünlerin kargosu ücretsiz.</span>
-        <span v-else-if="freeShipping"><strong>Ücretsiz kargo</strong></span>
-        <span v-else>{{ formatPrice(FREE_SHIPPING_THRESHOLD) }} ve üzeri alışverişlerde kargo ücretsiz.</span>
-      </li>
-      <li><BaseIcon name="package" :size="18" /> <span>Siparişler 1–3 iş günü içinde kargoya verilir.</span></li>
-    </ul>
+    <div class="info__more">
+      <p v-if="brand">Daha Fazla <BaseLink :to="`/marka/${brand.slug}`">{{ brand.name }}</BaseLink></p>
+      <p v-if="product.seriesName">Daha Fazla <BaseLink :to="`/arama?q=${encodeURIComponent(product.seriesName)}`">{{ product.seriesName }}</BaseLink></p>
+    </div>
+
+    <div class="info__links">
+      <button type="button" @click="toggleFavorite"><BaseIcon name="heart" :size="14" /> {{ isFavorite ? 'Listeden Çıkar' : 'Listeye Ekle' }}</button>
+      <button type="button" @click="emit('show-share')"><BaseIcon name="message" :size="14" /> Tavsiye Et</button>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.info { display: flex; flex-direction: column; gap: var(--space-4); }
-.info__brand { align-self: flex-start; font-size: var(--fs-sm); font-weight: 800; text-transform: uppercase; }
-.info__title { margin: 0; font-size: var(--fs-xl); font-weight: 900; line-height: 1.15; text-transform: uppercase; }
-.info__meta { margin: 0; font-size: var(--fs-sm); color: var(--c-muted); }
-.info__meta strong { color: var(--c-text); }
+.info { display: flex; flex-direction: column; gap: 12px; }
+.info__brand { align-self: flex-start; font-size: 14px; font-weight: 600; text-transform: uppercase; }
+.info__title { margin: 0; font-size: 21px; font-weight: 400; line-height: 1.2; }
+.info__barcode { margin: 0; font-size: 13px; }
+.info__barcode strong { color: var(--c-accent); font-weight: 700; }
 .info__rating {
   display: inline-flex;
   align-items: center;
@@ -128,27 +135,41 @@ function toggleFavorite(): void {
   cursor: pointer;
 }
 .info__rating:hover span { text-decoration: underline; }
-.info__stock { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-sm); font-weight: 700; color: var(--c-success); }
+.info__price-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); }
+.info__prices { display: flex; flex-direction: column; line-height: 1.3; }
+.info__prices :deep(.price--old) { font-size: 12px; font-weight: 400; color: var(--c-text); }
+.info__prices :deep(.price--large) { font-size: 24px; font-weight: 600; color: var(--c-accent); }
+.info__discount { display: flex; flex-direction: column; align-items: center; padding: 3px 8px; border: 1px solid var(--c-accent); font-size: 10px; font-weight: 600; text-transform: uppercase; line-height: 1.3; }
+.info__stock { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; font-weight: 500; color: var(--c-success); }
 .info__stock.is-low { color: var(--c-warning); }
 .info__stock.is-out { color: var(--c-danger); }
-.info__buy { display: flex; gap: var(--space-3); align-items: stretch; }
-.info__add { flex: 1; }
-.is-fav { color: var(--c-danger); border-color: var(--c-danger); }
-.info__perks {
-  list-style: none;
-  margin: 0;
-  padding: var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  background: var(--c-bg-soft);
-  border-radius: var(--radius-md);
-  font-size: var(--fs-sm);
+.info__buy { display: flex; gap: 12px; align-items: stretch; }
+.info__qty { border-radius: 0; border-color: var(--c-text); }
+.info__qty :deep(.qty__btn) { width: 26px; height: 40px; }
+.info__qty :deep(.qty__input) { width: 22px; font-weight: 600; }
+.info__add {
+  flex: 1;
+  max-width: 220px;
+  height: 42px;
+  border: 1px solid #000;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
 }
-.info__perks li { display: flex; gap: var(--space-2); align-items: flex-start; }
+.info__add:hover:not(:disabled) { background: #333; }
+.info__add:disabled { background: #999; border-color: #999; cursor: not-allowed; }
+.info__fav { width: 42px; display: grid; place-items: center; border: none; background: none; color: var(--c-text); cursor: pointer; }
+.info__fav.is-fav { color: var(--c-danger); }
+.info__more { display: flex; gap: 24px; padding-top: 4px; font-size: 12px; }
+.info__more p { margin: 0; }
+.info__more :deep(a) { color: var(--c-accent); font-weight: 700; }
+.info__links { display: flex; gap: 24px; justify-content: center; padding: 10px 0 4px; }
+.info__links button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: none; background: none; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+.info__links button:hover { color: var(--c-accent-dark); }
 @media (max-width: 767px) {
-  .info__title { font-size: var(--fs-lg); }
-  .info__buy { flex-wrap: wrap; }
-  .info__add { flex-basis: calc(100% - 64px); order: 3; }
+  .info__add { max-width: none; }
 }
 </style>

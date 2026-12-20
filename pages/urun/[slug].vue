@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// PAGE (SSR): ürün detayı — galeri, satın alma kutusu, 5 sekme (hedef sitedeki gibi:
-// Ürün Açıklaması · Ödeme Seçenekleri · Yorumlar · Tavsiye Et · Teslimat Koşulları) ve Benzer Ürünler.
+// PAGE (SSR): ürün detayı — solda galeri, sağ sütunda satın alma kutusu ve hedef sitedeki gibi 5 açılır bölüm
+// (Ürün Açıklaması · Ödeme Seçenekleri · Yorumlar · Tavsiye Et · Teslimat Koşulları), altta Benzer Ürünler.
 // Ürün bulunamazsa gerçek 404; benzer ürünler / yorumlar hata verirse sayfa yine açılır, ilgili bölüm hata gösterir.
 import type { BreadcrumbItem, PaginatedResponse, Product, Review } from '~/types'
 
@@ -66,19 +66,23 @@ const specs = computed(() => {
 /** ProductInfo'daki seçili kapak türüne göre güncel birim fiyat (taksit tablosu için) */
 const selectedPrice = ref<number | undefined>(product.value?.price)
 
-const activeTab = ref('aciklama')
-const tabs = computed(() => [
-  { id: 'aciklama', label: 'Ürün Açıklaması' },
-  { id: 'odeme', label: 'Ödeme Seçenekleri' },
-  { id: 'yorumlar', label: 'Yorumlar', count: product.value?.reviewCount ?? 0 },
-  { id: 'tavsiye', label: 'Tavsiye Et' },
-  { id: 'teslimat', label: 'Teslimat Koşulları' },
-])
+/** Açık bölüm (aynı anda bir tane; "Ürün Açıklaması" açık başlar) */
+const openSection = ref<string | null>('aciklama')
+const sectionTitles = computed(() => ({
+  aciklama: 'Ürün Açıklaması',
+  odeme: 'Ödeme Seçenekleri',
+  yorumlar: `Yorumlar (${product.value?.reviewCount ?? 0})`,
+  tavsiye: 'Tavsiye Et',
+  teslimat: 'Teslimat Koşulları',
+}))
+function setSection(id: string, open: boolean): void {
+  openSection.value = open ? id : openSection.value === id ? null : openSection.value
+}
 
-const tabsEl = ref<HTMLElement | null>(null)
-function showReviews(): void {
-  activeTab.value = 'yorumlar'
-  tabsEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+const sectionsEl = ref<HTMLElement | null>(null)
+function showSection(id: string): void {
+  openSection.value = id
+  sectionsEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 useSeoMeta({
@@ -132,53 +136,56 @@ useHead({
 
       <div class="pdp">
         <ProductGallery :images="product.images.map(imageUrl)" :alt="product.title" class="pdp__gallery" />
-        <ProductInfo v-model:price="selectedPrice" :product="product" :brand="brand" @show-reviews="showReviews" />
-      </div>
+        <div class="pdp__side">
+          <ProductInfo
+            v-model:price="selectedPrice"
+            :product="product"
+            :brand="brand"
+            @show-reviews="showSection('yorumlar')"
+            @show-share="showSection('tavsiye')"
+          />
 
-      <div ref="tabsEl" class="pdp__tabs">
-        <TabGroup v-model="activeTab" :tabs="tabs">
-          <template #aciklama>
-            <div class="desc">
-              <p class="desc__text">{{ product.description }}</p>
-              <table class="desc__specs">
-                <caption class="visually-hidden">Ürün bilgileri</caption>
-                <tbody>
-                  <tr v-for="s in specs" :key="s.label">
-                    <th scope="row">{{ s.label }}</th>
-                    <td>{{ s.value }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </template>
+          <div ref="sectionsEl" class="pdp__sections">
+            <AccordionItem :title="sectionTitles.aciklama" :open="openSection === 'aciklama'" @update:open="(v: boolean) => setSection('aciklama', v)">
+              <div class="desc">
+                <p class="desc__text">{{ product.description }}</p>
+                <dl class="desc__specs">
+                  <div v-for="s in specs" :key="s.label">
+                    <dt>{{ s.label }}:</dt>
+                    <dd>{{ s.value }}</dd>
+                  </div>
+                </dl>
+              </div>
+            </AccordionItem>
 
-          <template #odeme>
-            <InstallmentTable :price="selectedPrice ?? product.price" />
-          </template>
+            <AccordionItem :title="sectionTitles.odeme" :open="openSection === 'odeme'" @update:open="(v: boolean) => setSection('odeme', v)">
+              <InstallmentTable :price="selectedPrice ?? product.price" />
+            </AccordionItem>
 
-          <template #yorumlar>
-            <ProductReviews :product="product" :initial="reviews.data.value ?? null" />
-          </template>
+            <AccordionItem :title="sectionTitles.yorumlar" :open="openSection === 'yorumlar'" @update:open="(v: boolean) => setSection('yorumlar', v)">
+              <ProductReviews :product="product" :initial="reviews.data.value ?? null" />
+            </AccordionItem>
 
-          <template #tavsiye>
-            <ProductShare :title="product.title" :path="route.path" />
-          </template>
+            <AccordionItem :title="sectionTitles.tavsiye" :open="openSection === 'tavsiye'" @update:open="(v: boolean) => setSection('tavsiye', v)">
+              <ProductShare :title="product.title" :path="route.path" />
+            </AccordionItem>
 
-          <template #teslimat>
-            <div class="delivery">
-              <ul>
-                <li>Siparişler 1–3 iş günü içinde kargoya verilir; ön sipariş ürünleri çıkış tarihinde gönderilir.</li>
-                <li>{{ formatPrice(FREE_SHIPPING_THRESHOLD) }} ve üzeri siparişlerde ve "Kargo Sıfırlayan Ürün" içeren sepetlerde kargo ücretsizdir; aksi halde {{ formatPrice(STANDARD_SHIPPING_PRICE) }}.</li>
-                <li>Teslim aldığınız ürünü 14 gün içinde iade edebilirsiniz (imzalı ve limitli ürünlerde yalnızca hasar/hata durumunda).</li>
-              </ul>
-              <p class="delivery__links">
-                Ayrıntılar: <BaseLink to="/teslimat-kosullari" variant="underline">Teslimat Koşulları</BaseLink> ·
-                <BaseLink to="/iade-ve-degisim" variant="underline">İade ve Değişim</BaseLink>
-              </p>
-              <p class="delivery__note">Bu proje eğitim amaçlıdır; gerçek kargo gönderimi yapılmaz.</p>
-            </div>
-          </template>
-        </TabGroup>
+            <AccordionItem :title="sectionTitles.teslimat" :open="openSection === 'teslimat'" @update:open="(v: boolean) => setSection('teslimat', v)">
+              <div class="delivery">
+                <ul>
+                  <li>Siparişler 1–3 iş günü içinde kargoya verilir; ön sipariş ürünleri çıkış tarihinde gönderilir.</li>
+                  <li>{{ formatPrice(FREE_SHIPPING_THRESHOLD) }} ve üzeri siparişlerde ve "Kargo Sıfırlayan Ürün" içeren sepetlerde kargo ücretsizdir; aksi halde {{ formatPrice(STANDARD_SHIPPING_PRICE) }}.</li>
+                  <li>Teslim aldığınız ürünü 14 gün içinde iade edebilirsiniz (imzalı ve limitli ürünlerde yalnızca hasar/hata durumunda).</li>
+                </ul>
+                <p class="delivery__links">
+                  Ayrıntılar: <BaseLink to="/teslimat-kosullari" variant="underline">Teslimat Koşulları</BaseLink> ·
+                  <BaseLink to="/iade-ve-degisim" variant="underline">İade ve Değişim</BaseLink>
+                </p>
+                <p class="delivery__note">Bu proje eğitim amaçlıdır; gerçek kargo gönderimi yapılmaz.</p>
+              </div>
+            </AccordionItem>
+          </div>
+        </div>
       </div>
 
       <ErrorState v-if="related.error.value" message="Benzer ürünler yüklenemedi." @retry="related.refresh()" />
@@ -194,24 +201,27 @@ useHead({
 <style scoped>
 .pdp {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 48px;
   align-items: start;
   padding-bottom: var(--space-8);
 }
-.pdp__tabs { scroll-margin-top: 120px; }
-.desc { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-8); }
-.desc__text { margin: 0; line-height: 1.7; }
-.desc__specs { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
-.desc__specs th,
-.desc__specs td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--c-border); text-align: left; vertical-align: top; }
-.desc__specs th { width: 45%; font-weight: 700; color: var(--c-muted); }
-.delivery ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: var(--space-2); line-height: 1.6; }
-.delivery__links { margin: var(--space-4) 0 0; font-size: var(--fs-sm); }
-.delivery__note { margin: var(--space-2) 0 0; font-size: var(--fs-xs); color: var(--c-muted); }
+.pdp__sections { margin-top: 18px; scroll-margin-top: 120px; display: flex; flex-direction: column; gap: 8px; }
+/* Hedef sitedeki çerçeveli açılır kutular */
+.pdp__sections :deep(.accordion) { border: 1px solid var(--c-border); padding: 0 14px; }
+.pdp__sections :deep(.accordion__head) { padding: 12px 0; font-size: 13px; font-weight: 600; }
+.pdp__sections :deep(.accordion__body) { color: var(--c-text); font-size: 12px; }
+.desc { text-align: center; }
+.desc__text { margin: 0 0 14px; line-height: 1.7; }
+.desc__specs { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.desc__specs div { display: flex; justify-content: center; gap: 4px; }
+.desc__specs dt { font-weight: 700; }
+.desc__specs dd { margin: 0; }
+.delivery ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: var(--space-2); line-height: 1.6; }
+.delivery__links { margin: var(--space-4) 0 0; }
+.delivery__note { margin: var(--space-2) 0 0; color: var(--c-muted); }
 @media (max-width: 1023px) {
-  .pdp { gap: var(--space-6); }
-  .desc { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .pdp { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-6); }
 }
 @media (max-width: 767px) {
   .pdp { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }

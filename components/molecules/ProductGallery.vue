@@ -43,14 +43,15 @@ function go(delta: number): void {
 </template>
 
 <style scoped>
-.gallery { display: flex; flex-direction: column; gap: var(--space-3); }
-.gallery__main { position: relative; border-radius: var(--radius-md); overflow: hidden; }
+/* Hedef sitedeki düzen: küçük resimler solda dikey sütun, büyük görsel ortada */
+.gallery { display: flex; flex-direction: row-reverse; gap: var(--space-6); align-items: flex-start; }
+.gallery__main { position: relative; flex: 1; max-width: 340px; margin: 0 auto; }
 .gallery__nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
   border: none;
@@ -58,17 +59,24 @@ function go(delta: number): void {
   box-shadow: var(--shadow-sm);
   cursor: pointer;
 }
-.gallery__nav--prev { left: 8px; }
-.gallery__nav--next { right: 8px; }
-.gallery__thumbs { display: flex; gap: var(--space-2); }
+.gallery__nav--prev { left: -12px; }
+.gallery__nav--next { right: -12px; }
+.gallery__thumbs { display: flex; flex-direction: column; gap: 10px; }
 .gallery__thumb {
-  width: 64px;
+  width: 60px;
   padding: 0;
-  border: 2px solid transparent;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
+  border: 1px solid transparent;
   cursor: pointer;
   background: none;
+  opacity: 0.6;
 }
-.gallery__thumb.is-active { border-color: var(--c-black); }
+.gallery__thumb.is-active { border-color: var(--c-border); opacity: 1; }
+@media (max-width: 767px) {
+  .gallery { flex-direction: column; align-items: stretch; }
+  .gallery__main { max-width: 280px; }
+  .gallery__thumbs { flex-direction: row; justify-content: center; }
+  .gallery__thumb { width: 52px; }
+  .gallery__nav--prev { left: 0; }
+  .gallery__nav--next { right: 0; }
+}
 </style>
