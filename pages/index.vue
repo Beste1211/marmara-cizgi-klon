@@ -3,6 +3,7 @@
 import type { Banner, HomeSectionWithProducts } from '~/types'
 
 const api = useApi()
+const imageUrl = useImageUrl()
 
 const { data, status, error, refresh } = await useAsyncData('home', async () => {
   const [banners, sections] = await Promise.all([
@@ -12,13 +13,8 @@ const { data, status, error, refresh } = await useAsyncData('home', async () => 
   return { banners, sections }
 })
 
-// Şerit başlığından "Tümünü Gör" bağlantısı
-const MORE_LINKS: Record<string, string> = {
-  'yeni-urunler': '/yeni-urunler',
-  'dukkan-ozel': '/kategori/ozel-urunler',
-  'indirimli-setler': '/kampanya/set-firsatlari',
-  'kargo-sifirlayan': '/kampanya/kargo-sifirlayan-urunler',
-}
+// Şeritler arasındaki geniş tanıtım görseli: son banner kullanılır
+const promo = computed(() => data.value?.banners.at(-1) ?? null)
 
 useSeoMeta({
   title: 'Çizgi Roman, Manga ve Özel Ürünler',
@@ -47,13 +43,16 @@ useSeoMeta({
     <template v-else-if="data">
       <HeroCarousel v-if="data.banners.length" :banners="data.banners" />
       <div class="container">
-        <template v-for="section in data.sections" :key="section.id">
+        <template v-for="(section, i) in data.sections" :key="section.id">
           <ProductCarousel
             v-if="section.products.length"
             :title="section.title"
             :products="section.products"
-            :more-link="MORE_LINKS[section.id]"
           />
+          <!-- Hedef sitedeki gibi şeritler arasında geniş tanıtım görseli (yer tutucu) -->
+          <NuxtLink v-if="i === 0 && promo" :to="promo.link" class="home__promo" :aria-label="promo.title">
+            <BaseImage :src="imageUrl(promo.image)" :alt="promo.title" ratio="1200 / 300" />
+          </NuxtLink>
         </template>
         <!-- Boş durum -->
         <EmptyState
@@ -68,5 +67,6 @@ useSeoMeta({
 </template>
 
 <style scoped>
+.home__promo { display: block; margin: var(--space-8) 0; }
 .home__loading { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-4); }
 </style>

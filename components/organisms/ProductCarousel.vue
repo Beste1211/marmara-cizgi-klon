@@ -45,14 +45,14 @@ function scroll(direction: 1 | -1): void {
 <style scoped>
 .carousel { margin: var(--space-8) 0; }
 .carousel__head { position: relative; display: flex; justify-content: center; align-items: center; margin-bottom: var(--space-6); }
-.carousel__title { margin: 0; font-size: var(--fs-xl); font-weight: 900; text-align: center; }
+.carousel__title { margin: 0; font-size: 30px; font-weight: 700; text-align: center; }
 .carousel__more { position: absolute; right: 0; font-size: var(--fs-sm); font-weight: 700; }
 .carousel__viewport { position: relative; }
 .carousel__track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 4 * var(--space-4)) / 5);
-  gap: var(--space-4);
+  grid-auto-columns: calc((100% - 3 * 20px) / 4);
+  gap: 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -64,17 +64,20 @@ function scroll(direction: 1 | -1): void {
   position: absolute;
   top: 35%;
   z-index: 2;
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
-  border: none;
+  border: 1px solid var(--c-border);
   background: #fff;
-  box-shadow: var(--shadow-lg);
   cursor: pointer;
 }
-.carousel__arrow--prev { left: -20px; }
-.carousel__arrow--next { right: -20px; }
+.carousel__arrow--prev { left: -40px; }
+.carousel__arrow--next { right: -40px; }
+@media (max-width: 1300px) {
+  .carousel__arrow--prev { left: -6px; }
+  .carousel__arrow--next { right: -6px; }
+}
 
 @media (max-width: 1023px) {
   .carousel__track { grid-auto-columns: calc((100% - 2 * var(--space-4)) / 3); }
