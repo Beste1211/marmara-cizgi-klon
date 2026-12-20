@@ -33,3 +33,8 @@ Thumbs.db
 firebase-debug.log
 firestore-debug.log
 .firebase/
+
+# Kişisel çalışma notları (depoya eklenmez)
+docs/VIDEO-AKISI.md
+docs/VIDEO-METNI.md
+docs/SAVUNMA-NOTLARI.md
