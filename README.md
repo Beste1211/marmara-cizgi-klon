@@ -127,7 +127,7 @@ olmayan kayıt veya adres **HTTP 404** ile `error.vue`'yu gösterir.
 
 ## Katalog API'si (Express + yerel JSON)
 `server-api/` altında kendi yazdığımız Express 5 sunucusu (json-server vb. hazır araç kullanılmadı).
-Veri `server-api/data/*.json` dosyalarındadır: **137 ürün, 22 kategori (4 ana + 18 alt: yayınevleri ve seriler), 10 marka, 4 kampanya, 4 banner, 12 SSS, 1005 örnek yorum**.
+Veri `server-api/data/*.json` dosyalarındadır: **205 ürün, 46 kategori (4 ana + 42 alt; hedef sitedeki gibi Özel Ürünler 4, Çizgi Romanlar 13, Manga ve Manhwa 23, Setler 2), 10 marka, 4 kampanya, 4 banner, 12 SSS, 1539 örnek yorum**.
 Ürünlerin `rating` ve `reviewCount` alanları örnek yorumlardan hesaplanır (her zaman tutarlı).
 Tüm ad ve metinler kurgusaldır; veri `npm run api:seed` ile sabit tohumlu üreteçten yeniden üretilebilir.
 

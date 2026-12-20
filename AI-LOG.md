@@ -191,3 +191,12 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Değerlendirme:** Eski ve yeni veride aynı kimlikli 131 üründe fiyat, stok, slug ve kimlik değişmedi; yalnızca başlık ve kategori değişti, bu yüzden Firestore'daki sipariş, yorum ve favori bağlantıları bozulmadı. Her adımdan sonra typecheck 0 hata; 1280 ve 375 px'te tarayıcıda kontrol edildi.
 - **Hata/düzeltme:** Mobil araç çubuğunda FİLTRELER düğmesi taşıyordu → stok kutusu mobilde gizlendi. İç içe akordeonda alt ok üst okla birlikte dönüyordu → doğrudan çocuk seçicisi kullanıldı. Nesne biçimli rota `BaseLink` tipine uymuyordu → metin adrese çevrildi.
 
+## #22 — Kategori yapısı ve dar ekran görünümü
+- **Tarih:** 2026-12-21
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **İstem (özet, kullanıcının sözleriyle):** "Setlere giriyorum. Bizde kutulu setler yazıyor … orijinalinde … manga setleri, çizgi roman setleri yazıyor." / "Bizdeki mangalar bayağı az … Çizgi romanlar da az." / "Kargo sıfırlayan ürünler … ekranı ikiye böldüğümde yana geçiyor." / "2000 TL üzeri alışverişlerde kargo ücretsizdir … yazı tipi farklı."
+- **Yöntem:** Hedef sitenin menüsü tarayıcıda elle açılıp alt kategori sayıları ve dizilişi not edildi; 1280, 700 ve 375 px genişlikte ölçüm yapıldı. Kazıma yapılmadı. Genel kategori adları (Manga Setleri, Özel Edisyonlar, Boş Kapaklar, Kilit Sayılar vb.) aynen, yayınevi ve seri adları kurgusal olarak kullanıldı.
+- **Çıktı:** Alt kategori sayıları hedefle eşitlendi: Özel Ürünler 4, Çizgi Romanlar 13, Manga ve Manhwa 23, Setler 2 (46 kategori, 205 ürün). Masaüstü menüde Manga/Setler/Özel Ürünler yazılı ızgara; Çizgi Romanlar'da seri listeli, yazılı ve görselli başlıklar. Duyuru şeridi 50px/14px normal (mobil 40px/12px). Tanıtım görseli oranı 1920×817, telefonda dikey. Ürün şeritlerinde başlık her boyutta ortalı; tablette 3, telefonda 2 ürün ve sayfa noktaları. Mobilde arama kutusu sağda sabit genişlikte.
+- **Değerlendirme:** Eski 137 ürünün slug, fiyat, stok ve başlığı değişmedi (yalnızca 3 manga seti yeni "Manga Setleri"ne taşındı); eski 1005 yorum birebir aynı. Typecheck 0 hata; 1280/700/375 px'te tarayıcıda kontrol edildi, başarısız istek yok.
+- **Hata/düzeltme:** İlk denemede açılır menü logo genişliği yüzünden menü başlıklarından önce başlıyordu → sol boşluk ölçülerek ayarlandı. Tanıtım görselindeki yazı tablette okla çakışıyordu → yazı içeri alındı, oklar tablet ve telefonda gizlendi (hedefte de yok).
+
