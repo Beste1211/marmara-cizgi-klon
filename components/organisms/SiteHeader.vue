@@ -70,11 +70,21 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         <ul class="header__nav-list">
           <li v-for="cat in catalog.rootCategories" :key="cat.id" class="header__nav-item">
             <BaseLink :to="`/kategori/${cat.slug}`" variant="nav">{{ cat.name }}</BaseLink>
-            <ul v-if="catalog.childrenOf(cat.id).length" class="header__dropdown">
-              <li v-for="child in catalog.childrenOf(cat.id)" :key="child.id">
-                <BaseLink :to="`/kategori/${child.slug}`">{{ child.name }}</BaseLink>
-              </li>
-            </ul>
+            <!-- Hedef sitedeki gibi tam genişlikte çok sütunlu menü: alt kategori başlığı, altında seriler -->
+            <div v-if="catalog.childrenOf(cat.id).length" class="header__mega">
+              <ul class="container header__mega-grid">
+                <li v-for="child in catalog.childrenOf(cat.id)" :key="child.id" class="header__mega-col">
+                  <NuxtLink v-if="!child.seriesNames?.length" :to="`/kategori/${child.slug}`" class="header__mega-img" tabindex="-1">
+                    <BaseImage :src="child.image" :alt="child.name" ratio="1/1" />
+                  </NuxtLink>
+                  <BaseLink :to="`/kategori/${child.slug}`" class="header__mega-title">{{ child.name }}</BaseLink>
+                  <template v-if="child.seriesNames?.length">
+                    <BaseLink v-for="name in child.seriesNames" :key="name" :to="`/arama?q=${encodeURIComponent(name)}`" class="header__mega-link">{{ name }}</BaseLink>
+                    <BaseLink :to="`/kategori/${child.slug}`" class="header__mega-all">Tüm Ürünler</BaseLink>
+                  </template>
+                </li>
+              </ul>
+            </div>
           </li>
         </ul>
       </nav>
@@ -94,9 +104,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       </div>
     </div>
 
-    <div class="container header__search-mobile">
-      <SearchBar v-model="query" :suggestions="suggestions" @submit="search" @select="openSuggestion" />
-    </div>
   </header>
 </template>
 
@@ -111,34 +118,44 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 }
 .header.is-scrolled { box-shadow: var(--shadow-sm); }
 .header__top { border-bottom: 1px solid var(--c-border); }
-.header__top-inner { display: flex; justify-content: flex-end; gap: var(--space-6); height: 36px; align-items: center; }
-.header__util { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); }
+.header__top-inner { display: flex; justify-content: flex-end; gap: var(--space-6); height: 30px; align-items: center; }
+.header__util { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
 
-.header__main { display: flex; align-items: center; gap: var(--space-6); height: 84px; }
+.header__main { display: flex; align-items: center; gap: var(--space-6); height: 72px; }
 .header__logo { flex-shrink: 0; }
-.header__nav { flex: 1; display: flex; justify-content: center; }
-.header__nav-list { display: flex; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-.header__nav-item { position: relative; padding: 30px 0; }
-.header__dropdown {
+.header__logo :deep(.logo__box) { width: 60px; height: 60px; }
+.header__nav { flex: 1; display: flex; justify-content: center; align-self: stretch; }
+.header__nav-list { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.header__nav-item { display: flex; align-items: center; }
+/* Tam genişlikte açılır menü (header'a göre konumlanır) */
+.header__mega {
   position: absolute;
   top: 100%;
-  left: -16px;
-  min-width: 220px;
-  margin: 0;
-  padding: var(--space-2) 0;
-  list-style: none;
+  left: 0;
+  right: 0;
   background: #fff;
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-  box-shadow: var(--shadow-lg);
+  border-top: 1px solid var(--c-border);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(6px);
-  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+  transition: opacity 0.15s, visibility 0.15s;
 }
-.header__dropdown :deep(a) { display: block; padding: 8px var(--space-4); font-size: var(--fs-sm); }
-.header__dropdown :deep(a:hover) { background: var(--c-bg-soft); }
-.header__nav-item:hover .header__dropdown,
-.header__nav-item:focus-within .header__dropdown { opacity: 1; visibility: visible; transform: none; }
+.header__mega-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 28px 16px;
+  margin: 0 auto;
+  padding: 24px var(--space-4) 28px;
+  list-style: none;
+}
+.header__mega-col { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.header__mega-img { width: 110px; margin-bottom: 4px; }
+.header__mega-title { font-size: 14px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+.header__mega-link { font-size: 13px; }
+.header__mega-link:hover, .header__mega-title:hover { color: var(--c-accent-dark); }
+.header__mega-all { font-size: 13px; font-weight: 700; color: var(--c-accent); }
+.header__nav-item:hover .header__mega,
+.header__nav-item:focus-within .header__mega { opacity: 1; visibility: visible; }
 
 .header__search { width: 300px; flex-shrink: 0; }
 .header__actions { display: flex; align-items: center; gap: var(--space-3); }
@@ -154,7 +171,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 }
 .header__count { position: absolute; top: 0; right: -2px; }
 .header__burger { display: none; }
-.header__search-mobile { display: none; padding-bottom: var(--space-3); }
 
 /* Tablet: menü çekmeceye taşınır */
 @media (max-width: 1023px) {
@@ -164,12 +180,16 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   .header__logo { margin-right: auto; }
   .header__search { width: 260px; }
 }
-/* Mobil: arama ikinci satıra iner, üst bağlantılar gizlenir */
+/* Mobil: hedef sitedeki gibi tek satır — menü, logo, arama, hesap, sepet */
 @media (max-width: 767px) {
   .header__top { display: none; }
-  .header__main { height: 64px; }
-  .header__search { display: none; }
-  .header__search-mobile { display: block; }
+  .header__main { height: 60px; gap: 8px; padding: 0 10px; }
+  .header__burger { padding: 2px; }
+  .header__logo { margin-right: 0; }
+  .header__logo :deep(.logo__box) { width: 40px; height: 40px; font-size: 15px; }
   .header__logo :deep(.logo__text) { display: none; }
+  .header__search { flex: 1; width: auto; min-width: 0; }
+  .header__actions { gap: 2px; }
+  .header__icon { padding: 4px; }
 }
 </style>
