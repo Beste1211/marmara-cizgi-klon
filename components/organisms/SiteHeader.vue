@@ -8,6 +8,7 @@ const cart = useCartStore()
 const auth = useAuthStore()
 const ui = useUiStore()
 const api = useApi()
+const imageUrl = useImageUrl()
 
 // ---- Arama + öneriler (300 ms gecikmeli) ----
 const query = ref('')
@@ -75,7 +76,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
               <ul class="container header__mega-grid">
                 <li v-for="child in catalog.childrenOf(cat.id)" :key="child.id" class="header__mega-col">
                   <NuxtLink v-if="!child.seriesNames?.length" :to="`/kategori/${child.slug}`" class="header__mega-img" tabindex="-1">
-                    <BaseImage :src="child.image" :alt="child.name" ratio="1/1" />
+                    <BaseImage :src="imageUrl(child.image)" :alt="child.name" ratio="1/1" />
                   </NuxtLink>
                   <BaseLink :to="`/kategori/${child.slug}`" class="header__mega-title">{{ child.name }}</BaseLink>
                   <template v-if="child.seriesNames?.length">
