@@ -41,10 +41,8 @@ const year = 2026
   <footer class="footer">
     <section class="footer__newsletter">
       <div class="container footer__newsletter-inner">
-        <div>
-          <h2 class="footer__newsletter-title">E-Bülten Aboneliği</h2>
-          <p class="footer__newsletter-text">Yeniliklerden ve kampanyalardan ilk senin haberin olsun</p>
-        </div>
+        <h2 class="footer__newsletter-title">E-Bülten Aboneliği</h2>
+        <p class="footer__newsletter-text">Yeniliklerden ve kampanyalardan ilk senin haberin olsun</p>
         <NewsletterForm @subscribe="subscribe" />
       </div>
     </section>
@@ -77,52 +75,51 @@ const year = 2026
             <BaseIcon :name="s.icon" :label="`${s.label} (örnek bağlantı)`" />
           </BaseLink>
         </div>
-        <BaseLink to="/iletisim" class="footer__support"><BaseIcon name="message" :size="18" /> Müşteri Temsilcisi</BaseLink>
+        <BaseLink to="/iletisim" class="footer__btn footer__btn--whatsapp"><BaseIcon name="message" :size="16" /> Whatsapp Destek</BaseLink>
+        <BaseLink to="/iletisim" class="footer__btn footer__btn--outline"><BaseIcon name="phone" :size="16" /> Müşteri Temsilcisi</BaseLink>
       </section>
     </div>
 
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
         <p>© {{ year }} Marmara Çizgi Dükkan ön yüz klonu — yalnızca eğitim amaçlıdır, ticari değildir.</p>
-        <div class="footer__payments" aria-label="Ödeme yöntemleri">
-          <span>VISA</span><span>Mastercard</span><span>TROY</span>
-        </div>
       </div>
     </div>
   </footer>
 </template>
 
 <style scoped>
-.footer { margin-top: var(--space-8); background: #fff; border-top: 1px solid var(--c-border); }
-.footer__newsletter { background: var(--c-bg-soft); padding: var(--space-8) 0; }
-.footer__newsletter-inner { display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); flex-wrap: wrap; }
-.footer__newsletter-title { margin: 0; font-size: var(--fs-lg); font-weight: 900; }
-.footer__newsletter-text { margin: 4px 0 0; color: var(--c-muted); }
+.footer { margin-top: var(--space-8); background: var(--c-bg-softer); }
+.footer__newsletter { padding: 36px 0 28px; }
+.footer__newsletter-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.footer__newsletter-title { margin: 0; font-size: 20px; font-weight: 700; }
+.footer__newsletter-text { margin: 4px 0 14px; font-size: 12px; color: var(--c-muted); }
 .footer__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-8);
-  padding: var(--space-8) var(--space-4);
+  padding: var(--space-8) var(--space-4) 40px;
 }
-.footer__heading { margin: 0 0 var(--space-3); font-size: var(--fs-md); font-weight: 800; }
-.footer__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-sm); }
-.footer__address { font-style: normal; font-size: var(--fs-sm); color: var(--c-muted); }
-.footer__address p { display: flex; gap: var(--space-2); margin: 0 0 10px; line-height: 1.5; }
-.footer__social { display: flex; gap: var(--space-3); margin-bottom: var(--space-4); }
+.footer__heading { margin: 0 0 18px; font-size: 14px; font-weight: 700; }
+.footer__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 12px; }
+.footer__address { font-style: normal; font-size: 12px; color: var(--c-text); }
+.footer__address p { display: flex; gap: var(--space-2); margin: 0 0 14px; line-height: 1.6; }
+.footer__social { display: flex; gap: 8px; margin-bottom: 14px; }
 .footer__social-link {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--c-bg-soft);
+  background: #000;
+  color: #fff;
 }
-.footer__support { display: inline-flex; gap: var(--space-2); align-items: center; font-weight: 700; font-size: var(--fs-sm); }
-.footer__bottom { border-top: 1px solid var(--c-border); font-size: var(--fs-xs); color: var(--c-muted); }
-.footer__bottom-inner { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding-top: var(--space-4); padding-bottom: var(--space-4); flex-wrap: wrap; }
+.footer__btn { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 220px; height: 36px; margin-bottom: 10px; font-size: 12px; font-weight: 700; }
+.footer__btn--whatsapp { background: #16cf5b; color: #fff; }
+.footer__btn--outline { border: 1px solid var(--c-text); background: #fff; }
+.footer__bottom { background: var(--c-bg-soft); font-size: 11px; color: var(--c-muted); }
+.footer__bottom-inner { display: flex; justify-content: center; text-align: center; padding-top: 12px; padding-bottom: 12px; }
 .footer__bottom-inner p { margin: 0; }
-.footer__payments { display: flex; gap: var(--space-2); }
-.footer__payments span { padding: 3px 8px; border: 1px solid var(--c-border); border-radius: var(--radius-sm); font-weight: 800; color: var(--c-text); }
 
 @media (max-width: 1023px) {
   .footer__grid { grid-template-columns: repeat(2, 1fr); }

@@ -29,7 +29,10 @@ function submit(): void {
 </template>
 
 <style scoped>
-.newsletter { width: 100%; max-width: 480px; }
-.newsletter__row { display: flex; gap: var(--space-2); }
+/* Hedef sitedeki düzen: alt çizgili e-posta kutusu, altında tam genişlikte siyah düğme */
+.newsletter { width: 100%; max-width: 300px; }
+.newsletter__row { display: flex; flex-direction: column; gap: 12px; }
+.newsletter__row :deep(.base-input) { height: 34px; border: none; border-bottom: 1px solid var(--c-border); border-radius: 0; text-align: center; font-size: 12px; background: transparent; }
+.newsletter__row :deep(.btn) { height: 34px; border-radius: 0; font-size: 11px; }
 .newsletter__error { margin: 6px 0 0; font-size: var(--fs-xs); color: var(--c-danger); }
 </style>
