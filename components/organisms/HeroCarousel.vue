@@ -44,7 +44,7 @@ onBeforeUnmount(() => timer && clearInterval(timer))
         :tabindex="i === index ? 0 : -1"
       >
         <picture>
-          <source media="(max-width: 767px)" :srcset="imageUrl(b.mobileImage)" />
+          <source media="(max-width: 575px)" :srcset="imageUrl(b.mobileImage)" />
           <img :src="imageUrl(b.image)" :alt="b.title" class="hero__img" :loading="i === 0 ? 'eager' : 'lazy'" />
         </picture>
       </NuxtLink>
@@ -77,13 +77,14 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 .hero { position: relative; overflow: hidden; background: var(--c-bg-soft); }
 .hero__track { display: flex; transition: transform 0.5s ease; }
 .hero__slide { flex: 0 0 100%; display: block; }
-.hero__img { width: 100%; aspect-ratio: 16 / 6; object-fit: cover; }
+/* Hedefteki oranlar: masaüstü/tablet yaklaşık 1920×817, telefonda dikey (≈ 375×530) */
+.hero__img { width: 100%; aspect-ratio: 1920 / 817; object-fit: cover; }
 .hero__arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 46px;
-  height: 46px;
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
   border: none;
@@ -91,8 +92,8 @@ onBeforeUnmount(() => timer && clearInterval(timer))
   cursor: pointer;
   box-shadow: var(--shadow-sm);
 }
-.hero__arrow--prev { left: 24px; }
-.hero__arrow--next { right: 24px; }
+.hero__arrow--prev { left: 20px; }
+.hero__arrow--next { right: 20px; }
 .hero__dots { position: absolute; bottom: 16px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
 .hero__dot {
   width: 10px;
@@ -104,8 +105,12 @@ onBeforeUnmount(() => timer && clearInterval(timer))
   cursor: pointer;
 }
 .hero__dot.is-active { background: #fff; }
-@media (max-width: 767px) {
-  .hero__img { aspect-ratio: 1 / 1; }
+/* Hedefte tablet ve telefonda oklar yoktur; yalnızca noktalar kalır */
+@media (max-width: 1023px) {
+  .hero__arrow { display: none; }
+}
+@media (max-width: 575px) {
+  .hero__img { aspect-ratio: 375 / 530; }
   .hero__arrow { width: 36px; height: 36px; }
   .hero__arrow--prev { left: 8px; }
   .hero__arrow--next { right: 8px; }

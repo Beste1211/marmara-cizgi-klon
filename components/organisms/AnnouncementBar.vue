@@ -19,9 +19,10 @@ const REPEAT = 8
   overflow: hidden;
   background: var(--c-black);
   color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  height: 36px;
+  /* Hedef: masaüstünde 50px yükseklik, 14px normal kalınlık; mobilde 40px, 12px */
+  font-size: 14px;
+  font-weight: 400;
+  height: 50px;
   display: flex;
   align-items: center;
 }
@@ -35,6 +36,9 @@ const REPEAT = 8
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+@media (max-width: 767px) {
+  .announcement { height: 40px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .announcement__track { animation: none; }

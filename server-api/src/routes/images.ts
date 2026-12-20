@@ -70,13 +70,14 @@ function coverSvg(title: string, subtitle: string, key: string): string {
 
 function bannerSvg(title: string, key: string, mobile: boolean): string {
   const [bg, mid, accent] = palette(key)
-  const w = mobile ? 800 : 1600
-  const h = mobile ? 800 : 600
+  // Hedef sitedeki tanıtım görseli oranları: masaüstü ≈ 2,35:1, telefon ≈ 0,71:1
+  const w = mobile ? 750 : 1600
+  const h = mobile ? 1060 : 680
   const size = mobile ? 64 : 72
   const lines = wrap(title.toLocaleUpperCase('tr'), mobile ? 14 : 26)
   const startY = h * 0.45 - ((lines.length - 1) * size * 1.1) / 2
   const titleSvg = lines
-    .map((l, i) => `<text x="${w * 0.06}" y="${startY + i * size * 1.1}" font-size="${size}" font-weight="900" fill="#fff" font-family="Arial Black, Arial, sans-serif" stroke="#000" stroke-width="2">${esc(l)}</text>`)
+    .map((l, i) => `<text x="${w * 0.09}" y="${startY + i * size * 1.1}" font-size="${size}" font-weight="900" fill="#fff" font-family="Arial Black, Arial, sans-serif" stroke="#000" stroke-width="2">${esc(l)}</text>`)
     .join('')
   const ctaY = startY + (lines.length - 1) * size * 1.1 + 64
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
@@ -84,7 +85,7 @@ function bannerSvg(title: string, key: string, mobile: boolean): string {
 <rect width="${w}" height="${h}" fill="${bg}"/><rect width="${w}" height="${h}" fill="url(#d)"/>
 <polygon points="${w * 0.55},0 ${w},0 ${w},${h} ${w * 0.35},${h}" fill="${accent}" opacity="0.85"/>
 ${titleSvg}
-<text x="${w * 0.06}" y="${ctaY}" font-size="28" fill="#fff" font-family="Arial, sans-serif">Hemen keşfet →</text>
+<text x="${w * 0.09}" y="${ctaY}" font-size="28" fill="#fff" font-family="Arial, sans-serif">Hemen keşfet →</text>
 </svg>`
 }
 
