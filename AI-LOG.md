@@ -200,3 +200,11 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Değerlendirme:** Eski 137 ürünün slug, fiyat, stok ve başlığı değişmedi (yalnızca 3 manga seti yeni "Manga Setleri"ne taşındı); eski 1005 yorum birebir aynı. Typecheck 0 hata; 1280/700/375 px'te tarayıcıda kontrol edildi, başarısız istek yok.
 - **Hata/düzeltme:** İlk denemede açılır menü logo genişliği yüzünden menü başlıklarından önce başlıyordu → sol boşluk ölçülerek ayarlandı. Tanıtım görselindeki yazı tablette okla çakışıyordu → yazı içeri alındı, oklar tablet ve telefonda gizlendi (hedefte de yok).
 
+## #23 — Son benzerlik kontrolü: sepet akışı ve yazı boyutları
+- **Tarih:** 2026-12-21
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **İstem (özet, kullanıcının sözleriyle):** "Sepetinizde ürün bulunmamaktadır yazısı. O fontlar farklı … Orijinal sitede daha kalın yazılmış ve daha büyük yazılmış." / "Kargo sıfırlayan ürünlerde benimkinde 3 tane görünüyor … 2 tane" / "Marmara dükkan özel … orijinalinde 3 tane yan yana" / "Bir ürünü sepete eklediğimde birinde direkt ekliyor, diğerinde mi istiyor?" / "Son bir kontrol yapmanı istiyorum."
+- **Yöntem:** Hedef sitede yazı boyutları tarayıcı araçlarıyla 1280 ve 700 px'te ölçüldü. Sepete ekleme davranışını görmek için hedefte bir ürün misafir sepetine elle eklendi, sepet sayfası incelendi ve ürün hemen silindi. Kazıma yapılmadı.
+- **Bulunan farklar ve çıktı:** (1) Hedefte karttan veya ürün sayfasından eklenince ortada "Ürün Başarıyla Sepete Eklendi" kutusu açılıyor, bizde yan panel açılıyordu → `AddedToCartModal` organism'i ve `ui.showAddedToCart`. Kapak seçenekli üründe karttan eklemek önce hızlı önizlemeyi açıyordu; hedefteki gibi doğrudan (stokta olan ilk kapakla) eklenir oldu. (2) Sepet sayfası hedefteki tablolu düzene çevrildi: üstte ücretsiz kargo çubuğu, Ürün Bilgileri/Miktar/Fiyat/Toplam/Sil sütunları, sağda Alışverişe Dön, Kupon Kodu Ekle (simülasyon), Alışveriş Notu, özet ve Satın Al. (3) Boş durum yazıları 24px/600 başlık, 14px açıklama; mini sepet metni 13px, düğme 14px normal. (4) Tablette ürün ızgarası 3 sütun, sepet önerileri 2'li; kart başlığı 12px, fiyat 16px ve simgeler hep görünür.
+- **Değerlendirme:** Typecheck 0 hata, `npm run build` başarılı. Karttan ve ürün sayfasından ekleme, Sepete Git, sepet sayfası 1280/700/375 px'te tarayıcıda denendi.
+
