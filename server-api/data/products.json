@@ -2,7 +2,7 @@
   {
     "id": "p001",
     "slug": "demir-kanat-cilt-1-p001",
-    "title": "Demir Kanat Cilt 1",
+    "title": "Demir Kanat Cilt 1 - Sessiz Tanık",
     "description": "Zırhlı bir mucidin şehri korumak için kanatlarını açtığı aksiyon dolu bir seri. Serinin 1. cildi. Yazar: Kerem Aydın, çizer: Selin Oral.",
     "price": 314.9,
     "oldPrice": 470,
@@ -51,7 +51,7 @@
   {
     "id": "p002",
     "slug": "demir-kanat-cilt-2-p002",
-    "title": "Demir Kanat Cilt 2",
+    "title": "Demir Kanat Cilt 2 - Sınırın Ötesi",
     "description": "Zırhlı bir mucidin şehri korumak için kanatlarını açtığı aksiyon dolu bir seri. Serinin 2. cildi. Yazar: Kerem Aydın, çizer: Selin Oral.",
     "price": 360,
     "oldPrice": 450,
@@ -78,7 +78,7 @@
   {
     "id": "p003",
     "slug": "demir-kanat-cilt-3-p003",
-    "title": "Demir Kanat Cilt 3",
+    "title": "Demir Kanat Cilt 3 - Fırtına Öncesi",
     "description": "Zırhlı bir mucidin şehri korumak için kanatlarını açtığı aksiyon dolu bir seri. Serinin 3. cildi. Yazar: Kerem Aydın, çizer: Selin Oral.",
     "price": 318.5,
     "oldPrice": 490,
@@ -105,7 +105,7 @@
   {
     "id": "p004",
     "slug": "demir-kanat-cilt-4-p004",
-    "title": "Demir Kanat Cilt 4",
+    "title": "Demir Kanat Cilt 4 - Kül ve Duman",
     "description": "Zırhlı bir mucidin şehri korumak için kanatlarını açtığı aksiyon dolu bir seri. Serinin 4. cildi. Yazar: Kerem Aydın, çizer: Selin Oral.",
     "price": 328.3,
     "oldPrice": 490,
@@ -135,7 +135,7 @@
   {
     "id": "p005",
     "slug": "demir-kanat-cilt-5-p005",
-    "title": "Demir Kanat Cilt 5",
+    "title": "Demir Kanat Cilt 5 - Son Perde",
     "description": "Zırhlı bir mucidin şehri korumak için kanatlarını açtığı aksiyon dolu bir seri. Serinin 5. cildi. Yazar: Kerem Aydın, çizer: Selin Oral.",
     "price": 430,
     "oldPrice": null,
@@ -162,7 +162,7 @@
   {
     "id": "p006",
     "slug": "demir-kanat-cilt-6-p006",
-    "title": "Demir Kanat Cilt 6",
+    "title": "Demir Kanat Cilt 6 - Kayıp Harita",
     "description": "Zırhlı bir mucidin şehri korumak için kanatlarını açtığı aksiyon dolu bir seri. Serinin 6. cildi. Yazar: Kerem Aydın, çizer: Selin Oral.",
     "price": 430,
     "oldPrice": null,
@@ -189,7 +189,7 @@
   {
     "id": "p007",
     "slug": "kizil-pence-cilt-1-p007",
-    "title": "Kızıl Pençe Cilt 1",
+    "title": "Kızıl Pençe Cilt 1 - Geceyarısı Treni",
     "description": "Ormanın koruyucusu Kızıl Pençe, kaçak avcılara karşı savaşıyor. Serinin 1. cildi. Yazar: Deniz Yalçın, çizer: Mert Ekinci.",
     "price": 420,
     "oldPrice": null,
@@ -216,7 +216,7 @@
   {
     "id": "p008",
     "slug": "kizil-pence-cilt-2-p008",
-    "title": "Kızıl Pençe Cilt 2",
+    "title": "Kızıl Pençe Cilt 2 - Gölgeler Arasında",
     "description": "Ormanın koruyucusu Kızıl Pençe, kaçak avcılara karşı savaşıyor. Serinin 2. cildi. Yazar: Deniz Yalçın, çizer: Mert Ekinci.",
     "price": 410,
     "oldPrice": null,
@@ -265,7 +265,7 @@
   {
     "id": "p009",
     "slug": "kizil-pence-cilt-3-p009",
-    "title": "Kızıl Pençe Cilt 3",
+    "title": "Kızıl Pençe Cilt 3 - Demir Yasa",
     "description": "Ormanın koruyucusu Kızıl Pençe, kaçak avcılara karşı savaşıyor. Serinin 3. cildi. Yazar: Deniz Yalçın, çizer: Mert Ekinci.",
     "price": 420,
     "oldPrice": null,
@@ -294,7 +294,7 @@
   {
     "id": "p010",
     "slug": "kizil-pence-cilt-4-p010",
-    "title": "Kızıl Pençe Cilt 4",
+    "title": "Kızıl Pençe Cilt 4 - Dönüş Yolu",
     "description": "Ormanın koruyucusu Kızıl Pençe, kaçak avcılara karşı savaşıyor. Serinin 4. cildi. Yazar: Deniz Yalçın, çizer: Mert Ekinci.",
     "price": 234,
     "oldPrice": 360,
@@ -323,7 +323,7 @@
   {
     "id": "p011",
     "slug": "kizil-pence-cilt-5-p011",
-    "title": "Kızıl Pençe Cilt 5",
+    "title": "Kızıl Pençe Cilt 5 - Son Kale",
     "description": "Ormanın koruyucusu Kızıl Pençe, kaçak avcılara karşı savaşıyor. Serinin 5. cildi. Yazar: Deniz Yalçın, çizer: Mert Ekinci.",
     "price": 241.2,
     "oldPrice": 360,
@@ -350,7 +350,7 @@
   {
     "id": "p012",
     "slug": "simsek-muhafizi-cilt-1-p012",
-    "title": "Şimşek Muhafızı Cilt 1",
+    "title": "Şimşek Muhafızı Cilt 1 - Son Perde",
     "description": "Yıldırım çarpan genç bir kuryenin süper hızla tanışması. Serinin 1. cildi. Yazar: Ahmet Karaca, çizer: Ece Tuna.",
     "price": 340,
     "oldPrice": null,
@@ -360,7 +360,7 @@
       "/images/cover/p012?v=2",
       "/images/cover/p012?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Şimşek Muhafızı",
     "author": "Ahmet Karaca",
@@ -399,7 +399,7 @@
   {
     "id": "p013",
     "slug": "simsek-muhafizi-cilt-2-p013",
-    "title": "Şimşek Muhafızı Cilt 2",
+    "title": "Şimşek Muhafızı Cilt 2 - Kayıp Harita",
     "description": "Yıldırım çarpan genç bir kuryenin süper hızla tanışması. Serinin 2. cildi. Yazar: Ahmet Karaca, çizer: Ece Tuna.",
     "price": 194.3,
     "oldPrice": 290,
@@ -409,7 +409,7 @@
       "/images/cover/p013?v=2",
       "/images/cover/p013?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Şimşek Muhafızı",
     "author": "Ahmet Karaca",
@@ -448,7 +448,7 @@
   {
     "id": "p014",
     "slug": "simsek-muhafizi-cilt-3-p014",
-    "title": "Şimşek Muhafızı Cilt 3",
+    "title": "Şimşek Muhafızı Cilt 3 - Kırmızı Alarm",
     "description": "Yıldırım çarpan genç bir kuryenin süper hızla tanışması. Serinin 3. cildi. Yazar: Ahmet Karaca, çizer: Ece Tuna.",
     "price": 194.3,
     "oldPrice": 290,
@@ -458,7 +458,7 @@
       "/images/cover/p014?v=2",
       "/images/cover/p014?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Şimşek Muhafızı",
     "author": "Ahmet Karaca",
@@ -477,7 +477,7 @@
   {
     "id": "p015",
     "slug": "simsek-muhafizi-cilt-4-p015",
-    "title": "Şimşek Muhafızı Cilt 4",
+    "title": "Şimşek Muhafızı Cilt 4 - Kırık Yemin",
     "description": "Yıldırım çarpan genç bir kuryenin süper hızla tanışması. Serinin 4. cildi. Yazar: Ahmet Karaca, çizer: Ece Tuna.",
     "price": 227.8,
     "oldPrice": 340,
@@ -487,7 +487,7 @@
       "/images/cover/p015?v=2",
       "/images/cover/p015?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Şimşek Muhafızı",
     "author": "Ahmet Karaca",
@@ -504,7 +504,7 @@
   {
     "id": "p016",
     "slug": "simsek-muhafizi-cilt-5-p016",
-    "title": "Şimşek Muhafızı Cilt 5",
+    "title": "Şimşek Muhafızı Cilt 5 - Uzak Sinyal",
     "description": "Yıldırım çarpan genç bir kuryenin süper hızla tanışması. Serinin 5. cildi. Yazar: Ahmet Karaca, çizer: Ece Tuna.",
     "price": 187.6,
     "oldPrice": 280,
@@ -514,7 +514,7 @@
       "/images/cover/p016?v=2",
       "/images/cover/p016?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Şimşek Muhafızı",
     "author": "Ahmet Karaca",
@@ -531,7 +531,7 @@
   {
     "id": "p017",
     "slug": "simsek-muhafizi-cilt-6-p017",
-    "title": "Şimşek Muhafızı Cilt 6",
+    "title": "Şimşek Muhafızı Cilt 6 - Kara Liste",
     "description": "Yıldırım çarpan genç bir kuryenin süper hızla tanışması. Serinin 6. cildi. Yazar: Ahmet Karaca, çizer: Ece Tuna.",
     "price": 187.6,
     "oldPrice": 280,
@@ -541,7 +541,7 @@
       "/images/cover/p017?v=2",
       "/images/cover/p017?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Şimşek Muhafızı",
     "author": "Ahmet Karaca",
@@ -558,7 +558,7 @@
   {
     "id": "p018",
     "slug": "gece-bekcisi-cilt-1-p018",
-    "title": "Gece Bekçisi Cilt 1",
+    "title": "Gece Bekçisi Cilt 1 - Son Kale",
     "description": "Gündüz kütüphaneci, gece şehrin sessiz bekçisi. Serinin 1. cildi. Yazar: Zeynep Arslan, çizer: Burak Şen.",
     "price": 360,
     "oldPrice": null,
@@ -568,7 +568,7 @@
       "/images/cover/p018?v=2",
       "/images/cover/p018?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Gece Bekçisi",
     "author": "Zeynep Arslan",
@@ -585,7 +585,7 @@
   {
     "id": "p019",
     "slug": "gece-bekcisi-cilt-2-p019",
-    "title": "Gece Bekçisi Cilt 2",
+    "title": "Gece Bekçisi Cilt 2 - Eski Dostlar",
     "description": "Gündüz kütüphaneci, gece şehrin sessiz bekçisi. Serinin 2. cildi. Yazar: Zeynep Arslan, çizer: Burak Şen.",
     "price": 261.3,
     "oldPrice": 390,
@@ -595,7 +595,7 @@
       "/images/cover/p019?v=2",
       "/images/cover/p019?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Gece Bekçisi",
     "author": "Zeynep Arslan",
@@ -612,7 +612,7 @@
   {
     "id": "p020",
     "slug": "gece-bekcisi-cilt-3-p020",
-    "title": "Gece Bekçisi Cilt 3",
+    "title": "Gece Bekçisi Cilt 3 - İlk Kıvılcım",
     "description": "Gündüz kütüphaneci, gece şehrin sessiz bekçisi. Serinin 3. cildi. Yazar: Zeynep Arslan, çizer: Burak Şen.",
     "price": 360,
     "oldPrice": null,
@@ -622,7 +622,7 @@
       "/images/cover/p020?v=2",
       "/images/cover/p020?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Gece Bekçisi",
     "author": "Zeynep Arslan",
@@ -661,7 +661,7 @@
   {
     "id": "p021",
     "slug": "gece-bekcisi-cilt-4-p021",
-    "title": "Gece Bekçisi Cilt 4",
+    "title": "Gece Bekçisi Cilt 4 - Sessiz Tanık",
     "description": "Gündüz kütüphaneci, gece şehrin sessiz bekçisi. Serinin 4. cildi. Yazar: Zeynep Arslan, çizer: Burak Şen.",
     "price": 227.8,
     "oldPrice": 340,
@@ -671,7 +671,7 @@
       "/images/cover/p021?v=2",
       "/images/cover/p021?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Gece Bekçisi",
     "author": "Zeynep Arslan",
@@ -688,7 +688,7 @@
   {
     "id": "p022",
     "slug": "gece-bekcisi-cilt-5-p022",
-    "title": "Gece Bekçisi Cilt 5",
+    "title": "Gece Bekçisi Cilt 5 - Sınırın Ötesi",
     "description": "Gündüz kütüphaneci, gece şehrin sessiz bekçisi. Serinin 5. cildi. Yazar: Zeynep Arslan, çizer: Burak Şen.",
     "price": 380,
     "oldPrice": null,
@@ -698,7 +698,7 @@
       "/images/cover/p022?v=2",
       "/images/cover/p022?v=3"
     ],
-    "categoryId": "c05",
+    "categoryId": "c06",
     "brandId": "b02",
     "seriesName": "Gece Bekçisi",
     "author": "Zeynep Arslan",
@@ -715,7 +715,7 @@
   {
     "id": "p023",
     "slug": "yorunge-9-cilt-1-p023",
-    "title": "Yörünge 9 Cilt 1",
+    "title": "Yörünge 9 Cilt 1 - Uzak Sinyal",
     "description": "Terk edilmiş bir uzay istasyonunda hayatta kalma mücadelesi. Serinin 1. cildi. Yazar: Can Özdemir, çizer: İrem Koç.",
     "price": 370,
     "oldPrice": null,
@@ -725,7 +725,7 @@
       "/images/cover/p023?v=2",
       "/images/cover/p023?v=3"
     ],
-    "categoryId": "c06",
+    "categoryId": "c07",
     "brandId": "b07",
     "seriesName": "Yörünge 9",
     "author": "Can Özdemir",
@@ -742,7 +742,7 @@
   {
     "id": "p024",
     "slug": "yorunge-9-cilt-2-p024",
-    "title": "Yörünge 9 Cilt 2",
+    "title": "Yörünge 9 Cilt 2 - Kara Liste",
     "description": "Terk edilmiş bir uzay istasyonunda hayatta kalma mücadelesi. Serinin 2. cildi. Yazar: Can Özdemir, çizer: İrem Koç.",
     "price": 360,
     "oldPrice": null,
@@ -752,7 +752,7 @@
       "/images/cover/p024?v=2",
       "/images/cover/p024?v=3"
     ],
-    "categoryId": "c06",
+    "categoryId": "c07",
     "brandId": "b07",
     "seriesName": "Yörünge 9",
     "author": "Can Özdemir",
@@ -769,7 +769,7 @@
   {
     "id": "p025",
     "slug": "yorunge-9-cilt-3-p025",
-    "title": "Yörünge 9 Cilt 3",
+    "title": "Yörünge 9 Cilt 3 - Yeniden Doğuş",
     "description": "Terk edilmiş bir uzay istasyonunda hayatta kalma mücadelesi. Serinin 3. cildi. Yazar: Can Özdemir, çizer: İrem Koç.",
     "price": 247.9,
     "oldPrice": 370,
@@ -779,7 +779,7 @@
       "/images/cover/p025?v=2",
       "/images/cover/p025?v=3"
     ],
-    "categoryId": "c06",
+    "categoryId": "c07",
     "brandId": "b07",
     "seriesName": "Yörünge 9",
     "author": "Can Özdemir",
@@ -798,7 +798,7 @@
   {
     "id": "p026",
     "slug": "yorunge-9-cilt-4-p026",
-    "title": "Yörünge 9 Cilt 4",
+    "title": "Yörünge 9 Cilt 4 - Geceyarısı Treni",
     "description": "Terk edilmiş bir uzay istasyonunda hayatta kalma mücadelesi. Serinin 4. cildi. Yazar: Can Özdemir, çizer: İrem Koç.",
     "price": 350,
     "oldPrice": null,
@@ -808,7 +808,7 @@
       "/images/cover/p026?v=2",
       "/images/cover/p026?v=3"
     ],
-    "categoryId": "c06",
+    "categoryId": "c07",
     "brandId": "b07",
     "seriesName": "Yörünge 9",
     "author": "Can Özdemir",
@@ -825,7 +825,7 @@
   {
     "id": "p027",
     "slug": "yorunge-9-cilt-5-p027",
-    "title": "Yörünge 9 Cilt 5",
+    "title": "Yörünge 9 Cilt 5 - Gölgeler Arasında",
     "description": "Terk edilmiş bir uzay istasyonunda hayatta kalma mücadelesi. Serinin 5. cildi. Yazar: Can Özdemir, çizer: İrem Koç.",
     "price": 221.1,
     "oldPrice": 330,
@@ -835,7 +835,7 @@
       "/images/cover/p027?v=2",
       "/images/cover/p027?v=3"
     ],
-    "categoryId": "c06",
+    "categoryId": "c07",
     "brandId": "b07",
     "seriesName": "Yörünge 9",
     "author": "Can Özdemir",
@@ -852,7 +852,7 @@
   {
     "id": "p028",
     "slug": "kayip-koloni-cilt-1-p028",
-    "title": "Kayıp Koloni Cilt 1",
+    "title": "Kayıp Koloni Cilt 1 - Sınırın Ötesi",
     "description": "Mars kolonisinden gelen son sinyalin peşinde. Serinin 1. cildi. Yazar: Elif Demir, çizer: Onur Kaya.",
     "price": 201,
     "oldPrice": 300,
@@ -862,7 +862,7 @@
       "/images/cover/p028?v=2",
       "/images/cover/p028?v=3"
     ],
-    "categoryId": "c06",
+    "categoryId": "c07",
     "brandId": "b07",
     "seriesName": "Kayıp Koloni",
     "author": "Elif Demir",
@@ -879,7 +879,7 @@
   {
     "id": "p029",
     "slug": "kayip-koloni-cilt-2-p029",
-    "title": "Kayıp Koloni Cilt 2",
+    "title": "Kayıp Koloni Cilt 2 - Fırtına Öncesi",
     "description": "Mars kolonisinden gelen son sinyalin peşinde. Serinin 2. cildi. Yazar: Elif Demir, çizer: Onur Kaya.",
     "price": 241.2,
     "oldPrice": 360,
@@ -889,7 +889,7 @@
       "/images/cover/p029?v=2",
       "/images/cover/p029?v=3"
     ],
-    "categoryId": "c06",
+    "categoryId": "c07",
     "brandId": "b07",
     "seriesName": "Kayıp Koloni",
     "author": "Elif Demir",
@@ -908,7 +908,7 @@
   {
     "id": "p030",
     "slug": "kayip-koloni-cilt-3-p030",
-    "title": "Kayıp Koloni Cilt 3",
+    "title": "Kayıp Koloni Cilt 3 - Kül ve Duman",
     "description": "Mars kolonisinden gelen son sinyalin peşinde. Serinin 3. cildi. Yazar: Elif Demir, çizer: Onur Kaya.",
     "price": 256,
     "oldPrice": 320,
@@ -918,7 +918,7 @@
       "/images/cover/p030?v=2",
       "/images/cover/p030?v=3"
     ],
-    "categoryId": "c06",
+    "categoryId": "c07",
     "brandId": "b07",
     "seriesName": "Kayıp Koloni",
     "author": "Elif Demir",
@@ -935,7 +935,7 @@
   {
     "id": "p031",
     "slug": "kayip-koloni-cilt-4-p031",
-    "title": "Kayıp Koloni Cilt 4",
+    "title": "Kayıp Koloni Cilt 4 - Son Perde",
     "description": "Mars kolonisinden gelen son sinyalin peşinde. Serinin 4. cildi. Yazar: Elif Demir, çizer: Onur Kaya.",
     "price": 221,
     "oldPrice": 340,
@@ -945,7 +945,7 @@
       "/images/cover/p031?v=2",
       "/images/cover/p031?v=3"
     ],
-    "categoryId": "c06",
+    "categoryId": "c07",
     "brandId": "b07",
     "seriesName": "Kayıp Koloni",
     "author": "Elif Demir",
@@ -962,7 +962,7 @@
   {
     "id": "p032",
     "slug": "sisli-konak-cilt-1-p032",
-    "title": "Sisli Konak Cilt 1",
+    "title": "Sisli Konak Cilt 1 - Gölgeler Arasında",
     "description": "Boğaz kıyısındaki terk edilmiş konakta tuhaf olaylar. Serinin 1. cildi. Yazar: Tolga Er, çizer: Pelin Çakır.",
     "price": 147.4,
     "oldPrice": 220,
@@ -972,7 +972,7 @@
       "/images/cover/p032?v=2",
       "/images/cover/p032?v=3"
     ],
-    "categoryId": "c07",
+    "categoryId": "c08",
     "brandId": "b06",
     "seriesName": "Sisli Konak",
     "author": "Tolga Er",
@@ -1011,7 +1011,7 @@
   {
     "id": "p033",
     "slug": "sisli-konak-cilt-2-p033",
-    "title": "Sisli Konak Cilt 2",
+    "title": "Sisli Konak Cilt 2 - Demir Yasa",
     "description": "Boğaz kıyısındaki terk edilmiş konakta tuhaf olaylar. Serinin 2. cildi. Yazar: Tolga Er, çizer: Pelin Çakır.",
     "price": 260,
     "oldPrice": null,
@@ -1021,7 +1021,7 @@
       "/images/cover/p033?v=2",
       "/images/cover/p033?v=3"
     ],
-    "categoryId": "c07",
+    "categoryId": "c08",
     "brandId": "b06",
     "seriesName": "Sisli Konak",
     "author": "Tolga Er",
@@ -1038,7 +1038,7 @@
   {
     "id": "p034",
     "slug": "sisli-konak-cilt-3-p034",
-    "title": "Sisli Konak Cilt 3",
+    "title": "Sisli Konak Cilt 3 - Dönüş Yolu",
     "description": "Boğaz kıyısındaki terk edilmiş konakta tuhaf olaylar. Serinin 3. cildi. Yazar: Tolga Er, çizer: Pelin Çakır.",
     "price": 250,
     "oldPrice": null,
@@ -1048,7 +1048,7 @@
       "/images/cover/p034?v=2",
       "/images/cover/p034?v=3"
     ],
-    "categoryId": "c07",
+    "categoryId": "c08",
     "brandId": "b06",
     "seriesName": "Sisli Konak",
     "author": "Tolga Er",
@@ -1065,7 +1065,7 @@
   {
     "id": "p035",
     "slug": "sisli-konak-cilt-4-p035",
-    "title": "Sisli Konak Cilt 4",
+    "title": "Sisli Konak Cilt 4 - Son Kale",
     "description": "Boğaz kıyısındaki terk edilmiş konakta tuhaf olaylar. Serinin 4. cildi. Yazar: Tolga Er, çizer: Pelin Çakır.",
     "price": 162.5,
     "oldPrice": 250,
@@ -1075,7 +1075,7 @@
       "/images/cover/p035?v=2",
       "/images/cover/p035?v=3"
     ],
-    "categoryId": "c07",
+    "categoryId": "c08",
     "brandId": "b06",
     "seriesName": "Sisli Konak",
     "author": "Tolga Er",
@@ -1114,7 +1114,7 @@
   {
     "id": "p036",
     "slug": "sisli-konak-cilt-5-p036",
-    "title": "Sisli Konak Cilt 5",
+    "title": "Sisli Konak Cilt 5 - Eski Dostlar",
     "description": "Boğaz kıyısındaki terk edilmiş konakta tuhaf olaylar. Serinin 5. cildi. Yazar: Tolga Er, çizer: Pelin Çakır.",
     "price": 140.7,
     "oldPrice": 210,
@@ -1124,7 +1124,7 @@
       "/images/cover/p036?v=2",
       "/images/cover/p036?v=3"
     ],
-    "categoryId": "c07",
+    "categoryId": "c08",
     "brandId": "b06",
     "seriesName": "Sisli Konak",
     "author": "Tolga Er",
@@ -1163,7 +1163,7 @@
   {
     "id": "p037",
     "slug": "karanlik-kuyu-cilt-1-p037",
-    "title": "Karanlık Kuyu Cilt 1",
+    "title": "Karanlık Kuyu Cilt 1 - Kayıp Harita",
     "description": "Bir köyün dibi görünmeyen kuyusu ve fısıltıları. Serinin 1. cildi. Yazar: Gizem Tan, çizer: Emre Doğan.",
     "price": 180,
     "oldPrice": null,
@@ -1173,7 +1173,7 @@
       "/images/cover/p037?v=2",
       "/images/cover/p037?v=3"
     ],
-    "categoryId": "c07",
+    "categoryId": "c08",
     "brandId": "b06",
     "seriesName": "Karanlık Kuyu",
     "author": "Gizem Tan",
@@ -1190,7 +1190,7 @@
   {
     "id": "p038",
     "slug": "karanlik-kuyu-cilt-2-p038",
-    "title": "Karanlık Kuyu Cilt 2",
+    "title": "Karanlık Kuyu Cilt 2 - Kırmızı Alarm",
     "description": "Bir köyün dibi görünmeyen kuyusu ve fısıltıları. Serinin 2. cildi. Yazar: Gizem Tan, çizer: Emre Doğan.",
     "price": 136.5,
     "oldPrice": 210,
@@ -1200,7 +1200,7 @@
       "/images/cover/p038?v=2",
       "/images/cover/p038?v=3"
     ],
-    "categoryId": "c07",
+    "categoryId": "c08",
     "brandId": "b06",
     "seriesName": "Karanlık Kuyu",
     "author": "Gizem Tan",
@@ -1219,7 +1219,7 @@
   {
     "id": "p039",
     "slug": "karanlik-kuyu-cilt-3-p039",
-    "title": "Karanlık Kuyu Cilt 3",
+    "title": "Karanlık Kuyu Cilt 3 - Kırık Yemin",
     "description": "Bir köyün dibi görünmeyen kuyusu ve fısıltıları. Serinin 3. cildi. Yazar: Gizem Tan, çizer: Emre Doğan.",
     "price": 210,
     "oldPrice": null,
@@ -1229,7 +1229,7 @@
       "/images/cover/p039?v=2",
       "/images/cover/p039?v=3"
     ],
-    "categoryId": "c07",
+    "categoryId": "c08",
     "brandId": "b06",
     "seriesName": "Karanlık Kuyu",
     "author": "Gizem Tan",
@@ -1246,7 +1246,7 @@
   {
     "id": "p040",
     "slug": "karanlik-kuyu-cilt-4-p040",
-    "title": "Karanlık Kuyu Cilt 4",
+    "title": "Karanlık Kuyu Cilt 4 - Uzak Sinyal",
     "description": "Bir köyün dibi görünmeyen kuyusu ve fısıltıları. Serinin 4. cildi. Yazar: Gizem Tan, çizer: Emre Doğan.",
     "price": 200,
     "oldPrice": null,
@@ -1256,7 +1256,7 @@
       "/images/cover/p040?v=2",
       "/images/cover/p040?v=3"
     ],
-    "categoryId": "c07",
+    "categoryId": "c08",
     "brandId": "b06",
     "seriesName": "Karanlık Kuyu",
     "author": "Gizem Tan",
@@ -1273,7 +1273,7 @@
   {
     "id": "p041",
     "slug": "galata-dedektifi-cilt-1-p041",
-    "title": "Galata Dedektifi Cilt 1",
+    "title": "Galata Dedektifi Cilt 1 - Eski Dostlar",
     "description": "1920lerin İstanbul'unda bir dedektifin sıra dışı vakaları. Serinin 1. cildi. Yazar: Murat Bilgin, çizer: Aslı Yurt.",
     "price": 208,
     "oldPrice": 260,
@@ -1283,7 +1283,7 @@
       "/images/cover/p041?v=2",
       "/images/cover/p041?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Galata Dedektifi",
     "author": "Murat Bilgin",
@@ -1300,7 +1300,7 @@
   {
     "id": "p042",
     "slug": "galata-dedektifi-cilt-2-p042",
-    "title": "Galata Dedektifi Cilt 2",
+    "title": "Galata Dedektifi Cilt 2 - İlk Kıvılcım",
     "description": "1920lerin İstanbul'unda bir dedektifin sıra dışı vakaları. Serinin 2. cildi. Yazar: Murat Bilgin, çizer: Aslı Yurt.",
     "price": 230,
     "oldPrice": null,
@@ -1310,7 +1310,7 @@
       "/images/cover/p042?v=2",
       "/images/cover/p042?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Galata Dedektifi",
     "author": "Murat Bilgin",
@@ -1327,7 +1327,7 @@
   {
     "id": "p043",
     "slug": "galata-dedektifi-cilt-3-p043",
-    "title": "Galata Dedektifi Cilt 3",
+    "title": "Galata Dedektifi Cilt 3 - Sessiz Tanık",
     "description": "1920lerin İstanbul'unda bir dedektifin sıra dışı vakaları. Serinin 3. cildi. Yazar: Murat Bilgin, çizer: Aslı Yurt.",
     "price": 240,
     "oldPrice": null,
@@ -1337,7 +1337,7 @@
       "/images/cover/p043?v=2",
       "/images/cover/p043?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Galata Dedektifi",
     "author": "Murat Bilgin",
@@ -1354,7 +1354,7 @@
   {
     "id": "p044",
     "slug": "galata-dedektifi-cilt-4-p044",
-    "title": "Galata Dedektifi Cilt 4",
+    "title": "Galata Dedektifi Cilt 4 - Sınırın Ötesi",
     "description": "1920lerin İstanbul'unda bir dedektifin sıra dışı vakaları. Serinin 4. cildi. Yazar: Murat Bilgin, çizer: Aslı Yurt.",
     "price": 230,
     "oldPrice": null,
@@ -1364,7 +1364,7 @@
       "/images/cover/p044?v=2",
       "/images/cover/p044?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Galata Dedektifi",
     "author": "Murat Bilgin",
@@ -1403,7 +1403,7 @@
   {
     "id": "p045",
     "slug": "galata-dedektifi-cilt-5-p045",
-    "title": "Galata Dedektifi Cilt 5",
+    "title": "Galata Dedektifi Cilt 5 - Fırtına Öncesi",
     "description": "1920lerin İstanbul'unda bir dedektifin sıra dışı vakaları. Serinin 5. cildi. Yazar: Murat Bilgin, çizer: Aslı Yurt.",
     "price": 230,
     "oldPrice": null,
@@ -1413,7 +1413,7 @@
       "/images/cover/p045?v=2",
       "/images/cover/p045?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Galata Dedektifi",
     "author": "Murat Bilgin",
@@ -1433,7 +1433,7 @@
   {
     "id": "p046",
     "slug": "galata-dedektifi-cilt-6-p046",
-    "title": "Galata Dedektifi Cilt 6",
+    "title": "Galata Dedektifi Cilt 6 - Kül ve Duman",
     "description": "1920lerin İstanbul'unda bir dedektifin sıra dışı vakaları. Serinin 6. cildi. Yazar: Murat Bilgin, çizer: Aslı Yurt.",
     "price": 250,
     "oldPrice": null,
@@ -1443,7 +1443,7 @@
       "/images/cover/p046?v=2",
       "/images/cover/p046?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Galata Dedektifi",
     "author": "Murat Bilgin",
@@ -1460,7 +1460,7 @@
   {
     "id": "p047",
     "slug": "akinci-tolga-cilt-1-p047",
-    "title": "Akıncı Tolga Cilt 1",
+    "title": "Akıncı Tolga Cilt 1 - Kara Liste",
     "description": "Anadolu bozkırlarında geçen tarihi bir macera. Serinin 1. cildi. Yazar: Hakan Uçar, çizer: Derya Ak.",
     "price": 180.9,
     "oldPrice": 270,
@@ -1470,7 +1470,7 @@
       "/images/cover/p047?v=2",
       "/images/cover/p047?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Akıncı Tolga",
     "author": "Hakan Uçar",
@@ -1509,7 +1509,7 @@
   {
     "id": "p048",
     "slug": "akinci-tolga-cilt-2-p048",
-    "title": "Akıncı Tolga Cilt 2",
+    "title": "Akıncı Tolga Cilt 2 - Yeniden Doğuş",
     "description": "Anadolu bozkırlarında geçen tarihi bir macera. Serinin 2. cildi. Yazar: Hakan Uçar, çizer: Derya Ak.",
     "price": 176,
     "oldPrice": 220,
@@ -1519,7 +1519,7 @@
       "/images/cover/p048?v=2",
       "/images/cover/p048?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Akıncı Tolga",
     "author": "Hakan Uçar",
@@ -1539,7 +1539,7 @@
   {
     "id": "p049",
     "slug": "akinci-tolga-cilt-3-p049",
-    "title": "Akıncı Tolga Cilt 3",
+    "title": "Akıncı Tolga Cilt 3 - Geceyarısı Treni",
     "description": "Anadolu bozkırlarında geçen tarihi bir macera. Serinin 3. cildi. Yazar: Hakan Uçar, çizer: Derya Ak.",
     "price": 168,
     "oldPrice": 210,
@@ -1549,7 +1549,7 @@
       "/images/cover/p049?v=2",
       "/images/cover/p049?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Akıncı Tolga",
     "author": "Hakan Uçar",
@@ -1566,7 +1566,7 @@
   {
     "id": "p050",
     "slug": "akinci-tolga-cilt-4-p050",
-    "title": "Akıncı Tolga Cilt 4",
+    "title": "Akıncı Tolga Cilt 4 - Gölgeler Arasında",
     "description": "Anadolu bozkırlarında geçen tarihi bir macera. Serinin 4. cildi. Yazar: Hakan Uçar, çizer: Derya Ak.",
     "price": 250,
     "oldPrice": null,
@@ -1576,7 +1576,7 @@
       "/images/cover/p050?v=2",
       "/images/cover/p050?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Akıncı Tolga",
     "author": "Hakan Uçar",
@@ -1617,7 +1617,7 @@
   {
     "id": "p051",
     "slug": "akinci-tolga-cilt-5-p051",
-    "title": "Akıncı Tolga Cilt 5",
+    "title": "Akıncı Tolga Cilt 5 - Demir Yasa",
     "description": "Anadolu bozkırlarında geçen tarihi bir macera. Serinin 5. cildi. Yazar: Hakan Uçar, çizer: Derya Ak.",
     "price": 240,
     "oldPrice": null,
@@ -1627,7 +1627,7 @@
       "/images/cover/p051?v=2",
       "/images/cover/p051?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Akıncı Tolga",
     "author": "Hakan Uçar",
@@ -1644,7 +1644,7 @@
   {
     "id": "p052",
     "slug": "bogazici-bekcileri-cilt-1-p052",
-    "title": "Boğaziçi Bekçileri Cilt 1",
+    "title": "Boğaziçi Bekçileri Cilt 1 - Fırtına Öncesi",
     "description": "Boğaz'ın altındaki gizli şehri koruyan ekip. Serinin 1. cildi. Yazar: Seda Kılıç, çizer: Yusuf Aksoy.",
     "price": 220,
     "oldPrice": null,
@@ -1654,7 +1654,7 @@
       "/images/cover/p052?v=2",
       "/images/cover/p052?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Boğaziçi Bekçileri",
     "author": "Seda Kılıç",
@@ -1673,7 +1673,7 @@
   {
     "id": "p053",
     "slug": "bogazici-bekcileri-cilt-2-p053",
-    "title": "Boğaziçi Bekçileri Cilt 2",
+    "title": "Boğaziçi Bekçileri Cilt 2 - Kül ve Duman",
     "description": "Boğaz'ın altındaki gizli şehri koruyan ekip. Serinin 2. cildi. Yazar: Seda Kılıç, çizer: Yusuf Aksoy.",
     "price": 220,
     "oldPrice": null,
@@ -1683,7 +1683,7 @@
       "/images/cover/p053?v=2",
       "/images/cover/p053?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Boğaziçi Bekçileri",
     "author": "Seda Kılıç",
@@ -1702,7 +1702,7 @@
   {
     "id": "p054",
     "slug": "bogazici-bekcileri-cilt-3-p054",
-    "title": "Boğaziçi Bekçileri Cilt 3",
+    "title": "Boğaziçi Bekçileri Cilt 3 - Son Perde",
     "description": "Boğaz'ın altındaki gizli şehri koruyan ekip. Serinin 3. cildi. Yazar: Seda Kılıç, çizer: Yusuf Aksoy.",
     "price": 224,
     "oldPrice": 280,
@@ -1712,7 +1712,7 @@
       "/images/cover/p054?v=2",
       "/images/cover/p054?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Boğaziçi Bekçileri",
     "author": "Seda Kılıç",
@@ -1729,7 +1729,7 @@
   {
     "id": "p055",
     "slug": "bogazici-bekcileri-cilt-4-p055",
-    "title": "Boğaziçi Bekçileri Cilt 4",
+    "title": "Boğaziçi Bekçileri Cilt 4 - Kayıp Harita",
     "description": "Boğaz'ın altındaki gizli şehri koruyan ekip. Serinin 4. cildi. Yazar: Seda Kılıç, çizer: Yusuf Aksoy.",
     "price": 160.8,
     "oldPrice": 240,
@@ -1739,7 +1739,7 @@
       "/images/cover/p055?v=2",
       "/images/cover/p055?v=3"
     ],
-    "categoryId": "c08",
+    "categoryId": "c17",
     "brandId": "b01",
     "seriesName": "Boğaziçi Bekçileri",
     "author": "Seda Kılıç",
@@ -1778,7 +1778,7 @@
   {
     "id": "p056",
     "slug": "son-tren-cilt-1-p056",
-    "title": "Son Tren Cilt 1",
+    "title": "Son Tren Cilt 1 - Demir Yasa",
     "description": "Son seferini yapan bir trende kesişen hayatlar. Serinin 1. cildi. Yazar: Nil Güneş, çizer: Kaan Polat.",
     "price": 420,
     "oldPrice": null,
@@ -1788,7 +1788,7 @@
       "/images/cover/p056?v=2",
       "/images/cover/p056?v=3"
     ],
-    "categoryId": "c09",
+    "categoryId": "c10",
     "brandId": "b10",
     "seriesName": "Son Tren",
     "author": "Nil Güneş",
@@ -1805,7 +1805,7 @@
   {
     "id": "p057",
     "slug": "son-tren-cilt-2-p057",
-    "title": "Son Tren Cilt 2",
+    "title": "Son Tren Cilt 2 - Dönüş Yolu",
     "description": "Son seferini yapan bir trende kesişen hayatlar. Serinin 2. cildi. Yazar: Nil Güneş, çizer: Kaan Polat.",
     "price": 274.7,
     "oldPrice": 410,
@@ -1815,7 +1815,7 @@
       "/images/cover/p057?v=2",
       "/images/cover/p057?v=3"
     ],
-    "categoryId": "c09",
+    "categoryId": "c10",
     "brandId": "b10",
     "seriesName": "Son Tren",
     "author": "Nil Güneş",
@@ -1832,7 +1832,7 @@
   {
     "id": "p058",
     "slug": "son-tren-cilt-3-p058",
-    "title": "Son Tren Cilt 3",
+    "title": "Son Tren Cilt 3 - Son Kale",
     "description": "Son seferini yapan bir trende kesişen hayatlar. Serinin 3. cildi. Yazar: Nil Güneş, çizer: Kaan Polat.",
     "price": 294.8,
     "oldPrice": 440,
@@ -1842,7 +1842,7 @@
       "/images/cover/p058?v=2",
       "/images/cover/p058?v=3"
     ],
-    "categoryId": "c09",
+    "categoryId": "c10",
     "brandId": "b10",
     "seriesName": "Son Tren",
     "author": "Nil Güneş",
@@ -1859,7 +1859,7 @@
   {
     "id": "p059",
     "slug": "kagit-sehir-cilt-1-p059",
-    "title": "Kâğıt Şehir Cilt 1",
+    "title": "Kâğıt Şehir Cilt 1 - Kırmızı Alarm",
     "description": "Kâğıttan yapılmış bir şehirde yağmur yağarsa ne olur? Serinin 1. cildi. Yazar: Ozan Kurt, çizer: Melis Ay.",
     "price": 253.5,
     "oldPrice": 390,
@@ -1869,7 +1869,7 @@
       "/images/cover/p059?v=2",
       "/images/cover/p059?v=3"
     ],
-    "categoryId": "c09",
+    "categoryId": "c10",
     "brandId": "b10",
     "seriesName": "Kâğıt Şehir",
     "author": "Ozan Kurt",
@@ -1886,7 +1886,7 @@
   {
     "id": "p060",
     "slug": "kagit-sehir-cilt-2-p060",
-    "title": "Kâğıt Şehir Cilt 2",
+    "title": "Kâğıt Şehir Cilt 2 - Kırık Yemin",
     "description": "Kâğıttan yapılmış bir şehirde yağmur yağarsa ne olur? Serinin 2. cildi. Yazar: Ozan Kurt, çizer: Melis Ay.",
     "price": 273,
     "oldPrice": 420,
@@ -1896,7 +1896,7 @@
       "/images/cover/p060?v=2",
       "/images/cover/p060?v=3"
     ],
-    "categoryId": "c09",
+    "categoryId": "c10",
     "brandId": "b10",
     "seriesName": "Kâğıt Şehir",
     "author": "Ozan Kurt",
@@ -1935,7 +1935,7 @@
   {
     "id": "p061",
     "slug": "kagit-sehir-cilt-3-p061",
-    "title": "Kâğıt Şehir Cilt 3",
+    "title": "Kâğıt Şehir Cilt 3 - Uzak Sinyal",
     "description": "Kâğıttan yapılmış bir şehirde yağmur yağarsa ne olur? Serinin 3. cildi. Yazar: Ozan Kurt, çizer: Melis Ay.",
     "price": 320,
     "oldPrice": 400,
@@ -1945,7 +1945,7 @@
       "/images/cover/p061?v=2",
       "/images/cover/p061?v=3"
     ],
-    "categoryId": "c09",
+    "categoryId": "c10",
     "brandId": "b10",
     "seriesName": "Kâğıt Şehir",
     "author": "Ozan Kurt",
@@ -1962,7 +1962,7 @@
   {
     "id": "p062",
     "slug": "ejderha-vadisi-cilt-1-p062",
-    "title": "Ejderha Vadisi Cilt 1",
+    "title": "Ejderha Vadisi Cilt 1 - İlk Kıvılcım",
     "description": "Son ejderha yumurtasını taşıyan genç bir çobanın yolculuğu. Serinin 1. cildi. Yazar: Berk Şahin, çizer: Duru Taş.",
     "price": 350,
     "oldPrice": null,
@@ -1972,7 +1972,7 @@
       "/images/cover/p062?v=2",
       "/images/cover/p062?v=3"
     ],
-    "categoryId": "c10",
+    "categoryId": "c09",
     "brandId": "b08",
     "seriesName": "Ejderha Vadisi",
     "author": "Berk Şahin",
@@ -1989,7 +1989,7 @@
   {
     "id": "p063",
     "slug": "ejderha-vadisi-cilt-2-p063",
-    "title": "Ejderha Vadisi Cilt 2",
+    "title": "Ejderha Vadisi Cilt 2 - Sessiz Tanık",
     "description": "Son ejderha yumurtasını taşıyan genç bir çobanın yolculuğu. Serinin 2. cildi. Yazar: Berk Şahin, çizer: Duru Taş.",
     "price": 350,
     "oldPrice": null,
@@ -1999,7 +1999,7 @@
       "/images/cover/p063?v=2",
       "/images/cover/p063?v=3"
     ],
-    "categoryId": "c10",
+    "categoryId": "c09",
     "brandId": "b08",
     "seriesName": "Ejderha Vadisi",
     "author": "Berk Şahin",
@@ -2016,7 +2016,7 @@
   {
     "id": "p064",
     "slug": "ejderha-vadisi-cilt-3-p064",
-    "title": "Ejderha Vadisi Cilt 3",
+    "title": "Ejderha Vadisi Cilt 3 - Sınırın Ötesi",
     "description": "Son ejderha yumurtasını taşıyan genç bir çobanın yolculuğu. Serinin 3. cildi. Yazar: Berk Şahin, çizer: Duru Taş.",
     "price": 264,
     "oldPrice": 330,
@@ -2026,7 +2026,7 @@
       "/images/cover/p064?v=2",
       "/images/cover/p064?v=3"
     ],
-    "categoryId": "c10",
+    "categoryId": "c09",
     "brandId": "b08",
     "seriesName": "Ejderha Vadisi",
     "author": "Berk Şahin",
@@ -2045,7 +2045,7 @@
   {
     "id": "p065",
     "slug": "ejderha-vadisi-cilt-4-p065",
-    "title": "Ejderha Vadisi Cilt 4",
+    "title": "Ejderha Vadisi Cilt 4 - Fırtına Öncesi",
     "description": "Son ejderha yumurtasını taşıyan genç bir çobanın yolculuğu. Serinin 4. cildi. Yazar: Berk Şahin, çizer: Duru Taş.",
     "price": 247,
     "oldPrice": 380,
@@ -2055,7 +2055,7 @@
       "/images/cover/p065?v=2",
       "/images/cover/p065?v=3"
     ],
-    "categoryId": "c10",
+    "categoryId": "c09",
     "brandId": "b08",
     "seriesName": "Ejderha Vadisi",
     "author": "Berk Şahin",
@@ -2072,7 +2072,7 @@
   {
     "id": "p066",
     "slug": "ejderha-vadisi-cilt-5-p066",
-    "title": "Ejderha Vadisi Cilt 5",
+    "title": "Ejderha Vadisi Cilt 5 - Kül ve Duman",
     "description": "Son ejderha yumurtasını taşıyan genç bir çobanın yolculuğu. Serinin 5. cildi. Yazar: Berk Şahin, çizer: Duru Taş.",
     "price": 272,
     "oldPrice": 340,
@@ -2082,7 +2082,7 @@
       "/images/cover/p066?v=2",
       "/images/cover/p066?v=3"
     ],
-    "categoryId": "c10",
+    "categoryId": "c09",
     "brandId": "b08",
     "seriesName": "Ejderha Vadisi",
     "author": "Berk Şahin",
@@ -2099,7 +2099,7 @@
   {
     "id": "p067",
     "slug": "run-tasi-cilt-1-p067",
-    "title": "Rün Taşı Cilt 1",
+    "title": "Rün Taşı Cilt 1 - Yeniden Doğuş",
     "description": "Kadim rünleri okuyabilen tek kişi bir fırıncı çırağıdır. Serinin 1. cildi. Yazar: Ceren Avcı, çizer: Arda Yıldız.",
     "price": 320,
     "oldPrice": null,
@@ -2109,7 +2109,7 @@
       "/images/cover/p067?v=2",
       "/images/cover/p067?v=3"
     ],
-    "categoryId": "c10",
+    "categoryId": "c09",
     "brandId": "b08",
     "seriesName": "Rün Taşı",
     "author": "Ceren Avcı",
@@ -2126,7 +2126,7 @@
   {
     "id": "p068",
     "slug": "run-tasi-cilt-2-p068",
-    "title": "Rün Taşı Cilt 2",
+    "title": "Rün Taşı Cilt 2 - Geceyarısı Treni",
     "description": "Kadim rünleri okuyabilen tek kişi bir fırıncı çırağıdır. Serinin 2. cildi. Yazar: Ceren Avcı, çizer: Arda Yıldız.",
     "price": 256,
     "oldPrice": 320,
@@ -2136,7 +2136,7 @@
       "/images/cover/p068?v=2",
       "/images/cover/p068?v=3"
     ],
-    "categoryId": "c10",
+    "categoryId": "c09",
     "brandId": "b08",
     "seriesName": "Rün Taşı",
     "author": "Ceren Avcı",
@@ -2153,7 +2153,7 @@
   {
     "id": "p069",
     "slug": "run-tasi-cilt-3-p069",
-    "title": "Rün Taşı Cilt 3",
+    "title": "Rün Taşı Cilt 3 - Gölgeler Arasında",
     "description": "Kadim rünleri okuyabilen tek kişi bir fırıncı çırağıdır. Serinin 3. cildi. Yazar: Ceren Avcı, çizer: Arda Yıldız.",
     "price": 207.7,
     "oldPrice": 310,
@@ -2163,7 +2163,7 @@
       "/images/cover/p069?v=2",
       "/images/cover/p069?v=3"
     ],
-    "categoryId": "c10",
+    "categoryId": "c09",
     "brandId": "b08",
     "seriesName": "Rün Taşı",
     "author": "Ceren Avcı",
@@ -2202,7 +2202,7 @@
   {
     "id": "p070",
     "slug": "run-tasi-cilt-4-p070",
-    "title": "Rün Taşı Cilt 4",
+    "title": "Rün Taşı Cilt 4 - Demir Yasa",
     "description": "Kadim rünleri okuyabilen tek kişi bir fırıncı çırağıdır. Serinin 4. cildi. Yazar: Ceren Avcı, çizer: Arda Yıldız.",
     "price": 208,
     "oldPrice": 320,
@@ -2212,7 +2212,7 @@
       "/images/cover/p070?v=2",
       "/images/cover/p070?v=3"
     ],
-    "categoryId": "c10",
+    "categoryId": "c09",
     "brandId": "b08",
     "seriesName": "Rün Taşı",
     "author": "Ceren Avcı",
@@ -2552,7 +2552,7 @@
       "/images/cover/p079?v=2",
       "/images/cover/p079?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c18",
     "brandId": "b04",
     "seriesName": "Ruh Avcısı Ren",
     "author": "Aoi Tanaka",
@@ -2603,7 +2603,7 @@
       "/images/cover/p080?v=2",
       "/images/cover/p080?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c18",
     "brandId": "b04",
     "seriesName": "Ruh Avcısı Ren",
     "author": "Aoi Tanaka",
@@ -2632,7 +2632,7 @@
       "/images/cover/p081?v=2",
       "/images/cover/p081?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c18",
     "brandId": "b04",
     "seriesName": "Ruh Avcısı Ren",
     "author": "Aoi Tanaka",
@@ -2681,7 +2681,7 @@
       "/images/cover/p082?v=2",
       "/images/cover/p082?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c18",
     "brandId": "b04",
     "seriesName": "Ruh Avcısı Ren",
     "author": "Aoi Tanaka",
@@ -2708,7 +2708,7 @@
       "/images/cover/p083?v=2",
       "/images/cover/p083?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c18",
     "brandId": "b04",
     "seriesName": "Ruh Avcısı Ren",
     "author": "Aoi Tanaka",
@@ -2737,7 +2737,7 @@
       "/images/cover/p084?v=2",
       "/images/cover/p084?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c18",
     "brandId": "b04",
     "seriesName": "Ruh Avcısı Ren",
     "author": "Aoi Tanaka",
@@ -2764,7 +2764,7 @@
       "/images/cover/p085?v=2",
       "/images/cover/p085?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c18",
     "brandId": "b04",
     "seriesName": "Ruh Avcısı Ren",
     "author": "Aoi Tanaka",
@@ -2793,7 +2793,7 @@
       "/images/cover/p086?v=2",
       "/images/cover/p086?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c19",
     "brandId": "b04",
     "seriesName": "Gökyüzü Kılıcı",
     "author": "Ren Kobayashi",
@@ -2842,7 +2842,7 @@
       "/images/cover/p087?v=2",
       "/images/cover/p087?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c19",
     "brandId": "b04",
     "seriesName": "Gökyüzü Kılıcı",
     "author": "Ren Kobayashi",
@@ -2869,7 +2869,7 @@
       "/images/cover/p088?v=2",
       "/images/cover/p088?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c19",
     "brandId": "b04",
     "seriesName": "Gökyüzü Kılıcı",
     "author": "Ren Kobayashi",
@@ -2896,7 +2896,7 @@
       "/images/cover/p089?v=2",
       "/images/cover/p089?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c19",
     "brandId": "b04",
     "seriesName": "Gökyüzü Kılıcı",
     "author": "Ren Kobayashi",
@@ -2925,7 +2925,7 @@
       "/images/cover/p090?v=2",
       "/images/cover/p090?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c19",
     "brandId": "b04",
     "seriesName": "Gökyüzü Kılıcı",
     "author": "Ren Kobayashi",
@@ -2952,7 +2952,7 @@
       "/images/cover/p091?v=2",
       "/images/cover/p091?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c19",
     "brandId": "b04",
     "seriesName": "Gökyüzü Kılıcı",
     "author": "Ren Kobayashi",
@@ -3001,7 +3001,7 @@
       "/images/cover/p092?v=2",
       "/images/cover/p092?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c20",
     "brandId": "b04",
     "seriesName": "Kedi Kafe Günlükleri",
     "author": "Mei Hayashi",
@@ -3028,7 +3028,7 @@
       "/images/cover/p093?v=2",
       "/images/cover/p093?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c20",
     "brandId": "b04",
     "seriesName": "Kedi Kafe Günlükleri",
     "author": "Mei Hayashi",
@@ -3057,7 +3057,7 @@
       "/images/cover/p094?v=2",
       "/images/cover/p094?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c20",
     "brandId": "b04",
     "seriesName": "Kedi Kafe Günlükleri",
     "author": "Mei Hayashi",
@@ -3084,7 +3084,7 @@
       "/images/cover/p095?v=2",
       "/images/cover/p095?v=3"
     ],
-    "categoryId": "c11",
+    "categoryId": "c20",
     "brandId": "b04",
     "seriesName": "Kedi Kafe Günlükleri",
     "author": "Mei Hayashi",
@@ -3299,7 +3299,7 @@
       "/images/cover/p102?v=2",
       "/images/cover/p102?v=3"
     ],
-    "categoryId": "c12",
+    "categoryId": "c21",
     "brandId": "b05",
     "seriesName": "Seviye Sıfır",
     "author": "Seo-yeon Lee",
@@ -3326,7 +3326,7 @@
       "/images/cover/p103?v=2",
       "/images/cover/p103?v=3"
     ],
-    "categoryId": "c12",
+    "categoryId": "c21",
     "brandId": "b05",
     "seriesName": "Seviye Sıfır",
     "author": "Seo-yeon Lee",
@@ -3353,7 +3353,7 @@
       "/images/cover/p104?v=2",
       "/images/cover/p104?v=3"
     ],
-    "categoryId": "c12",
+    "categoryId": "c21",
     "brandId": "b05",
     "seriesName": "Seviye Sıfır",
     "author": "Seo-yeon Lee",
@@ -3402,7 +3402,7 @@
       "/images/cover/p105?v=2",
       "/images/cover/p105?v=3"
     ],
-    "categoryId": "c12",
+    "categoryId": "c21",
     "brandId": "b05",
     "seriesName": "Seviye Sıfır",
     "author": "Seo-yeon Lee",
@@ -3429,7 +3429,7 @@
       "/images/cover/p106?v=2",
       "/images/cover/p106?v=3"
     ],
-    "categoryId": "c12",
+    "categoryId": "c21",
     "brandId": "b05",
     "seriesName": "Seviye Sıfır",
     "author": "Seo-yeon Lee",
@@ -3478,7 +3478,7 @@
       "/images/cover/p107?v=2",
       "/images/cover/p107?v=3"
     ],
-    "categoryId": "c12",
+    "categoryId": "c22",
     "brandId": "b05",
     "seriesName": "Ay Sarayı",
     "author": "Ha-eun Jung",
@@ -3505,7 +3505,7 @@
       "/images/cover/p108?v=2",
       "/images/cover/p108?v=3"
     ],
-    "categoryId": "c12",
+    "categoryId": "c22",
     "brandId": "b05",
     "seriesName": "Ay Sarayı",
     "author": "Ha-eun Jung",
@@ -3532,7 +3532,7 @@
       "/images/cover/p109?v=2",
       "/images/cover/p109?v=3"
     ],
-    "categoryId": "c12",
+    "categoryId": "c22",
     "brandId": "b05",
     "seriesName": "Ay Sarayı",
     "author": "Ha-eun Jung",
@@ -3559,7 +3559,7 @@
       "/images/cover/p110?v=2",
       "/images/cover/p110?v=3"
     ],
-    "categoryId": "c12",
+    "categoryId": "c22",
     "brandId": "b05",
     "seriesName": "Ay Sarayı",
     "author": "Ha-eun Jung",
@@ -3586,7 +3586,7 @@
       "/images/cover/p111?v=2",
       "/images/cover/p111?v=3"
     ],
-    "categoryId": "c12",
+    "categoryId": "c22",
     "brandId": "b05",
     "seriesName": "Ay Sarayı",
     "author": "Ha-eun Jung",
@@ -4200,5 +4200,213 @@
     "variants": [],
     "rating": 5,
     "reviewCount": 2
+  },
+  {
+    "id": "p132",
+    "slug": "liman-kenti-cilt-1-p132",
+    "title": "Liman Kenti Cilt 1 - Sınırın Ötesi",
+    "description": "Kuzey denizinde sisli bir liman kentinde geçen kara bir polisiye. Serinin 1. albümü. Yazar: Luc Morel, çizer: Anna Berger.",
+    "price": 408,
+    "oldPrice": 510,
+    "discountRate": 20,
+    "images": [
+      "/images/cover/p132",
+      "/images/cover/p132?v=2",
+      "/images/cover/p132?v=3"
+    ],
+    "categoryId": "c16",
+    "brandId": "b10",
+    "seriesName": "Liman Kenti",
+    "author": "Luc Morel",
+    "illustrator": "Anna Berger",
+    "pageCount": 227,
+    "isbn": "978-605-46-6011-3",
+    "publishedAt": "2024-03-11",
+    "stock": 62,
+    "tags": [],
+    "variants": [
+      {
+        "id": "p132-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 24
+      },
+      {
+        "id": "p132-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 7
+      },
+      {
+        "id": "p132-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 15
+      }
+    ],
+    "rating": 3.25,
+    "reviewCount": 8
+  },
+  {
+    "id": "p133",
+    "slug": "liman-kenti-cilt-2-p133",
+    "title": "Liman Kenti Cilt 2 - Fırtına Öncesi",
+    "description": "Kuzey denizinde sisli bir liman kentinde geçen kara bir polisiye. Serinin 2. albümü. Yazar: Luc Morel, çizer: Anna Berger.",
+    "price": 328.3,
+    "oldPrice": 490,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p133",
+      "/images/cover/p133?v=2",
+      "/images/cover/p133?v=3"
+    ],
+    "categoryId": "c16",
+    "brandId": "b10",
+    "seriesName": "Liman Kenti",
+    "author": "Luc Morel",
+    "illustrator": "Anna Berger",
+    "pageCount": 61,
+    "isbn": "978-605-70-7687-9",
+    "publishedAt": "2024-08-06",
+    "stock": 17,
+    "tags": [],
+    "variants": [],
+    "rating": 2.93,
+    "reviewCount": 14
+  },
+  {
+    "id": "p134",
+    "slug": "liman-kenti-cilt-3-p134",
+    "title": "Liman Kenti Cilt 3 - Kül ve Duman",
+    "description": "Kuzey denizinde sisli bir liman kentinde geçen kara bir polisiye. Serinin 3. albümü. Yazar: Luc Morel, çizer: Anna Berger.",
+    "price": 500,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p134",
+      "/images/cover/p134?v=2",
+      "/images/cover/p134?v=3"
+    ],
+    "categoryId": "c16",
+    "brandId": "b10",
+    "seriesName": "Liman Kenti",
+    "author": "Luc Morel",
+    "illustrator": "Anna Berger",
+    "pageCount": 226,
+    "isbn": "978-605-10-3213-5",
+    "publishedAt": "2024-08-12",
+    "stock": 0,
+    "tags": [],
+    "variants": [],
+    "rating": 3,
+    "reviewCount": 3
+  },
+  {
+    "id": "p135",
+    "slug": "kuzey-ruzgari-cilt-1-p135",
+    "title": "Kuzey Rüzgârı Cilt 1 - Kayıp Harita",
+    "description": "Buzullar arasında kaybolan bir keşif gemisinin günlüğü. Serinin 1. albümü. Yazar: Elsa Lindqvist, çizer: Pieter Vos.",
+    "price": 480,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p135",
+      "/images/cover/p135?v=2",
+      "/images/cover/p135?v=3"
+    ],
+    "categoryId": "c16",
+    "brandId": "b10",
+    "seriesName": "Kuzey Rüzgârı",
+    "author": "Elsa Lindqvist",
+    "illustrator": "Pieter Vos",
+    "pageCount": 318,
+    "isbn": "978-605-75-7791-5",
+    "publishedAt": "2025-10-29",
+    "stock": 57,
+    "tags": [],
+    "variants": [
+      {
+        "id": "p135-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 17
+      },
+      {
+        "id": "p135-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 11
+      },
+      {
+        "id": "p135-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 19
+      }
+    ],
+    "rating": 3.5,
+    "reviewCount": 2
+  },
+  {
+    "id": "p136",
+    "slug": "kuzey-ruzgari-cilt-2-p136",
+    "title": "Kuzey Rüzgârı Cilt 2 - Kırmızı Alarm",
+    "description": "Buzullar arasında kaybolan bir keşif gemisinin günlüğü. Serinin 2. albümü. Yazar: Elsa Lindqvist, çizer: Pieter Vos.",
+    "price": 318.5,
+    "oldPrice": 490,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p136",
+      "/images/cover/p136?v=2",
+      "/images/cover/p136?v=3"
+    ],
+    "categoryId": "c16",
+    "brandId": "b10",
+    "seriesName": "Kuzey Rüzgârı",
+    "author": "Elsa Lindqvist",
+    "illustrator": "Pieter Vos",
+    "pageCount": 287,
+    "isbn": "978-605-90-1012-5",
+    "publishedAt": "2025-06-11",
+    "stock": 3,
+    "tags": [
+      "kargo-bedava"
+    ],
+    "variants": [],
+    "rating": 3.63,
+    "reviewCount": 8
+  },
+  {
+    "id": "p137",
+    "slug": "kuzey-ruzgari-cilt-3-p137",
+    "title": "Kuzey Rüzgârı Cilt 3 - Kırık Yemin",
+    "description": "Buzullar arasında kaybolan bir keşif gemisinin günlüğü. Serinin 3. albümü. Yazar: Elsa Lindqvist, çizer: Pieter Vos.",
+    "price": 286,
+    "oldPrice": 440,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p137",
+      "/images/cover/p137?v=2",
+      "/images/cover/p137?v=3"
+    ],
+    "categoryId": "c16",
+    "brandId": "b10",
+    "seriesName": "Kuzey Rüzgârı",
+    "author": "Elsa Lindqvist",
+    "illustrator": "Pieter Vos",
+    "pageCount": 281,
+    "isbn": "978-605-71-3034-5",
+    "publishedAt": "2024-01-22",
+    "stock": 24,
+    "tags": [],
+    "variants": [],
+    "rating": 4.4,
+    "reviewCount": 5
   }
 ]

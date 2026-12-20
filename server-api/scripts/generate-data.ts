@@ -43,20 +43,32 @@ function pick<T>(arr: readonly T[]): T {
 }
 const round2 = (n: number): number => Math.round(n * 100) / 100
 
-// ---------- Kategoriler (4 ana + 11 alt = 15) ----------
+// ---------- Kategoriler (4 ana + 18 alt = 22) ----------
+// Hedef sitenin yapısı izlenir: çizgi romanlar yayınevine, mangalar seriye göre ayrılır.
+// Yayınevi ve seri adları kurgusaldır.
 const categories: Category[] = [
   { id: 'c01', slug: 'cizgi-roman', name: 'Çizgi Romanlar', parentId: null, description: 'Süper kahramandan korkuya tüm çizgi romanlar.' },
   { id: 'c02', slug: 'manga-ve-manhwa', name: 'Manga ve Manhwa', parentId: null, description: 'Japon mangası ve Kore manhwası.' },
   { id: 'c03', slug: 'setler', name: 'Setler', parentId: null, description: 'Serilerin tüm ciltleri bir arada, indirimli.' },
   { id: 'c04', slug: 'ozel-urunler', name: 'Özel Ürünler', parentId: null, description: 'İmzalı kitaplar ve dükkana özel varyant kapaklar.' },
-  { id: 'c05', slug: 'super-kahraman', name: 'Süper Kahraman', parentId: 'c01', description: 'Pelerinli, maskeli, süper güçlü kahramanlar.' },
-  { id: 'c06', slug: 'bilim-kurgu', name: 'Bilim Kurgu', parentId: 'c01', description: 'Uzay, gelecek ve teknoloji hikayeleri.' },
-  { id: 'c07', slug: 'korku', name: 'Korku', parentId: 'c01', description: 'Gece okumaya cesaretiniz var mı?' },
-  { id: 'c08', slug: 'yerli-cizgi-roman', name: 'Yerli Çizgi Roman', parentId: 'c01', description: 'Türk yazar ve çizerlerin eserleri.' },
-  { id: 'c09', slug: 'grafik-roman', name: 'Grafik Roman', parentId: 'c01', description: 'Tek ciltlik, edebi grafik romanlar.' },
-  { id: 'c10', slug: 'fantastik', name: 'Fantastik', parentId: 'c01', description: 'Ejderhalar, büyücüler ve kayıp krallıklar.' },
-  { id: 'c11', slug: 'manga', name: 'Manga', parentId: 'c02', description: 'Sağdan sola okunan Japon çizgi romanları.' },
-  { id: 'c12', slug: 'manhwa', name: 'Manhwa', parentId: 'c02', description: 'Kore çizgi romanları.' },
+  // Çizgi Romanlar > yayınevleri
+  { id: 'c05', slug: 'atlas-kahramanlar-cizgi-roman', name: 'Atlas Kahramanlar', parentId: 'c01', description: 'Kahramanlık destanlarının evi.' },
+  { id: 'c06', slug: 'kuzey-yildizi-comics-cizgi-roman', name: 'Kuzey Yıldızı Comics', parentId: 'c01', description: 'Modern süper kahraman hikayeleri.' },
+  { id: 'c07', slug: 'yildiz-tozu-cizgi-roman', name: 'Yıldız Tozu', parentId: 'c01', description: 'Uzay, gelecek ve teknoloji hikayeleri.' },
+  { id: 'c08', slug: 'golge-yayinlari-cizgi-roman', name: 'Gölge Yayınları', parentId: 'c01', description: 'Korku ve gerilim çizgi romanları.' },
+  { id: 'c09', slug: 'efsane-atolyesi-cizgi-roman', name: 'Efsane Atölyesi', parentId: 'c01', description: 'Ejderhalar, büyücüler ve kayıp krallıklar.' },
+  { id: 'c10', slug: 'bagimsiz', name: 'Bağımsız', parentId: 'c01', description: 'Tek ciltlik, edebi grafik romanlar.' },
+  { id: 'c16', slug: 'avrupa', name: 'Avrupa', parentId: 'c01', description: 'Avrupa çizgi roman geleneğinden albümler.' },
+  { id: 'c17', slug: 'yerli-yazar-cizer', name: 'Yerli Yazar/Çizer', parentId: 'c01', description: 'Türk yazar ve çizerlerin eserleri.' },
+  // Manga ve Manhwa > seriler
+  { id: 'c11', slug: 'celik-yaprak', name: 'Çelik Yaprak', parentId: 'c02', description: 'Kılıç ustası olmak isteyen bir köylü çocuğun hikayesi.' },
+  { id: 'c18', slug: 'ruh-avcisi-ren', name: 'Ruh Avcısı Ren', parentId: 'c02', description: 'Huzursuz ruhları yakalayan bir lise öğrencisi.' },
+  { id: 'c19', slug: 'gokyuzu-kilici', name: 'Gökyüzü Kılıcı', parentId: 'c02', description: 'Yüzen adalar arasında bir turnuva.' },
+  { id: 'c20', slug: 'kedi-kafe-gunlukleri', name: 'Kedi Kafe Günlükleri', parentId: 'c02', description: 'Küçük bir kedi kafesinde geçen sıcacık günler.' },
+  { id: 'c12', slug: 'golge-lonca', name: 'Gölge Lonca', parentId: 'c02', description: 'En zayıf avcının gölgelerden bir ordu kurması.' },
+  { id: 'c21', slug: 'seviye-sifir', name: 'Seviye Sıfır', parentId: 'c02', description: 'Seviyesi hiç artmayan bir oyuncunun gizli yeteneği.' },
+  { id: 'c22', slug: 'ay-sarayi', name: 'Ay Sarayı', parentId: 'c02', description: 'Joseon döneminde geçen romantik bir saray entrikası.' },
+  // Setler ve Özel Ürünler
   { id: 'c13', slug: 'kutulu-setler', name: 'Kutulu Setler', parentId: 'c03', description: 'Özel kutusuyla gelen seri setleri.' },
   { id: 'c14', slug: 'imzali-kitaplar', name: 'İmzalı Kitaplar', parentId: 'c04', description: 'Yazar ve çizer imzalı sınırlı kopyalar.' },
   { id: 'c15', slug: 'varyant-kapaklar', name: 'Varyant Kapaklar', parentId: 'c04', description: 'Dükkana özel, limitli varyant kapaklar.' },
@@ -91,26 +103,26 @@ interface Series {
 const series: Series[] = [
   { name: 'Demir Kanat', brandId: 'b03', categoryId: 'c05', author: 'Kerem Aydın', illustrator: 'Selin Oral', volumes: 6, basePrice: 450, synopsis: 'Zırhlı bir mucidin şehri korumak için kanatlarını açtığı aksiyon dolu bir seri.' },
   { name: 'Kızıl Pençe', brandId: 'b03', categoryId: 'c05', author: 'Deniz Yalçın', illustrator: 'Mert Ekinci', volumes: 5, basePrice: 380, synopsis: 'Ormanın koruyucusu Kızıl Pençe, kaçak avcılara karşı savaşıyor.' },
-  { name: 'Şimşek Muhafızı', brandId: 'b02', categoryId: 'c05', author: 'Ahmet Karaca', illustrator: 'Ece Tuna', volumes: 6, basePrice: 300, synopsis: 'Yıldırım çarpan genç bir kuryenin süper hızla tanışması.' },
-  { name: 'Gece Bekçisi', brandId: 'b02', categoryId: 'c05', author: 'Zeynep Arslan', illustrator: 'Burak Şen', volumes: 5, basePrice: 360, synopsis: 'Gündüz kütüphaneci, gece şehrin sessiz bekçisi.' },
-  { name: 'Yörünge 9', brandId: 'b07', categoryId: 'c06', author: 'Can Özdemir', illustrator: 'İrem Koç', volumes: 5, basePrice: 340, synopsis: 'Terk edilmiş bir uzay istasyonunda hayatta kalma mücadelesi.' },
-  { name: 'Kayıp Koloni', brandId: 'b07', categoryId: 'c06', author: 'Elif Demir', illustrator: 'Onur Kaya', volumes: 4, basePrice: 320, synopsis: 'Mars kolonisinden gelen son sinyalin peşinde.' },
-  { name: 'Sisli Konak', brandId: 'b06', categoryId: 'c07', author: 'Tolga Er', illustrator: 'Pelin Çakır', volumes: 5, basePrice: 220, synopsis: 'Boğaz kıyısındaki terk edilmiş konakta tuhaf olaylar.' },
-  { name: 'Karanlık Kuyu', brandId: 'b06', categoryId: 'c07', author: 'Gizem Tan', illustrator: 'Emre Doğan', volumes: 4, basePrice: 200, synopsis: 'Bir köyün dibi görünmeyen kuyusu ve fısıltıları.' },
-  { name: 'Galata Dedektifi', brandId: 'b01', categoryId: 'c08', author: 'Murat Bilgin', illustrator: 'Aslı Yurt', volumes: 6, basePrice: 250, synopsis: '1920lerin İstanbul\'unda bir dedektifin sıra dışı vakaları.' },
-  { name: 'Akıncı Tolga', brandId: 'b01', categoryId: 'c08', author: 'Hakan Uçar', illustrator: 'Derya Ak', volumes: 5, basePrice: 230, synopsis: 'Anadolu bozkırlarında geçen tarihi bir macera.' },
-  { name: 'Boğaziçi Bekçileri', brandId: 'b01', categoryId: 'c08', author: 'Seda Kılıç', illustrator: 'Yusuf Aksoy', volumes: 4, basePrice: 240, synopsis: 'Boğaz\'ın altındaki gizli şehri koruyan ekip.' },
-  { name: 'Son Tren', brandId: 'b10', categoryId: 'c09', author: 'Nil Güneş', illustrator: 'Kaan Polat', volumes: 3, basePrice: 420, synopsis: 'Son seferini yapan bir trende kesişen hayatlar.' },
-  { name: 'Kâğıt Şehir', brandId: 'b10', categoryId: 'c09', author: 'Ozan Kurt', illustrator: 'Melis Ay', volumes: 3, basePrice: 400, synopsis: 'Kâğıttan yapılmış bir şehirde yağmur yağarsa ne olur?' },
-  { name: 'Ejderha Vadisi', brandId: 'b08', categoryId: 'c10', author: 'Berk Şahin', illustrator: 'Duru Taş', volumes: 5, basePrice: 350, synopsis: 'Son ejderha yumurtasını taşıyan genç bir çobanın yolculuğu.' },
-  { name: 'Rün Taşı', brandId: 'b08', categoryId: 'c10', author: 'Ceren Avcı', illustrator: 'Arda Yıldız', volumes: 4, basePrice: 330, synopsis: 'Kadim rünleri okuyabilen tek kişi bir fırıncı çırağıdır.' },
+  { name: 'Şimşek Muhafızı', brandId: 'b02', categoryId: 'c06', author: 'Ahmet Karaca', illustrator: 'Ece Tuna', volumes: 6, basePrice: 300, synopsis: 'Yıldırım çarpan genç bir kuryenin süper hızla tanışması.' },
+  { name: 'Gece Bekçisi', brandId: 'b02', categoryId: 'c06', author: 'Zeynep Arslan', illustrator: 'Burak Şen', volumes: 5, basePrice: 360, synopsis: 'Gündüz kütüphaneci, gece şehrin sessiz bekçisi.' },
+  { name: 'Yörünge 9', brandId: 'b07', categoryId: 'c07', author: 'Can Özdemir', illustrator: 'İrem Koç', volumes: 5, basePrice: 340, synopsis: 'Terk edilmiş bir uzay istasyonunda hayatta kalma mücadelesi.' },
+  { name: 'Kayıp Koloni', brandId: 'b07', categoryId: 'c07', author: 'Elif Demir', illustrator: 'Onur Kaya', volumes: 4, basePrice: 320, synopsis: 'Mars kolonisinden gelen son sinyalin peşinde.' },
+  { name: 'Sisli Konak', brandId: 'b06', categoryId: 'c08', author: 'Tolga Er', illustrator: 'Pelin Çakır', volumes: 5, basePrice: 220, synopsis: 'Boğaz kıyısındaki terk edilmiş konakta tuhaf olaylar.' },
+  { name: 'Karanlık Kuyu', brandId: 'b06', categoryId: 'c08', author: 'Gizem Tan', illustrator: 'Emre Doğan', volumes: 4, basePrice: 200, synopsis: 'Bir köyün dibi görünmeyen kuyusu ve fısıltıları.' },
+  { name: 'Galata Dedektifi', brandId: 'b01', categoryId: 'c17', author: 'Murat Bilgin', illustrator: 'Aslı Yurt', volumes: 6, basePrice: 250, synopsis: '1920lerin İstanbul\'unda bir dedektifin sıra dışı vakaları.' },
+  { name: 'Akıncı Tolga', brandId: 'b01', categoryId: 'c17', author: 'Hakan Uçar', illustrator: 'Derya Ak', volumes: 5, basePrice: 230, synopsis: 'Anadolu bozkırlarında geçen tarihi bir macera.' },
+  { name: 'Boğaziçi Bekçileri', brandId: 'b01', categoryId: 'c17', author: 'Seda Kılıç', illustrator: 'Yusuf Aksoy', volumes: 4, basePrice: 240, synopsis: 'Boğaz\'ın altındaki gizli şehri koruyan ekip.' },
+  { name: 'Son Tren', brandId: 'b10', categoryId: 'c10', author: 'Nil Güneş', illustrator: 'Kaan Polat', volumes: 3, basePrice: 420, synopsis: 'Son seferini yapan bir trende kesişen hayatlar.' },
+  { name: 'Kâğıt Şehir', brandId: 'b10', categoryId: 'c10', author: 'Ozan Kurt', illustrator: 'Melis Ay', volumes: 3, basePrice: 400, synopsis: 'Kâğıttan yapılmış bir şehirde yağmur yağarsa ne olur?' },
+  { name: 'Ejderha Vadisi', brandId: 'b08', categoryId: 'c09', author: 'Berk Şahin', illustrator: 'Duru Taş', volumes: 5, basePrice: 350, synopsis: 'Son ejderha yumurtasını taşıyan genç bir çobanın yolculuğu.' },
+  { name: 'Rün Taşı', brandId: 'b08', categoryId: 'c09', author: 'Ceren Avcı', illustrator: 'Arda Yıldız', volumes: 4, basePrice: 330, synopsis: 'Kadim rünleri okuyabilen tek kişi bir fırıncı çırağıdır.' },
   { name: 'Çelik Yaprak', brandId: 'b04', categoryId: 'c11', author: 'Haruto Mori', illustrator: 'Haruto Mori', volumes: 8, basePrice: 150, synopsis: 'Kılıç ustası olmak isteyen bir köylü çocuğun hikayesi.' },
-  { name: 'Ruh Avcısı Ren', brandId: 'b04', categoryId: 'c11', author: 'Aoi Tanaka', illustrator: 'Aoi Tanaka', volumes: 7, basePrice: 145, synopsis: 'Tokyo sokaklarında huzursuz ruhları yakalayan bir lise öğrencisi.' },
-  { name: 'Gökyüzü Kılıcı', brandId: 'b04', categoryId: 'c11', author: 'Ren Kobayashi', illustrator: 'Yui Sato', volumes: 6, basePrice: 150, synopsis: 'Bulutların üzerinde yüzen adalar arasında bir turnuva.' },
-  { name: 'Kedi Kafe Günlükleri', brandId: 'b04', categoryId: 'c11', author: 'Mei Hayashi', illustrator: 'Mei Hayashi', volumes: 4, basePrice: 140, synopsis: 'Küçük bir kedi kafesinde geçen sıcacık günler.' },
+  { name: 'Ruh Avcısı Ren', brandId: 'b04', categoryId: 'c18', author: 'Aoi Tanaka', illustrator: 'Aoi Tanaka', volumes: 7, basePrice: 145, synopsis: 'Tokyo sokaklarında huzursuz ruhları yakalayan bir lise öğrencisi.' },
+  { name: 'Gökyüzü Kılıcı', brandId: 'b04', categoryId: 'c19', author: 'Ren Kobayashi', illustrator: 'Yui Sato', volumes: 6, basePrice: 150, synopsis: 'Bulutların üzerinde yüzen adalar arasında bir turnuva.' },
+  { name: 'Kedi Kafe Günlükleri', brandId: 'b04', categoryId: 'c20', author: 'Mei Hayashi', illustrator: 'Mei Hayashi', volumes: 4, basePrice: 140, synopsis: 'Küçük bir kedi kafesinde geçen sıcacık günler.' },
   { name: 'Gölge Lonca', brandId: 'b05', categoryId: 'c12', author: 'Ji-ho Park', illustrator: 'Min-seo Kim', volumes: 6, basePrice: 220, synopsis: 'En zayıf avcının gölgelerden bir ordu kurması.' },
-  { name: 'Seviye Sıfır', brandId: 'b05', categoryId: 'c12', author: 'Seo-yeon Lee', illustrator: 'Do-yun Choi', volumes: 5, basePrice: 210, synopsis: 'Seviyesi hiç artmayan bir oyuncunun gizli yeteneği.' },
-  { name: 'Ay Sarayı', brandId: 'b05', categoryId: 'c12', author: 'Ha-eun Jung', illustrator: 'Ha-eun Jung', volumes: 5, basePrice: 200, synopsis: 'Joseon döneminde geçen romantik bir saray entrikası.' },
+  { name: 'Seviye Sıfır', brandId: 'b05', categoryId: 'c21', author: 'Seo-yeon Lee', illustrator: 'Do-yun Choi', volumes: 5, basePrice: 210, synopsis: 'Seviyesi hiç artmayan bir oyuncunun gizli yeteneği.' },
+  { name: 'Ay Sarayı', brandId: 'b05', categoryId: 'c22', author: 'Ha-eun Jung', illustrator: 'Ha-eun Jung', volumes: 5, basePrice: 200, synopsis: 'Joseon döneminde geçen romantik bir saray entrikası.' },
 ]
 
 // ---------- Ürün üretimi ----------
@@ -119,6 +131,8 @@ let counter = 0
 
 interface ProductInput {
   title: string
+  /** Bağlantı (slug) için kullanılan ad; verilmezse title */
+  slugTitle?: string
   categoryId: string
   brandId: string
   seriesName: string | null
@@ -162,7 +176,7 @@ function makeProduct(input: ProductInput): Product {
 
   const product: Product = {
     id,
-    slug: `${slugify(input.title)}-${id}`,
+    slug: `${slugify(input.slugTitle ?? input.title)}-${id}`,
     title: input.title,
     description: input.description,
     price,
@@ -187,14 +201,29 @@ function makeProduct(input: ProductInput): Product {
   return product
 }
 
+// Cilt alt başlıkları (kurgusal). Hedef sitedeki "SERİ CİLT 3 - ALT BAŞLIK" yazım düzeni izlenir.
+const VOLUME_SUBTITLES = [
+  'İlk Kıvılcım', 'Gölgeler Arasında', 'Kırık Yemin', 'Fırtına Öncesi', 'Son Kale', 'Yeniden Doğuş',
+  'Kayıp Harita', 'Sessiz Tanık', 'Demir Yasa', 'Uzak Sinyal', 'Kül ve Duman', 'Eski Dostlar',
+  'Geceyarısı Treni', 'Kırmızı Alarm', 'Sınırın Ötesi', 'Dönüş Yolu', 'Kara Liste', 'Son Perde',
+] as const
+const MANGA_PARENT = 'c02'
+function volumeTitle(s: Series, v: number, seriesIndex: number): string {
+  const base = `${s.name} Cilt ${v}`
+  if (categories.find((c) => c.id === s.categoryId)?.parentId === MANGA_PARENT) return base
+  const sub = VOLUME_SUBTITLES[(seriesIndex * 5 + v * 7) % VOLUME_SUBTITLES.length]
+  return `${base} - ${sub}`
+}
+
 // 1) Serilerin ciltleri
 const seriesProducts = new Map<string, Product[]>()
-for (const s of series) {
+for (const [seriesIndex, s] of series.entries()) {
   const list: Product[] = []
   for (let v = 1; v <= s.volumes; v++) {
     list.push(
       makeProduct({
-        title: `${s.name} Cilt ${v}`,
+        title: volumeTitle(s, v, seriesIndex),
+        slugTitle: `${s.name} Cilt ${v}`,
         categoryId: s.categoryId,
         brandId: s.brandId,
         seriesName: s.name,
@@ -267,6 +296,28 @@ for (const name of variantSeries) {
   })
 }
 
+// 4) Avrupa albümleri (sonradan eklendi; önceki ürünlerin kimlikleri değişmesin diye en sonda üretilir)
+const europeSeries: Series[] = [
+  { name: 'Liman Kenti', brandId: 'b10', categoryId: 'c16', author: 'Luc Morel', illustrator: 'Anna Berger', volumes: 3, basePrice: 480, synopsis: 'Kuzey denizinde sisli bir liman kentinde geçen kara bir polisiye.' },
+  { name: 'Kuzey Rüzgârı', brandId: 'b10', categoryId: 'c16', author: 'Elsa Lindqvist', illustrator: 'Pieter Vos', volumes: 3, basePrice: 460, synopsis: 'Buzullar arasında kaybolan bir keşif gemisinin günlüğü.' },
+]
+for (const [i, s] of europeSeries.entries()) {
+  series.push(s)
+  for (let v = 1; v <= s.volumes; v++) {
+    makeProduct({
+      title: volumeTitle(s, v, series.length + i),
+      slugTitle: `${s.name} Cilt ${v}`,
+      categoryId: s.categoryId,
+      brandId: s.brandId,
+      seriesName: s.name,
+      author: s.author,
+      illustrator: s.illustrator,
+      basePrice: s.basePrice + int(-2, 4) * 10,
+      description: `${s.synopsis} Serinin ${v}. albümü. Yazar: ${s.author}, çizer: ${s.illustrator}.`,
+    })
+  }
+}
+
 // ---------- Örnek ürün yorumları ----------
 // Ayrı tohumlu üreteç: ürün verisinin rastgele dizisini değiştirmez.
 // Ürünün puanı ve yorum sayısı üretilen yorumlardan hesaplanır (tutarlılık).
@@ -319,6 +370,9 @@ for (const c of categories) {
   const childIds = categories.filter((x) => x.parentId === c.id).map((x) => x.id)
   const ids = new Set([c.id, ...childIds])
   c.productCount = products.filter((p) => ids.has(p.categoryId)).length
+  // Masaüstü açılır menüde yayınevi başlığının altında listelenen seriler
+  const names = [...new Set(products.filter((p) => p.categoryId === c.id && p.seriesName).map((p) => p.seriesName as string))]
+  if (c.parentId === 'c01' && names.length) c.seriesNames = names
 }
 
 // ---------- Kampanyalar ----------
@@ -366,7 +420,7 @@ const campaigns: Campaign[] = [
     discountRate: 20,
     // Yalnızca en az kampanya oranında (%20) indirimli manga/manhwa — kampanya sayfası yanıltıcı olmasın
     productIds: products
-      .filter((p) => (p.categoryId === 'c11' || p.categoryId === 'c12') && p.discountRate >= 20)
+      .filter((p) => categories.find((c) => c.id === p.categoryId)?.parentId === 'c02' && p.discountRate >= 20)
       .map((p) => p.id),
     startsAt: '2026-12-10',
     endsAt: '2026-12-24',

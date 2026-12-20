@@ -6,7 +6,7 @@
     "parentId": null,
     "description": "Süper kahramandan korkuya tüm çizgi romanlar.",
     "image": "/images/category/c01",
-    "productCount": 70
+    "productCount": 76
   },
   {
     "id": "c02",
@@ -37,75 +37,171 @@
   },
   {
     "id": "c05",
-    "slug": "super-kahraman",
-    "name": "Süper Kahraman",
+    "slug": "atlas-kahramanlar-cizgi-roman",
+    "name": "Atlas Kahramanlar",
     "parentId": "c01",
-    "description": "Pelerinli, maskeli, süper güçlü kahramanlar.",
+    "description": "Kahramanlık destanlarının evi.",
     "image": "/images/category/c05",
-    "productCount": 22
+    "productCount": 11,
+    "seriesNames": [
+      "Demir Kanat",
+      "Kızıl Pençe"
+    ]
   },
   {
     "id": "c06",
-    "slug": "bilim-kurgu",
-    "name": "Bilim Kurgu",
+    "slug": "kuzey-yildizi-comics-cizgi-roman",
+    "name": "Kuzey Yıldızı Comics",
     "parentId": "c01",
-    "description": "Uzay, gelecek ve teknoloji hikayeleri.",
+    "description": "Modern süper kahraman hikayeleri.",
     "image": "/images/category/c06",
-    "productCount": 9
+    "productCount": 11,
+    "seriesNames": [
+      "Şimşek Muhafızı",
+      "Gece Bekçisi"
+    ]
   },
   {
     "id": "c07",
-    "slug": "korku",
-    "name": "Korku",
+    "slug": "yildiz-tozu-cizgi-roman",
+    "name": "Yıldız Tozu",
     "parentId": "c01",
-    "description": "Gece okumaya cesaretiniz var mı?",
+    "description": "Uzay, gelecek ve teknoloji hikayeleri.",
     "image": "/images/category/c07",
-    "productCount": 9
+    "productCount": 9,
+    "seriesNames": [
+      "Yörünge 9",
+      "Kayıp Koloni"
+    ]
   },
   {
     "id": "c08",
-    "slug": "yerli-cizgi-roman",
-    "name": "Yerli Çizgi Roman",
+    "slug": "golge-yayinlari-cizgi-roman",
+    "name": "Gölge Yayınları",
     "parentId": "c01",
-    "description": "Türk yazar ve çizerlerin eserleri.",
+    "description": "Korku ve gerilim çizgi romanları.",
     "image": "/images/category/c08",
-    "productCount": 15
+    "productCount": 9,
+    "seriesNames": [
+      "Sisli Konak",
+      "Karanlık Kuyu"
+    ]
   },
   {
     "id": "c09",
-    "slug": "grafik-roman",
-    "name": "Grafik Roman",
+    "slug": "efsane-atolyesi-cizgi-roman",
+    "name": "Efsane Atölyesi",
     "parentId": "c01",
-    "description": "Tek ciltlik, edebi grafik romanlar.",
+    "description": "Ejderhalar, büyücüler ve kayıp krallıklar.",
     "image": "/images/category/c09",
-    "productCount": 6
+    "productCount": 9,
+    "seriesNames": [
+      "Ejderha Vadisi",
+      "Rün Taşı"
+    ]
   },
   {
     "id": "c10",
-    "slug": "fantastik",
-    "name": "Fantastik",
+    "slug": "bagimsiz",
+    "name": "Bağımsız",
     "parentId": "c01",
-    "description": "Ejderhalar, büyücüler ve kayıp krallıklar.",
+    "description": "Tek ciltlik, edebi grafik romanlar.",
     "image": "/images/category/c10",
-    "productCount": 9
+    "productCount": 6,
+    "seriesNames": [
+      "Son Tren",
+      "Kâğıt Şehir"
+    ]
+  },
+  {
+    "id": "c16",
+    "slug": "avrupa",
+    "name": "Avrupa",
+    "parentId": "c01",
+    "description": "Avrupa çizgi roman geleneğinden albümler.",
+    "image": "/images/category/c16",
+    "productCount": 6,
+    "seriesNames": [
+      "Liman Kenti",
+      "Kuzey Rüzgârı"
+    ]
+  },
+  {
+    "id": "c17",
+    "slug": "yerli-yazar-cizer",
+    "name": "Yerli Yazar/Çizer",
+    "parentId": "c01",
+    "description": "Türk yazar ve çizerlerin eserleri.",
+    "image": "/images/category/c17",
+    "productCount": 15,
+    "seriesNames": [
+      "Galata Dedektifi",
+      "Akıncı Tolga",
+      "Boğaziçi Bekçileri"
+    ]
   },
   {
     "id": "c11",
-    "slug": "manga",
-    "name": "Manga",
+    "slug": "celik-yaprak",
+    "name": "Çelik Yaprak",
     "parentId": "c02",
-    "description": "Sağdan sola okunan Japon çizgi romanları.",
+    "description": "Kılıç ustası olmak isteyen bir köylü çocuğun hikayesi.",
     "image": "/images/category/c11",
-    "productCount": 25
+    "productCount": 8
+  },
+  {
+    "id": "c18",
+    "slug": "ruh-avcisi-ren",
+    "name": "Ruh Avcısı Ren",
+    "parentId": "c02",
+    "description": "Huzursuz ruhları yakalayan bir lise öğrencisi.",
+    "image": "/images/category/c18",
+    "productCount": 7
+  },
+  {
+    "id": "c19",
+    "slug": "gokyuzu-kilici",
+    "name": "Gökyüzü Kılıcı",
+    "parentId": "c02",
+    "description": "Yüzen adalar arasında bir turnuva.",
+    "image": "/images/category/c19",
+    "productCount": 6
+  },
+  {
+    "id": "c20",
+    "slug": "kedi-kafe-gunlukleri",
+    "name": "Kedi Kafe Günlükleri",
+    "parentId": "c02",
+    "description": "Küçük bir kedi kafesinde geçen sıcacık günler.",
+    "image": "/images/category/c20",
+    "productCount": 4
   },
   {
     "id": "c12",
-    "slug": "manhwa",
-    "name": "Manhwa",
+    "slug": "golge-lonca",
+    "name": "Gölge Lonca",
     "parentId": "c02",
-    "description": "Kore çizgi romanları.",
+    "description": "En zayıf avcının gölgelerden bir ordu kurması.",
     "image": "/images/category/c12",
-    "productCount": 16
+    "productCount": 6
+  },
+  {
+    "id": "c21",
+    "slug": "seviye-sifir",
+    "name": "Seviye Sıfır",
+    "parentId": "c02",
+    "description": "Seviyesi hiç artmayan bir oyuncunun gizli yeteneği.",
+    "image": "/images/category/c21",
+    "productCount": 5
+  },
+  {
+    "id": "c22",
+    "slug": "ay-sarayi",
+    "name": "Ay Sarayı",
+    "parentId": "c02",
+    "description": "Joseon döneminde geçen romantik bir saray entrikası.",
+    "image": "/images/category/c22",
+    "productCount": 5
   },
   {
     "id": "c13",

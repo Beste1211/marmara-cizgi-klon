@@ -47,6 +47,8 @@ export interface Category {
   parentId: string | null
   image: string
   productCount: number
+  /** Yalnızca yayınevi kategorilerinde: açılır menüde gösterilen seri adları */
+  seriesNames?: string[]
 }
 
 export interface Brand {
