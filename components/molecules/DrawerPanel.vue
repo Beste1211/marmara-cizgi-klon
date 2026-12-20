@@ -91,7 +91,7 @@ onBeforeUnmount(() => {
 .drawer--panel { background: rgba(0, 0, 0, 0.12); }
 .drawer--panel .drawer__panel { position: relative; width: min(380px, 88vw); overflow: visible; }
 .drawer--panel .drawer__head { justify-content: center; border-bottom: none; padding: 24px var(--space-4) 0; }
-.drawer--panel .drawer__title { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding-bottom: 14px; border-bottom: 1px solid var(--c-accent); font-size: 12px; font-weight: 700; }
+.drawer--panel .drawer__title { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 75%; margin: 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--c-accent); font-size: 12px; font-weight: 700; text-transform: uppercase; }
 .drawer--panel .drawer__close { position: absolute; top: 0; left: -44px; width: 44px; height: 44px; place-items: center; background: var(--c-accent); color: #fff; }
 .drawer--accent .drawer__head { background: var(--c-accent); color: #fff; border-bottom: none; padding: 14px var(--space-4); }
 .drawer--accent .drawer__title { font-size: 13px; font-weight: 700; }
