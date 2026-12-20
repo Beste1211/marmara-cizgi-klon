@@ -9,6 +9,10 @@ const auth = useAuthStore()
 const ui = useUiStore()
 const api = useApi()
 const imageUrl = useImageUrl()
+// Yayınevi/seri listesi olan ana kategori (Çizgi Romanlar) sütunlu, diğerleri yazılı ızgara olarak açılır
+function hasSeries(parentId: string): boolean {
+  return catalog.childrenOf(parentId).some((c) => c.seriesNames?.length)
+}
 
 // ---- Arama + öneriler (300 ms gecikmeli) ----
 const query = ref('')
@@ -73,9 +77,9 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
             <BaseLink :to="`/kategori/${cat.slug}`" variant="nav">{{ cat.name }}</BaseLink>
             <!-- Hedef sitedeki gibi tam genişlikte çok sütunlu menü: alt kategori başlığı, altında seriler -->
             <div v-if="catalog.childrenOf(cat.id).length" class="header__mega">
-              <ul class="container header__mega-grid">
-                <li v-for="child in catalog.childrenOf(cat.id)" :key="child.id" class="header__mega-col">
-                  <NuxtLink v-if="!child.seriesNames?.length" :to="`/kategori/${child.slug}`" class="header__mega-img" tabindex="-1">
+              <ul class="header__mega-grid" :class="{ 'header__mega-grid--text': !hasSeries(cat.id) }">
+                <li v-for="child in catalog.childrenOf(cat.id)" :key="child.id" class="header__mega-col" :class="{ 'header__mega-col--text': child.menuStyle === 'text' }">
+                  <NuxtLink v-if="child.menuStyle === 'image'" :to="`/kategori/${child.slug}`" class="header__mega-img" tabindex="-1">
                     <BaseImage :src="imageUrl(child.image)" :alt="child.name" ratio="1/1" />
                   </NuxtLink>
                   <BaseLink :to="`/kategori/${child.slug}`" class="header__mega-title">{{ child.name }}</BaseLink>
@@ -128,11 +132,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 .header__nav { flex: 1; display: flex; justify-content: center; align-self: stretch; }
 .header__nav-list { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
 .header__nav-item { display: flex; align-items: center; }
-/* Tam genişlikte açılır menü (header'a göre konumlanır) */
+/* Hedefteki gibi menü başlıklarının hizasından kapsayıcının sağına kadar açılır
+   (1280px'te ilk menü başlığı kapsayıcının solundan ≈ 260px içeride) */
+.header__main { position: relative; }
 .header__mega {
   position: absolute;
   top: 100%;
-  left: 0;
+  left: 250px;
   right: 0;
   background: #fff;
   border-top: 1px solid var(--c-border);
@@ -151,9 +157,12 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 }
 .header__mega-col { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .header__mega-img { width: 110px; margin-bottom: 4px; }
+.header__mega-col--text { justify-content: center; }
 .header__mega-title { font-size: 14px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
 .header__mega-link { font-size: 13px; }
 .header__mega-link:hover, .header__mega-title:hover { color: var(--c-accent-dark); }
+.header__mega-grid--text { gap: 26px 16px; padding: 26px 24px 30px; }
+.header__mega-grid--text .header__mega-title { font-size: 13px; margin: 0; }
 .header__mega-all { font-size: 13px; font-weight: 700; color: var(--c-accent); }
 .header__nav-item:hover .header__mega,
 .header__nav-item:focus-within .header__mega { opacity: 1; visibility: visible; }
@@ -178,8 +187,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   .header__nav { display: none; }
   .header__burger { display: grid; }
   .header__main { gap: var(--space-3); height: 72px; }
-  .header__logo { margin-right: auto; }
-  .header__search { width: 260px; }
+  .header__search { width: 260px; margin-left: auto; }
 }
 /* Mobil: hedef sitedeki gibi tek satır — menü, logo, arama, hesap, sepet */
 @media (max-width: 767px) {
@@ -189,8 +197,12 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   .header__logo { margin-right: 0; }
   .header__logo :deep(.logo__box) { width: 40px; height: 40px; font-size: 15px; }
   .header__logo :deep(.logo__text) { display: none; }
-  .header__search { flex: 1; width: auto; min-width: 0; }
+  /* Hedefte arama kutusu sağda sabit genişlikte durur, logo menü düğmesinin yanında kalır */
+  .header__search { width: 160px; margin-left: auto; }
   .header__actions { gap: 2px; }
   .header__icon { padding: 4px; }
+}
+@media (max-width: 400px) {
+  .header__search { width: 140px; }
 }
 </style>
