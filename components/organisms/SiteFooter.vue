@@ -35,6 +35,10 @@ function subscribe(email: string): void {
 }
 
 const year = 2026
+
+// Telefonda (767px ve altı) hedefteki gibi Bilgi / Hızlı Erişim açılır-kapanır başlıktır
+const openInfo = ref(false)
+const openQuick = ref(false)
 </script>
 
 <template>
@@ -49,14 +53,22 @@ const year = 2026
 
     <div class="container footer__grid">
       <nav aria-labelledby="f-info">
-        <h3 id="f-info" class="footer__heading">Bilgi</h3>
-        <ul class="footer__list">
+        <h3 id="f-info" class="footer__heading">
+          <button type="button" class="footer__toggle" :aria-expanded="openInfo" @click="openInfo = !openInfo">
+            Bilgi<BaseIcon :name="openInfo ? 'minus' : 'plus'" :size="16" class="footer__toggle-icon" />
+          </button>
+        </h3>
+        <ul class="footer__list" :class="{ 'is-collapsed': !openInfo }">
           <li v-for="l in INFO_LINKS" :key="l.to"><BaseLink :to="l.to" variant="muted">{{ l.label }}</BaseLink></li>
         </ul>
       </nav>
       <nav aria-labelledby="f-quick">
-        <h3 id="f-quick" class="footer__heading">Hızlı Erişim</h3>
-        <ul class="footer__list">
+        <h3 id="f-quick" class="footer__heading">
+          <button type="button" class="footer__toggle" :aria-expanded="openQuick" @click="openQuick = !openQuick">
+            Hızlı Erişim<BaseIcon :name="openQuick ? 'minus' : 'plus'" :size="16" class="footer__toggle-icon" />
+          </button>
+        </h3>
+        <ul class="footer__list" :class="{ 'is-collapsed': !openQuick }">
           <li v-for="l in QUICK_LINKS" :key="l.to"><BaseLink :to="l.to" variant="muted">{{ l.label }}</BaseLink></li>
         </ul>
       </nav>
@@ -94,16 +106,19 @@ const year = 2026
 .footer__newsletter-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .footer__newsletter-title { margin: 0; font-size: 20px; font-weight: 700; }
 .footer__newsletter-text { margin: 4px 0 14px; font-size: 12px; color: var(--c-muted); }
+/* Hedef: 768px ve üzerinde 4 sütun yan yana; başlık 18px/700, bağlantılar 15px */
 .footer__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-8);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
   padding: var(--space-8) var(--space-4) 40px;
 }
-.footer__heading { margin: 0 0 18px; font-size: 14px; font-weight: 700; }
-.footer__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 12px; }
-.footer__address { font-style: normal; font-size: 12px; color: var(--c-text); }
-.footer__address p { display: flex; gap: var(--space-2); margin: 0 0 14px; line-height: 1.6; }
+.footer__heading { margin: 0 0 18px; font-size: 18px; font-weight: 700; }
+.footer__toggle { all: unset; display: flex; align-items: center; justify-content: space-between; width: 100%; cursor: default; }
+.footer__toggle-icon { display: none; }
+.footer__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; font-size: 15px; }
+.footer__address { font-style: normal; font-size: 15px; color: var(--c-text); }
+.footer__address p { display: flex; gap: var(--space-2); margin: 0 0 16px; line-height: 1.5; }
 .footer__social { display: flex; gap: 8px; margin-bottom: 14px; }
 .footer__social-link {
   display: grid;
@@ -114,7 +129,7 @@ const year = 2026
   background: #000;
   color: #fff;
 }
-.footer__btn { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 220px; height: 36px; margin-bottom: 10px; font-size: 12px; font-weight: 700; }
+.footer__btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 4px 8px; margin-bottom: 10px; font-size: 14px; font-weight: 600; text-align: center; }
 .footer__btn--whatsapp { background: #16cf5b; color: #fff; }
 .footer__btn--outline { border: 1px solid var(--c-text); background: #fff; }
 .footer__bottom { background: var(--c-bg-soft); font-size: 11px; color: var(--c-muted); }
@@ -122,9 +137,17 @@ const year = 2026
 .footer__bottom-inner p { margin: 0; }
 
 @media (max-width: 1023px) {
-  .footer__grid { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { gap: 20px; }
 }
+/* Telefon: tek sütun; Bilgi ve Hızlı Erişim kapalı başlık, + ile açılır */
 @media (max-width: 767px) {
-  .footer__grid { grid-template-columns: 1fr; gap: var(--space-6); }
+  .footer__grid { grid-template-columns: 1fr; gap: 0; padding-top: var(--space-6); }
+  .footer__heading { margin-bottom: 14px; font-size: 15px; }
+  .footer__toggle { cursor: pointer; }
+  .footer__toggle-icon { display: block; }
+  .footer__list { gap: 14px; margin-bottom: 18px; font-size: 13px; }
+  .footer__list.is-collapsed { display: none; }
+  .footer__address { font-size: 13px; }
+  .footer__grid > section { margin-bottom: 14px; }
 }
 </style>
