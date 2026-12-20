@@ -17,7 +17,7 @@ watch(() => route.fullPath, () => open.value && ui.closeDrawer())
 </script>
 
 <template>
-  <DrawerPanel :open="open" :title="`Sepetim (${cart.count})`" side="right" @close="ui.closeDrawer()">
+  <DrawerPanel :open="open" :title="cart.count ? `Sepetim (${cart.count})` : 'Sepetim'" side="right" variant="panel" icon="bag" @close="ui.closeDrawer()">
     <template v-if="cart.items.length">
       <div class="mini-cart__shipping">
         <p v-if="cart.hasFreeShipping" class="mini-cart__shipping-text is-free">
@@ -48,9 +48,10 @@ watch(() => route.fullPath, () => open.value && ui.closeDrawer())
         </template>
       </CartLineItem>
     </template>
-    <EmptyState v-else icon="bag" title="Sepetiniz boş" description="Beğendiğiniz ürünleri sepete ekleyerek alışverişe başlayın.">
-      <BaseButton variant="secondary" @click="ui.closeDrawer()">Alışverişe Devam Et</BaseButton>
-    </EmptyState>
+    <div v-else class="mini-cart__empty">
+      <p>Sepetinizde ürün bulunmamaktadır.</p>
+      <NuxtLink to="/sepet" class="mini-cart__link"><BaseButton block>Sepete Git</BaseButton></NuxtLink>
+    </div>
 
     <template v-if="cart.items.length" #footer>
       <PriceRow label="Ara Toplam" :amount="cart.totals.subtotal - cart.totals.discount" />
@@ -72,4 +73,6 @@ watch(() => route.fullPath, () => open.value && ui.closeDrawer())
 .mini-cart__bar span { display: block; height: 100%; background: var(--c-accent); transition: width 0.3s; }
 .mini-cart__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-top: var(--space-3); }
 .mini-cart__link { display: block; }
+.mini-cart__empty { padding: 24px 0; }
+.mini-cart__empty p { margin: 0 0 12px; font-size: 12px; font-style: italic; color: var(--c-muted); }
 </style>
