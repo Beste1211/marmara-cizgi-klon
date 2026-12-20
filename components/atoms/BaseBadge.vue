@@ -14,24 +14,23 @@ withDefaults(defineProps<{ variant?: BadgeVariant }>(), { variant: 'neutral' })
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 3px 8px;
+  padding: 4px 7px;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
-  border-radius: var(--radius-sm);
   white-space: nowrap;
+  /* Hedef sitedeki ürün rozetleri: beyaz zemin, ince koyu çerçeve */
+  background: #fff;
+  color: var(--c-text);
+  border: 1px solid var(--c-text);
 }
-.badge--discount { background: var(--c-danger); color: #fff; }
-.badge--new { background: var(--c-black); color: #fff; }
-.badge--signed { background: #6a1b9a; color: #fff; }
-.badge--shipping { background: var(--c-accent); color: #fff; }
-.badge--special { background: #ff9800; color: #fff; }
-.badge--soldout { background: #9e9e9e; color: #fff; }
-.badge--neutral { background: var(--c-bg-soft); color: var(--c-text); }
+.badge--soldout { color: var(--c-muted); border-color: var(--c-muted); }
+.badge--neutral { background: var(--c-bg-soft); border-color: var(--c-bg-soft); }
 .badge--count {
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
+  border: none;
   border-radius: var(--radius-pill);
   background: var(--c-accent);
   color: #fff;
