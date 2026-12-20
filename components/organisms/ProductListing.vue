@@ -195,10 +195,13 @@ function toggleFilters(): void {
   .listing__panel { display: none; }
   .listing__main.is-dimmed { opacity: 1; pointer-events: auto; }
 }
+/* Mobil: hedef sitedeki gibi yarım genişlikte sıralama kutusu ve FİLTRELER düğmesi */
 @media (max-width: 767px) {
-  .listing__toolbar { gap: 8px; }
-  .listing__bar { gap: 10px; padding: 0 8px; min-height: 44px; }
-  .listing__sort :deep(.base-select) { min-width: 0; width: 130px; }
-  .listing__filter-btn { width: auto; min-width: 0; padding: 0 14px; }
+  .listing__toolbar { gap: 10px; }
+  .listing__bar { flex: 1 1 50%; min-width: 0; gap: 0; padding: 0 6px; min-height: 46px; }
+  .listing__stock { display: none; }
+  .listing__sort { width: 100%; }
+  .listing__sort :deep(.base-select) { min-width: 0; width: 100%; font-size: 13px; }
+  .listing__filter-btn { flex: 1 1 50%; width: auto; min-width: 0; padding: 0 14px; font-size: 14px; }
 }
 </style>

@@ -14,7 +14,7 @@ const open = computed(() => ui.activeDrawer === 'mobile-filter')
 </script>
 
 <template>
-  <DrawerPanel :open="open" title="Filtrele" side="left" @close="ui.closeDrawer()">
+  <DrawerPanel :open="open" title="Filtreler" side="right" @close="ui.closeDrawer()">
     <FilterSidebar v-model="filters" :brand-options="brandOptions" :subcategories="subcategories" :hide="hide" />
     <template #footer>
       <BaseButton block @click="ui.closeDrawer()">Sonuçları Göster ({{ total }})</BaseButton>
