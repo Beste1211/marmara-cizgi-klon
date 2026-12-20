@@ -48,7 +48,7 @@ function clearAll(): void {
 <template>
   <aside class="filters" aria-label="Filtreler">
     <section v-if="subcategories.length" class="filters__section">
-      <h3 class="filters__title">KATEGORİLER</h3>
+      <h3 class="filters__title">Kategoriler</h3>
       <ul class="filters__links">
         <li v-for="s in subcategories" :key="s.to"><BaseLink :to="s.to">{{ s.label }}</BaseLink></li>
       </ul>
@@ -59,25 +59,27 @@ function clearAll(): void {
     <PriceRangeFilter :min="filters.minPrice" :max="filters.maxPrice" @apply="applyPrice" />
 
     <section v-if="!hide.includes('tag')" class="filters__section">
-      <h3 class="filters__title">ÖZELLİK</h3>
+      <h3 class="filters__title">Özellik</h3>
       <div class="filters__radios" role="radiogroup" aria-label="Ürün özelliği">
         <BaseRadio v-for="o in TAG_OPTIONS" :key="o.value" v-model="tag" :name="tagGroupName" :value="o.value">{{ o.label }}</BaseRadio>
       </div>
     </section>
 
     <section class="filters__section">
-      <BaseCheckbox v-model="inStock">Yalnızca stoktaki ürünler</BaseCheckbox>
+      <BaseCheckbox v-model="inStock">Stoktakiler</BaseCheckbox>
     </section>
 
     <BaseButton variant="outline" block @click="clearAll">Filtreleri Temizle</BaseButton>
+    <slot name="actions" />
   </aside>
 </template>
 
 <style scoped>
 .filters { display: flex; flex-direction: column; }
 .filters__section { padding: var(--space-3) 0; border-bottom: 1px solid var(--c-border); }
-.filters__title { margin: 0 0 var(--space-2); font-size: var(--fs-sm); font-weight: 800; }
-.filters__links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-sm); }
+.filters__title { margin: 0 0 var(--space-2); font-size: 14px; font-weight: 700; }
+.filters__links { list-style: none; margin: 0; padding: 0 0 0 8px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; text-transform: uppercase; }
 .filters__radios { display: flex; flex-direction: column; gap: 8px; }
-.filters > :last-child { margin-top: var(--space-4); }
+.filters > .base-button { margin-top: var(--space-4); }
+.filters :deep(.filter-group__head) { text-transform: none; font-weight: 700; font-size: 14px; }
 </style>

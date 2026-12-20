@@ -73,7 +73,7 @@ useSeoMeta({
     />
     <template v-else-if="detail">
       <Breadcrumb :items="breadcrumb" />
-      <header class="page-head">
+      <header class="page-head visually-hidden">
         <h1 class="page-head__title">{{ detail.category.name }}</h1>
         <p class="page-head__desc">{{ detail.category.description }}</p>
       </header>

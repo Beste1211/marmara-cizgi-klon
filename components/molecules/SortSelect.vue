@@ -25,7 +25,7 @@ const proxy = computed<string>({
 
 <template>
   <div class="sort-select">
-    <label :for="id" class="sort-select__label">Sırala:</label>
+    <label :for="id" class="sort-select__label visually-hidden">Sırala</label>
     <BaseSelect :id="id" v-model="proxy" :options="OPTIONS" />
   </div>
 </template>
@@ -33,5 +33,5 @@ const proxy = computed<string>({
 <style scoped>
 .sort-select { display: flex; align-items: center; gap: var(--space-2); }
 .sort-select__label { font-size: var(--fs-sm); font-weight: 700; white-space: nowrap; }
-.sort-select :deep(.base-select) { min-width: 210px; height: 40px; }
+.sort-select :deep(.base-select) { min-width: 170px; height: 28px; border: none; font-size: 12px; padding-left: 4px; background-position: right 4px center; background-size: 12px; }
 </style>

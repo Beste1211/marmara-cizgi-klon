@@ -1,43 +1,29 @@
 <script setup lang="ts">
-// MOLECULE: listeleme ızgara düzeni seçimi (3'lü / 4'lü) — hedef sitedeki görünüm seçicinin karşılığı.
-// İkonlar CSS çubuklarıyla çizilir; yalnızca masaüstünde anlamlıdır (sayfa mobilde gizler).
+// MOLECULE: listeleme ızgara düzeni seçimi — hedef sitedeki "Görünüm : 3'lü / 4'lü" seçim kutusu.
+// Yalnızca masaüstünde anlamlıdır (sayfa mobilde gizler).
+import type { SelectOption } from '~/types'
+
 const columns = defineModel<3 | 4>({ default: 4 })
-const OPTIONS = [3, 4] as const
+const OPTIONS: SelectOption<string>[] = [
+  { label: "3'lü", value: '3' },
+  { label: "4'lü", value: '4' },
+]
+const id = useId()
+const proxy = computed<string>({
+  get: () => String(columns.value),
+  set: (v) => (columns.value = v === '3' ? 3 : 4),
+})
 </script>
 
 <template>
-  <div class="grid-toggle" role="radiogroup" aria-label="Izgara görünümü">
-    <button
-      v-for="n in OPTIONS"
-      :key="n"
-      type="button"
-      role="radio"
-      class="grid-toggle__btn"
-      :class="{ 'is-active': columns === n }"
-      :aria-checked="columns === n"
-      :aria-label="`${n}'lü görünüm`"
-      :title="`${n}'lü`"
-      @click="columns = n"
-    >
-      <span v-for="i in n" :key="i" class="grid-toggle__bar" />
-    </button>
+  <div class="grid-toggle">
+    <label :for="id" class="grid-toggle__label">Görünüm :</label>
+    <BaseSelect :id="id" v-model="proxy" :options="OPTIONS" class="grid-toggle__select" />
   </div>
 </template>
 
 <style scoped>
-.grid-toggle { display: inline-flex; gap: 4px; }
-.grid-toggle__btn {
-  display: inline-flex;
-  gap: 2px;
-  align-items: stretch;
-  height: 40px;
-  padding: 11px 9px;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-md);
-  background: #fff;
-  cursor: pointer;
-}
-.grid-toggle__bar { width: 4px; background: var(--c-muted); border-radius: 1px; }
-.grid-toggle__btn.is-active { border-color: var(--c-black); }
-.grid-toggle__btn.is-active .grid-toggle__bar { background: var(--c-black); }
+.grid-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
+.grid-toggle__label { color: var(--c-muted); }
+.grid-toggle :deep(.base-select) { width: 55px; height: 28px; padding: 0 18px 0 8px; font-size: 12px; border: 1px solid var(--c-text); border-radius: 0; background-position: right 4px center; background-size: 11px; }
 </style>

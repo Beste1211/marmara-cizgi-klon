@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // ORGANISM: ürün listeleme gövdesi — kategori, marka, kampanya, arama ve yeni ürünler sayfaları ortak kullanır.
-// Sol: filtre paneli (≥1024px) · Üst: sonuç sayısı, mobil "Filtrele", sıralama, 3'lü/4'lü ızgara, seçili filtre çipleri
+// Hedef sitedeki düzen: üstte çerçeveli araç çubuğu (sıralama, "Stoktakiler", "Görünüm") ve siyah "FİLTRELER" düğmesi.
+// Filtreler masaüstünde sağda ürünlerin üzerine açılan panelde, mobilde çekmecede. Altta "Toplam N ürün" ve sayfalama.
 // Gövde: yükleniyor iskeleti / hata / boş durum / ızgara + sayfalama. Veri ve URL senkronu sayfadadır (useProductListing).
 import type { FilterOption, ListingFilters, NavLink, PaginationMeta, Product, SortOption } from '~/types'
 
@@ -54,50 +55,66 @@ const chips = computed<Chip[]>(() => {
 })
 
 const total = computed(() => props.meta?.total ?? 0)
+
+const inStock = computed({
+  get: () => filters.value.inStock,
+  set: (v: boolean) => (filters.value = { ...filters.value, inStock: v }),
+})
+
+// Masaüstünde panel sayfa içinde açılır; tablet/mobilde çekmece kullanılır
+const panelOpen = ref(false)
+function toggleFilters(): void {
+  if (window.matchMedia('(max-width: 1023px)').matches) ui.openDrawer('mobile-filter')
+  else panelOpen.value = !panelOpen.value
+}
 </script>
 
 <template>
   <div class="listing">
-    <FilterSidebar
-      v-model="filters"
-      class="listing__sidebar"
-      :brand-options="brandOptions"
-      :subcategories="subcategories"
-      :hide="hide"
-    />
-
-    <div class="listing__main">
-      <div class="listing__toolbar">
-        <p class="listing__count" aria-live="polite">
-          <template v-if="meta"><strong>{{ total }}</strong> ürün listeleniyor</template>
-        </p>
-        <BaseButton variant="outline" class="listing__filter-btn" @click="ui.openDrawer('mobile-filter')">
-          <BaseIcon name="filter" :size="16" /> Filtrele<template v-if="activeFilterCount"> ({{ activeFilterCount }})</template>
-        </BaseButton>
+    <div class="listing__toolbar">
+      <div class="listing__bar">
         <SortSelect v-model="sort" class="listing__sort" />
+        <BaseCheckbox v-model="inStock" class="listing__stock">Stoktakiler</BaseCheckbox>
         <GridToggle v-model="columns" class="listing__grid-toggle" />
       </div>
+      <button type="button" class="listing__filter-btn" :aria-expanded="panelOpen" @click="toggleFilters">
+        <BaseIcon :name="panelOpen ? 'close' : 'menu'" :size="16" />
+        {{ panelOpen ? 'Filtreyi Kapat' : 'Filtreler' }}<template v-if="activeFilterCount"> ({{ activeFilterCount }})</template>
+      </button>
+    </div>
 
-      <div v-if="chips.length" class="listing__chips" aria-label="Seçili filtreler">
-        <BaseTag v-for="c in chips" :key="c.key" removable @remove="c.remove()">{{ c.label }}</BaseTag>
-        <button type="button" class="listing__clear" @click="emit('clear')">Tümünü temizle</button>
+    <div v-if="chips.length" class="listing__chips" aria-label="Seçili filtreler">
+      <BaseTag v-for="c in chips" :key="c.key" removable @remove="c.remove()">{{ c.label }}</BaseTag>
+      <button type="button" class="listing__clear" @click="emit('clear')">Tümünü temizle</button>
+    </div>
+
+    <div class="listing__body">
+      <div v-if="panelOpen" class="listing__panel">
+        <FilterSidebar v-model="filters" :brand-options="brandOptions" :subcategories="subcategories" :hide="hide">
+          <template #actions>
+            <BaseButton variant="secondary" block @click="panelOpen = false">Seçimi Filtrele</BaseButton>
+          </template>
+        </FilterSidebar>
       </div>
 
-      <ErrorState v-if="errorMessage" :message="errorMessage" @retry="emit('retry')" />
-      <ProductGrid v-else-if="pending" :products="[]" loading :columns="columns" :skeleton-count="columns * 2" />
-      <EmptyState
-        v-else-if="products.length === 0"
-        icon="search"
-        :title="emptyTitle"
-        :description="activeFilterCount ? 'Seçtiğiniz filtrelere uyan ürün yok. Filtreleri azaltmayı deneyin.' : 'Bu listede henüz ürün bulunmuyor.'"
-      >
-        <BaseButton v-if="activeFilterCount" variant="outline" @click="emit('clear')">Filtreleri Temizle</BaseButton>
-        <NuxtLink v-else to="/"><BaseButton>Alışverişe Devam Et</BaseButton></NuxtLink>
-      </EmptyState>
-      <template v-else>
-        <ProductGrid :products="products" :columns="columns" />
-        <Pagination v-if="meta" :page="meta.page" :total-pages="meta.totalPages" @change="(p: number) => emit('page', p)" />
-      </template>
+      <div class="listing__main" :class="{ 'is-dimmed': panelOpen }">
+        <ErrorState v-if="errorMessage" :message="errorMessage" @retry="emit('retry')" />
+        <ProductGrid v-else-if="pending" :products="[]" loading :columns="columns" :skeleton-count="columns * 2" />
+        <EmptyState
+          v-else-if="products.length === 0"
+          icon="search"
+          :title="emptyTitle"
+          :description="activeFilterCount ? 'Seçtiğiniz filtrelere uyan ürün yok. Filtreleri azaltmayı deneyin.' : 'Bu listede henüz ürün bulunmuyor.'"
+        >
+          <BaseButton v-if="activeFilterCount" variant="outline" @click="emit('clear')">Filtreleri Temizle</BaseButton>
+          <NuxtLink v-else to="/"><BaseButton>Alışverişe Devam Et</BaseButton></NuxtLink>
+        </EmptyState>
+        <template v-else>
+          <ProductGrid :products="products" :columns="columns" />
+          <p v-if="meta" class="listing__total" aria-live="polite">Toplam {{ total }} ürün bulunmaktadır.</p>
+          <Pagination v-if="meta" :page="meta.page" :total-pages="meta.totalPages" @change="(p: number) => emit('page', p)" />
+        </template>
+      </div>
     </div>
 
     <MobileFilterDrawer
@@ -111,21 +128,34 @@ const total = computed(() => props.meta?.total ?? 0)
 </template>
 
 <style scoped>
-.listing {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: var(--space-8);
-  align-items: start;
-}
-.listing__toolbar {
+.listing__toolbar { display: flex; align-items: stretch; gap: 20px; margin-bottom: 20px; }
+.listing__bar {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding-bottom: var(--space-4);
+  gap: 24px;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--c-text);
 }
-.listing__count { margin: 0 auto 0 0; font-size: var(--fs-sm); color: var(--c-muted); }
-.listing__count strong { color: var(--c-text); }
-.listing__filter-btn { display: none; }
+.listing__stock { font-size: 12px; }
+.listing__grid-toggle { margin-left: auto; }
+.listing__filter-btn {
+  width: calc((100% - 60px) / 4);
+  min-width: 160px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: none;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
 .listing__chips {
   display: flex;
   flex-wrap: wrap;
@@ -143,19 +173,32 @@ const total = computed(() => props.meta?.total ?? 0)
   text-decoration: underline;
   cursor: pointer;
 }
+.listing__body { position: relative; }
+.listing__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5;
+  width: calc((100% - 60px) / 4);
+  min-width: 220px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 0 14px 14px;
+  background: #fff;
+  border: 1px solid var(--c-border);
+}
+.listing__main.is-dimmed { opacity: 0.35; pointer-events: none; }
+.listing__total { margin: 28px 0 12px; text-align: center; font-size: 13px; }
 
 @media (max-width: 1023px) {
-  .listing { grid-template-columns: minmax(0, 1fr); }
-  .listing__sidebar,
-  .listing__grid-toggle { display: none; }
-  .listing__filter-btn { display: inline-flex; }
+  .listing__grid-toggle,
+  .listing__panel { display: none; }
+  .listing__main.is-dimmed { opacity: 1; pointer-events: auto; }
 }
 @media (max-width: 767px) {
-  .listing__toolbar { flex-wrap: wrap; }
-  .listing__count { flex-basis: 100%; }
-  .listing__filter-btn,
-  .listing__sort { flex: 1; }
-  .listing__sort :deep(.sort-select__label) { display: none; }
-  .listing__sort :deep(.base-select) { min-width: 0; width: 100%; }
+  .listing__toolbar { gap: 8px; }
+  .listing__bar { gap: 10px; padding: 0 8px; min-height: 44px; }
+  .listing__sort :deep(.base-select) { min-width: 0; width: 130px; }
+  .listing__filter-btn { width: auto; min-width: 0; padding: 0 14px; }
 }
 </style>
