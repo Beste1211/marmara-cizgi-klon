@@ -182,6 +182,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 .header__count { position: absolute; top: 0; right: -2px; }
 .header__burger { display: none; }
 
+/* Dar masaüstü (1024–1279px): menü başlıkları tek satırda kalsın */
+.header__nav-list :deep(a) { white-space: nowrap; }
+@media (max-width: 1279px) {
+  .header__main { gap: var(--space-4); }
+  .header__nav-list { gap: 16px; }
+  .header__search { width: 230px; }
+}
 /* Tablet: menü çekmeceye taşınır */
 @media (max-width: 1023px) {
   .header__nav { display: none; }
