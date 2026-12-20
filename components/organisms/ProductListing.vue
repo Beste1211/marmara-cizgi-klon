@@ -195,8 +195,8 @@ function toggleFilters(): void {
   .listing__panel { display: none; }
   .listing__main.is-dimmed { opacity: 1; pointer-events: auto; }
 }
-/* Mobil: hedef sitedeki gibi yarım genişlikte sıralama kutusu ve FİLTRELER düğmesi */
-@media (max-width: 767px) {
+/* Tablet ve mobil: hedef sitedeki gibi yarım genişlikte sıralama kutusu ve FİLTRELER düğmesi */
+@media (max-width: 1023px) {
   .listing__toolbar { gap: 10px; }
   .listing__bar { flex: 1 1 50%; min-width: 0; gap: 0; padding: 0 6px; min-height: 46px; }
   .listing__stock { display: none; }

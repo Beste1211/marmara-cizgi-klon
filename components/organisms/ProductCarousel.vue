@@ -3,10 +3,11 @@
 // CSS scroll-snap ile kayar; oklar bir ekran genişliği kaydırır.
 import type { Product } from '~/types'
 
-const props = withDefaults(defineProps<{ title: string; products: Product[]; moreLink?: string; loading?: boolean }>(), {
-  moreLink: undefined,
-  loading: false,
-})
+// tabletColumns: hedefte ana sayfa şeritleri tablette 3, sepet sayfasındaki öneri şeridi 2 ürün gösterir
+const props = withDefaults(
+  defineProps<{ title: string; products: Product[]; moreLink?: string; loading?: boolean; tabletColumns?: 2 | 3 }>(),
+  { moreLink: undefined, loading: false, tabletColumns: 3 },
+)
 
 const track = ref<HTMLElement | null>(null)
 const headingId = useId()
@@ -38,7 +39,7 @@ watch(() => props.products, () => nextTick(measure))
 </script>
 
 <template>
-  <section class="carousel" :aria-labelledby="headingId">
+  <section class="carousel" :class="{ 'carousel--tablet-2': tabletColumns === 2 }" :aria-labelledby="headingId">
     <header class="carousel__head">
       <h2 :id="headingId" class="carousel__title">{{ title }}</h2>
       <BaseLink v-if="moreLink" :to="moreLink" variant="underline" class="carousel__more">Tümünü Gör</BaseLink>
@@ -120,6 +121,10 @@ watch(() => props.products, () => nextTick(measure))
   .carousel__track { grid-auto-columns: calc((100% - 2 * 14px) / 3); gap: 14px; }
   .carousel__arrow { display: none; }
   .carousel__dots { display: flex; }
+}
+@media (max-width: 1023px) {
+  .carousel__title { font-size: 21px; }
+  .carousel--tablet-2 .carousel__track { grid-auto-columns: calc((100% - 30px) / 2); gap: 30px; }
 }
 @media (max-width: 767px) {
   .carousel__title { font-size: 18px; }

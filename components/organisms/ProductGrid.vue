@@ -35,7 +35,8 @@ withDefaults(defineProps<{ products: Product[]; loading?: boolean; skeletonCount
 @media (max-width: 1023px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 767px) {
+/* Hedef: 576 px'e kadar 3, telefonda 2 sütun */
+@media (max-width: 575px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
 }
 </style>
