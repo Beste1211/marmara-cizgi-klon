@@ -46,17 +46,10 @@ function onAccountClick(): void {
   else ui.openModal('login')
 }
 
-// Sayfa kaydırılınca gölge
-const scrolled = ref(false)
-function onScroll(): void {
-  scrolled.value = window.scrollY > 40
-}
-onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <header class="header" :class="{ 'is-scrolled': scrolled }">
+  <header class="header">
     <div class="header__top">
       <div class="container header__top-inner">
         <BaseLink to="/hesabim/favorilerim" class="header__util"><BaseIcon name="heart" :size="20" /> Favorilerim</BaseLink>
@@ -113,15 +106,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 </template>
 
 <style scoped>
+/* Hedefte başlık sabit değildir; sayfa kaydırılınca yukarıda kalır */
 .header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: var(--z-header);
   background: #fff;
   border-bottom: 1px solid var(--c-border);
-  transition: box-shadow 0.2s;
 }
-.header.is-scrolled { box-shadow: var(--shadow-sm); }
 .header__top { border-bottom: 1px solid var(--c-border); }
 .header__top-inner { display: flex; justify-content: flex-end; gap: var(--space-6); height: 30px; align-items: center; }
 .header__util { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
