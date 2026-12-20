@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // MOLECULE: açılır-kapanır soru/cevap (SSS sayfası, mobil menü alt kategorileri).
 const open = defineModel<boolean>('open', { default: false })
-defineProps<{ title: string }>()
+// icon="chevron": mobil menüdeki aşağı/yukarı ok; varsayılan artı/eksi (SSS)
+withDefaults(defineProps<{ title: string; icon?: 'plus' | 'chevron' }>(), { icon: 'plus' })
 const id = useId()
 </script>
 
@@ -9,7 +10,8 @@ const id = useId()
   <div class="accordion" :class="{ 'is-open': open }">
     <button type="button" class="accordion__head" :aria-expanded="open" :aria-controls="id" @click="open = !open">
       <span>{{ title }}</span>
-      <BaseIcon :name="open ? 'minus' : 'plus'" :size="18" />
+      <BaseIcon v-if="icon === 'chevron'" name="chevron-down" :size="16" class="accordion__chevron" />
+      <BaseIcon v-else :name="open ? 'minus' : 'plus'" :size="18" />
     </button>
     <div v-show="open" :id="id" class="accordion__body" role="region">
       <slot />
@@ -33,5 +35,7 @@ const id = useId()
   text-align: left;
   cursor: pointer;
 }
+.accordion__chevron { transition: transform 0.2s; }
+.accordion.is-open > .accordion__head .accordion__chevron { transform: rotate(180deg); }
 .accordion__body { padding: 0 0 var(--space-4); color: var(--c-muted); line-height: 1.6; font-size: var(--fs-sm); }
 </style>

@@ -1,63 +1,71 @@
 <script setup lang="ts">
-// ORGANISM: mobil/tablet menü çekmecesi (soldan). Ana kategoriler akordeon, alt kategoriler bağlantı.
-import type { NavLink } from '~/types'
-
+// ORGANISM: mobil/tablet menü çekmecesi (soldan). Hedef sitedeki düzen: turkuaz "MENÜ" başlığı,
+// büyük harfli ana kategoriler (akordeon), büyük harfli alt kategoriler, en altta Favorilerim ve Kargo Takip.
 const ui = useUiStore()
 const catalog = useCatalogStore()
-const auth = useAuthStore()
 const route = useRoute()
 
 const open = computed(() => ui.activeDrawer === 'mobile-menu')
 const expanded = ref<string | null>(null)
-
-const EXTRA_LINKS: NavLink[] = [
-  { label: 'Kampanyalar', to: '/kampanyalar' },
-  { label: 'Yeni Ürünler', to: '/yeni-urunler' },
-  { label: 'Markalar', to: '/markalar' },
-  { label: 'Favorilerim', to: '/hesabim/favorilerim' },
-  { label: 'Kargo Takip', to: '/siparis-takip' },
-  { label: 'Sık Sorulan Sorular', to: '/sss' },
-  { label: 'İletişim', to: '/iletisim' },
-]
+const expandedChild = ref<string | null>(null)
 
 watch(() => route.fullPath, () => open.value && ui.closeDrawer())
-
-function account(): void {
-  if (auth.isLoggedIn) navigateTo('/hesabim/profil')
-  else ui.openModal('login')
-}
 </script>
 
 <template>
-  <DrawerPanel :open="open" title="Menü" side="left" @close="ui.closeDrawer()">
-    <nav aria-label="Mobil menü">
+  <DrawerPanel :open="open" title="Menü" side="left" variant="accent" @close="ui.closeDrawer()">
+    <nav aria-label="Mobil menü" class="mobile-menu">
       <AccordionItem
         v-for="cat in catalog.rootCategories"
         :key="cat.id"
         :title="cat.name"
+        icon="chevron"
+        class="mobile-menu__root"
         :open="expanded === cat.id"
         @update:open="(v: boolean) => (expanded = v ? cat.id : null)"
       >
         <ul class="mobile-menu__sub">
-          <li><BaseLink :to="`/kategori/${cat.slug}`" variant="underline">Tümünü Gör</BaseLink></li>
           <li v-for="child in catalog.childrenOf(cat.id)" :key="child.id">
-            <BaseLink :to="`/kategori/${child.slug}`">{{ child.name }}</BaseLink>
+            <AccordionItem
+              v-if="child.seriesNames?.length"
+              :title="child.name"
+              icon="chevron"
+              class="mobile-menu__child"
+              :open="expandedChild === child.id"
+              @update:open="(v: boolean) => (expandedChild = v ? child.id : null)"
+            >
+              <ul class="mobile-menu__series">
+                <li v-for="name in child.seriesNames" :key="name">
+                  <BaseLink :to="`/arama?q=${encodeURIComponent(name)}`">{{ name }}</BaseLink>
+                </li>
+                <li><BaseLink :to="`/kategori/${child.slug}`">Tümünü Gör</BaseLink></li>
+              </ul>
+            </AccordionItem>
+            <BaseLink v-else :to="`/kategori/${child.slug}`" class="mobile-menu__item">{{ child.name }}</BaseLink>
           </li>
+          <li><BaseLink :to="`/kategori/${cat.slug}`" class="mobile-menu__item">Tümünü Gör</BaseLink></li>
         </ul>
       </AccordionItem>
-      <ul class="mobile-menu__links">
-        <li v-for="l in EXTRA_LINKS" :key="l.to"><BaseLink :to="l.to">{{ l.label }}</BaseLink></li>
-      </ul>
     </nav>
-    <template #footer>
-      <BaseButton variant="secondary" block @click="account">
-        <BaseIcon name="user" :size="18" /> {{ auth.isLoggedIn ? 'Hesabım' : 'Giriş Yap / Üye Ol' }}
-      </BaseButton>
-    </template>
+    <div class="mobile-menu__utils">
+      <BaseLink to="/hesabim/favorilerim" class="mobile-menu__util"><BaseIcon name="heart" :size="16" /> Favorilerim</BaseLink>
+      <BaseLink to="/siparis-takip" class="mobile-menu__util"><BaseIcon name="truck" :size="16" /> Kargo Takip</BaseLink>
+    </div>
   </DrawerPanel>
 </template>
 
 <style scoped>
-.mobile-menu__sub { list-style: none; margin: 0; padding: 0 0 0 var(--space-2); display: flex; flex-direction: column; gap: 12px; color: var(--c-text); }
-.mobile-menu__links { list-style: none; margin: var(--space-4) 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-weight: 600; }
+.mobile-menu :deep(.accordion) { border-bottom: 1px solid #333; }
+.mobile-menu__root > :deep(.accordion__head) { padding: 16px 0; font-size: 13px; font-weight: 700; text-transform: uppercase; color: #111; }
+.mobile-menu__root > :deep(.accordion__body) { padding: 0; color: var(--c-text); }
+.mobile-menu__sub { list-style: none; margin: 0; padding: 0 0 0 10px; }
+.mobile-menu__sub > li { border-top: 1px solid var(--c-border); }
+.mobile-menu__sub :deep(.mobile-menu__child) { border-bottom: none; }
+.mobile-menu__child > :deep(.accordion__head),
+.mobile-menu__item { padding: 13px 0; font-size: 12px; font-weight: 400; text-transform: uppercase; color: var(--c-text); }
+.mobile-menu__item { display: block; }
+.mobile-menu__child > :deep(.accordion__body) { padding: 0 0 8px 10px; }
+.mobile-menu__series { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 12px; }
+.mobile-menu__utils { margin-top: auto; padding: 24px 0; display: flex; flex-direction: column; gap: 10px; }
+.mobile-menu__util { display: flex; align-items: center; gap: 8px; padding: 14px 12px; background: var(--c-bg-softer); font-size: 14px; }
 </style>
