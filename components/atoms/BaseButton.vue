@@ -37,8 +37,9 @@ withDefaults(
   justify-content: center;
   gap: var(--space-2);
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  font-weight: 700;
+  border-radius: 0;
+  font-weight: 600;
+  text-transform: uppercase; /* hedef sitedeki düğmeler: köşeli, büyük harf */
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
   white-space: nowrap;
@@ -58,11 +59,12 @@ withDefaults(
 .btn--block { width: 100%; }
 .btn--icon { padding: 8px; border-radius: var(--radius-pill); }
 
-.btn--primary { background: var(--c-accent); color: #fff; }
-.btn--primary:hover:not(:disabled) { background: var(--c-accent-dark); }
+/* Hedef sitede ana eylem düğmeleri siyahtır (SEPETE EKLE, GİRİŞ YAP, KAYIT OL) */
+.btn--primary { background: #000; color: #fff; }
+.btn--primary:hover:not(:disabled) { background: #333; }
 .btn--secondary { background: var(--c-black); color: #fff; }
 .btn--secondary:hover:not(:disabled) { background: #333; }
-.btn--outline { background: #fff; color: var(--c-text); border-color: var(--c-border); }
+.btn--outline { background: #fff; color: var(--c-text); border-color: var(--c-text); }
 .btn--outline:hover:not(:disabled) { border-color: var(--c-black); }
 .btn--ghost { background: transparent; color: var(--c-text); }
 .btn--ghost:hover:not(:disabled) { background: var(--c-bg-soft); }

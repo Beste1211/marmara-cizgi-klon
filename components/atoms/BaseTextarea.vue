@@ -21,8 +21,8 @@ withDefaults(defineProps<{ invalid?: boolean; rows?: number }>(), { invalid: fal
   padding: var(--space-3);
   font: inherit;
   font-size: var(--fs-sm);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--c-text);
+  border-radius: 0;
   resize: vertical;
 }
 .base-textarea:focus { outline: none; border-color: var(--c-black); }

@@ -23,8 +23,8 @@ withDefaults(defineProps<{ invalid?: boolean; rounded?: boolean }>(), { invalid:
   font-size: var(--fs-sm);
   color: var(--c-text);
   background: #fff;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--c-text);
+  border-radius: 0;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .base-input::placeholder { color: #9a9a9a; }

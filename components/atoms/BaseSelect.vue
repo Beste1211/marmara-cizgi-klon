@@ -24,8 +24,8 @@ withDefaults(
   padding: 0 36px 0 var(--space-3);
   font: inherit;
   font-size: var(--fs-sm);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--c-text);
+  border-radius: 0;
   background: #fff
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E")
     right 12px center / 16px no-repeat;
