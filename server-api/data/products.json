@@ -3718,7 +3718,7 @@
       "/images/cover/p115?v=2",
       "/images/cover/p115?v=3"
     ],
-    "categoryId": "c13",
+    "categoryId": "c28",
     "brandId": "b04",
     "seriesName": "Çelik Yaprak",
     "author": "Haruto Mori",
@@ -3745,7 +3745,7 @@
       "/images/cover/p116?v=2",
       "/images/cover/p116?v=3"
     ],
-    "categoryId": "c13",
+    "categoryId": "c28",
     "brandId": "b04",
     "seriesName": "Ruh Avcısı Ren",
     "author": "Aoi Tanaka",
@@ -3772,7 +3772,7 @@
       "/images/cover/p117?v=2",
       "/images/cover/p117?v=3"
     ],
-    "categoryId": "c13",
+    "categoryId": "c28",
     "brandId": "b05",
     "seriesName": "Gölge Lonca",
     "author": "Ji-ho Park",
@@ -4408,5 +4408,2218 @@
     "variants": [],
     "rating": 4.4,
     "reviewCount": 5
+  },
+  {
+    "id": "p138",
+    "slug": "bozkir-kartali-cilt-1-p138",
+    "title": "Bozkır Kartalı Cilt 1 - Kayıp Harita",
+    "description": "Kanatlı bir zırhla bozkırın üzerinde uçan bir pilot. Serinin 1. cildi. Yazar: Levent Sarı, çizer: Gökçe Ural.",
+    "price": 296,
+    "oldPrice": 370,
+    "discountRate": 20,
+    "images": [
+      "/images/cover/p138",
+      "/images/cover/p138?v=2",
+      "/images/cover/p138?v=3"
+    ],
+    "categoryId": "c05",
+    "brandId": "b03",
+    "seriesName": "Bozkır Kartalı",
+    "author": "Levent Sarı",
+    "illustrator": "Gökçe Ural",
+    "pageCount": 123,
+    "isbn": "978-605-62-5781-8",
+    "publishedAt": "2024-03-07",
+    "stock": 34,
+    "tags": [],
+    "variants": [],
+    "rating": 3.86,
+    "reviewCount": 14
+  },
+  {
+    "id": "p139",
+    "slug": "bozkir-kartali-cilt-2-p139",
+    "title": "Bozkır Kartalı Cilt 2 - Kırmızı Alarm",
+    "description": "Kanatlı bir zırhla bozkırın üzerinde uçan bir pilot. Serinin 2. cildi. Yazar: Levent Sarı, çizer: Gökçe Ural.",
+    "price": 390,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p139",
+      "/images/cover/p139?v=2",
+      "/images/cover/p139?v=3"
+    ],
+    "categoryId": "c05",
+    "brandId": "b03",
+    "seriesName": "Bozkır Kartalı",
+    "author": "Levent Sarı",
+    "illustrator": "Gökçe Ural",
+    "pageCount": 210,
+    "isbn": "978-605-34-5536-4",
+    "publishedAt": "2026-09-29",
+    "stock": 11,
+    "tags": [
+      "yeni",
+      "kargo-bedava"
+    ],
+    "variants": [
+      {
+        "id": "p139-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 8
+      },
+      {
+        "id": "p139-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 8
+      },
+      {
+        "id": "p139-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 7
+      }
+    ],
+    "rating": 4.1,
+    "reviewCount": 10
+  },
+  {
+    "id": "p140",
+    "slug": "bozkir-kartali-cilt-3-p140",
+    "title": "Bozkır Kartalı Cilt 3 - Kırık Yemin",
+    "description": "Kanatlı bir zırhla bozkırın üzerinde uçan bir pilot. Serinin 3. cildi. Yazar: Levent Sarı, çizer: Gökçe Ural.",
+    "price": 420,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p140",
+      "/images/cover/p140?v=2",
+      "/images/cover/p140?v=3"
+    ],
+    "categoryId": "c05",
+    "brandId": "b03",
+    "seriesName": "Bozkır Kartalı",
+    "author": "Levent Sarı",
+    "illustrator": "Gökçe Ural",
+    "pageCount": 227,
+    "isbn": "978-605-22-3933-4",
+    "publishedAt": "2026-06-22",
+    "stock": 18,
+    "tags": [],
+    "variants": [],
+    "rating": 4.33,
+    "reviewCount": 3
+  },
+  {
+    "id": "p141",
+    "slug": "cam-kule-cilt-1-p141",
+    "title": "Cam Kule Cilt 1 - Eski Dostlar",
+    "description": "Camdan bir gökdelende mahsur kalan yüz kişi. Serinin 1. cildi. Yazar: Sinem Ateş, çizer: Barış Kaplan.",
+    "price": 234.5,
+    "oldPrice": 350,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p141",
+      "/images/cover/p141?v=2",
+      "/images/cover/p141?v=3"
+    ],
+    "categoryId": "c06",
+    "brandId": "b02",
+    "seriesName": "Cam Kule",
+    "author": "Sinem Ateş",
+    "illustrator": "Barış Kaplan",
+    "pageCount": 135,
+    "isbn": "978-605-18-1967-0",
+    "publishedAt": "2025-10-31",
+    "stock": 0,
+    "tags": [],
+    "variants": [],
+    "rating": 3.43,
+    "reviewCount": 7
+  },
+  {
+    "id": "p142",
+    "slug": "cam-kule-cilt-2-p142",
+    "title": "Cam Kule Cilt 2 - İlk Kıvılcım",
+    "description": "Camdan bir gökdelende mahsur kalan yüz kişi. Serinin 2. cildi. Yazar: Sinem Ateş, çizer: Barış Kaplan.",
+    "price": 350,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p142",
+      "/images/cover/p142?v=2",
+      "/images/cover/p142?v=3"
+    ],
+    "categoryId": "c06",
+    "brandId": "b02",
+    "seriesName": "Cam Kule",
+    "author": "Sinem Ateş",
+    "illustrator": "Barış Kaplan",
+    "pageCount": 167,
+    "isbn": "978-605-18-5088-5",
+    "publishedAt": "2025-08-16",
+    "stock": 50,
+    "tags": [],
+    "variants": [],
+    "rating": 4.14,
+    "reviewCount": 7
+  },
+  {
+    "id": "p143",
+    "slug": "cam-kule-cilt-3-p143",
+    "title": "Cam Kule Cilt 3 - Sessiz Tanık",
+    "description": "Camdan bir gökdelende mahsur kalan yüz kişi. Serinin 3. cildi. Yazar: Sinem Ateş, çizer: Barış Kaplan.",
+    "price": 240.5,
+    "oldPrice": 370,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p143",
+      "/images/cover/p143?v=2",
+      "/images/cover/p143?v=3"
+    ],
+    "categoryId": "c06",
+    "brandId": "b02",
+    "seriesName": "Cam Kule",
+    "author": "Sinem Ateş",
+    "illustrator": "Barış Kaplan",
+    "pageCount": 252,
+    "isbn": "978-605-89-5634-2",
+    "publishedAt": "2026-11-10",
+    "stock": 16,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 3.25,
+    "reviewCount": 8
+  },
+  {
+    "id": "p144",
+    "slug": "uzay-kacaklari-cilt-1-p144",
+    "title": "Uzay Kaçakları Cilt 1 - Kara Liste",
+    "description": "Galaksiler arası kaçan iki tuhaf kahramanın komik maceraları. Serinin 1. cildi. Yazar: Cem Arık, çizer: Zeynep Ocak.",
+    "price": 214.5,
+    "oldPrice": 330,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p144",
+      "/images/cover/p144?v=2",
+      "/images/cover/p144?v=3"
+    ],
+    "categoryId": "c23",
+    "brandId": "b07",
+    "seriesName": "Uzay Kaçakları",
+    "author": "Cem Arık",
+    "illustrator": "Zeynep Ocak",
+    "pageCount": 291,
+    "isbn": "978-605-46-9670-3",
+    "publishedAt": "2025-08-21",
+    "stock": 46,
+    "tags": [],
+    "variants": [],
+    "rating": 4,
+    "reviewCount": 9
+  },
+  {
+    "id": "p145",
+    "slug": "uzay-kacaklari-cilt-2-p145",
+    "title": "Uzay Kaçakları Cilt 2 - Yeniden Doğuş",
+    "description": "Galaksiler arası kaçan iki tuhaf kahramanın komik maceraları. Serinin 2. cildi. Yazar: Cem Arık, çizer: Zeynep Ocak.",
+    "price": 340,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p145",
+      "/images/cover/p145?v=2",
+      "/images/cover/p145?v=3"
+    ],
+    "categoryId": "c23",
+    "brandId": "b07",
+    "seriesName": "Uzay Kaçakları",
+    "author": "Cem Arık",
+    "illustrator": "Zeynep Ocak",
+    "pageCount": 69,
+    "isbn": "978-605-69-2885-1",
+    "publishedAt": "2025-01-22",
+    "stock": 28,
+    "tags": [],
+    "variants": [
+      {
+        "id": "p145-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 33
+      },
+      {
+        "id": "p145-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 12
+      },
+      {
+        "id": "p145-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 7
+      }
+    ],
+    "rating": 3.64,
+    "reviewCount": 11
+  },
+  {
+    "id": "p146",
+    "slug": "uzay-kacaklari-cilt-3-p146",
+    "title": "Uzay Kaçakları Cilt 3 - Geceyarısı Treni",
+    "description": "Galaksiler arası kaçan iki tuhaf kahramanın komik maceraları. Serinin 3. cildi. Yazar: Cem Arık, çizer: Zeynep Ocak.",
+    "price": 207.7,
+    "oldPrice": 310,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p146",
+      "/images/cover/p146?v=2",
+      "/images/cover/p146?v=3"
+    ],
+    "categoryId": "c23",
+    "brandId": "b07",
+    "seriesName": "Uzay Kaçakları",
+    "author": "Cem Arık",
+    "illustrator": "Zeynep Ocak",
+    "pageCount": 298,
+    "isbn": "978-605-82-2896-6",
+    "publishedAt": "2025-05-12",
+    "stock": 79,
+    "tags": [],
+    "variants": [],
+    "rating": 3.7,
+    "reviewCount": 10
+  },
+  {
+    "id": "p147",
+    "slug": "barbar-ve-kilic-cilt-1-p147",
+    "title": "Barbar ve Kılıç Cilt 1 - Fırtına Öncesi",
+    "description": "Eski çağlarda geçen kılıç ve büyü dolu bir destan. Serinin 1. cildi. Yazar: Kaan Demirci, çizer: Ilgın Er.",
+    "price": 221,
+    "oldPrice": 340,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p147",
+      "/images/cover/p147?v=2",
+      "/images/cover/p147?v=3"
+    ],
+    "categoryId": "c24",
+    "brandId": "b08",
+    "seriesName": "Barbar ve Kılıç",
+    "author": "Kaan Demirci",
+    "illustrator": "Ilgın Er",
+    "pageCount": 295,
+    "isbn": "978-605-12-6887-3",
+    "publishedAt": "2026-07-31",
+    "stock": 12,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 4.17,
+    "reviewCount": 6
+  },
+  {
+    "id": "p148",
+    "slug": "barbar-ve-kilic-cilt-2-p148",
+    "title": "Barbar ve Kılıç Cilt 2 - Kül ve Duman",
+    "description": "Eski çağlarda geçen kılıç ve büyü dolu bir destan. Serinin 2. cildi. Yazar: Kaan Demirci, çizer: Ilgın Er.",
+    "price": 261.3,
+    "oldPrice": 390,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p148",
+      "/images/cover/p148?v=2",
+      "/images/cover/p148?v=3"
+    ],
+    "categoryId": "c24",
+    "brandId": "b08",
+    "seriesName": "Barbar ve Kılıç",
+    "author": "Kaan Demirci",
+    "illustrator": "Ilgın Er",
+    "pageCount": 320,
+    "isbn": "978-605-83-5970-2",
+    "publishedAt": "2026-10-24",
+    "stock": 48,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 4.18,
+    "reviewCount": 11
+  },
+  {
+    "id": "p149",
+    "slug": "barbar-ve-kilic-cilt-3-p149",
+    "title": "Barbar ve Kılıç Cilt 3 - Son Perde",
+    "description": "Eski çağlarda geçen kılıç ve büyü dolu bir destan. Serinin 3. cildi. Yazar: Kaan Demirci, çizer: Ilgın Er.",
+    "price": 340,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p149",
+      "/images/cover/p149?v=2",
+      "/images/cover/p149?v=3"
+    ],
+    "categoryId": "c24",
+    "brandId": "b08",
+    "seriesName": "Barbar ve Kılıç",
+    "author": "Kaan Demirci",
+    "illustrator": "Ilgın Er",
+    "pageCount": 158,
+    "isbn": "978-605-57-9455-1",
+    "publishedAt": "2026-10-20",
+    "stock": 7,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 4,
+    "reviewCount": 14
+  },
+  {
+    "id": "p150",
+    "slug": "kara-etiket-cilt-1-p150",
+    "title": "Kara Etiket Cilt 1 - Demir Yasa",
+    "description": "Yetişkin okurlar için karanlık bir şehir polisiyesi. Serinin 1. cildi. Yazar: Defne Yazıcı, çizer: Oğuz Tekin.",
+    "price": 281.4,
+    "oldPrice": 420,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p150",
+      "/images/cover/p150?v=2",
+      "/images/cover/p150?v=3"
+    ],
+    "categoryId": "c25",
+    "brandId": "b06",
+    "seriesName": "Kara Etiket",
+    "author": "Defne Yazıcı",
+    "illustrator": "Oğuz Tekin",
+    "pageCount": 196,
+    "isbn": "978-605-28-1947-0",
+    "publishedAt": "2025-08-30",
+    "stock": 57,
+    "tags": [],
+    "variants": [],
+    "rating": 3.86,
+    "reviewCount": 7
+  },
+  {
+    "id": "p151",
+    "slug": "kara-etiket-cilt-2-p151",
+    "title": "Kara Etiket Cilt 2 - Dönüş Yolu",
+    "description": "Yetişkin okurlar için karanlık bir şehir polisiyesi. Serinin 2. cildi. Yazar: Defne Yazıcı, çizer: Oğuz Tekin.",
+    "price": 430,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p151",
+      "/images/cover/p151?v=2",
+      "/images/cover/p151?v=3"
+    ],
+    "categoryId": "c25",
+    "brandId": "b06",
+    "seriesName": "Kara Etiket",
+    "author": "Defne Yazıcı",
+    "illustrator": "Oğuz Tekin",
+    "pageCount": 166,
+    "isbn": "978-605-26-7797-3",
+    "publishedAt": "2024-12-08",
+    "stock": 79,
+    "tags": [],
+    "variants": [],
+    "rating": 3.86,
+    "reviewCount": 7
+  },
+  {
+    "id": "p152",
+    "slug": "kara-etiket-cilt-3-p152",
+    "title": "Kara Etiket Cilt 3 - Son Kale",
+    "description": "Yetişkin okurlar için karanlık bir şehir polisiyesi. Serinin 3. cildi. Yazar: Defne Yazıcı, çizer: Oğuz Tekin.",
+    "price": 352,
+    "oldPrice": 440,
+    "discountRate": 20,
+    "images": [
+      "/images/cover/p152",
+      "/images/cover/p152?v=2",
+      "/images/cover/p152?v=3"
+    ],
+    "categoryId": "c25",
+    "brandId": "b06",
+    "seriesName": "Kara Etiket",
+    "author": "Defne Yazıcı",
+    "illustrator": "Oğuz Tekin",
+    "pageCount": 202,
+    "isbn": "978-605-45-8366-7",
+    "publishedAt": "2025-03-03",
+    "stock": 0,
+    "tags": [],
+    "variants": [],
+    "rating": 3.36,
+    "reviewCount": 11
+  },
+  {
+    "id": "p153",
+    "slug": "mahalle-cetesi-cilt-1-p153",
+    "title": "Mahalle Çetesi Cilt 1 - Kırmızı Alarm",
+    "description": "Küçük bir kasabada dört arkadaşın neşeli günleri. Serinin 1. cildi. Yazar: Ayla Kurtuluş, çizer: Emir Sezer.",
+    "price": 224,
+    "oldPrice": 280,
+    "discountRate": 20,
+    "images": [
+      "/images/cover/p153",
+      "/images/cover/p153?v=2",
+      "/images/cover/p153?v=3"
+    ],
+    "categoryId": "c26",
+    "brandId": "b02",
+    "seriesName": "Mahalle Çetesi",
+    "author": "Ayla Kurtuluş",
+    "illustrator": "Emir Sezer",
+    "pageCount": 150,
+    "isbn": "978-605-30-8381-2",
+    "publishedAt": "2024-06-04",
+    "stock": 80,
+    "tags": [],
+    "variants": [
+      {
+        "id": "p153-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 56
+      },
+      {
+        "id": "p153-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 1
+      },
+      {
+        "id": "p153-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 14
+      }
+    ],
+    "rating": 3.4,
+    "reviewCount": 5
+  },
+  {
+    "id": "p154",
+    "slug": "mahalle-cetesi-cilt-2-p154",
+    "title": "Mahalle Çetesi Cilt 2 - Kırık Yemin",
+    "description": "Küçük bir kasabada dört arkadaşın neşeli günleri. Serinin 2. cildi. Yazar: Ayla Kurtuluş, çizer: Emir Sezer.",
+    "price": 240,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p154",
+      "/images/cover/p154?v=2",
+      "/images/cover/p154?v=3"
+    ],
+    "categoryId": "c26",
+    "brandId": "b02",
+    "seriesName": "Mahalle Çetesi",
+    "author": "Ayla Kurtuluş",
+    "illustrator": "Emir Sezer",
+    "pageCount": 192,
+    "isbn": "978-605-35-7730-6",
+    "publishedAt": "2025-09-09",
+    "stock": 0,
+    "tags": [],
+    "variants": [],
+    "rating": 3.38,
+    "reviewCount": 8
+  },
+  {
+    "id": "p155",
+    "slug": "mahalle-cetesi-cilt-3-p155",
+    "title": "Mahalle Çetesi Cilt 3 - Uzak Sinyal",
+    "description": "Küçük bir kasabada dört arkadaşın neşeli günleri. Serinin 3. cildi. Yazar: Ayla Kurtuluş, çizer: Emir Sezer.",
+    "price": 187.6,
+    "oldPrice": 280,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p155",
+      "/images/cover/p155?v=2",
+      "/images/cover/p155?v=3"
+    ],
+    "categoryId": "c26",
+    "brandId": "b02",
+    "seriesName": "Mahalle Çetesi",
+    "author": "Ayla Kurtuluş",
+    "illustrator": "Emir Sezer",
+    "pageCount": 236,
+    "isbn": "978-605-23-2522-9",
+    "publishedAt": "2025-01-10",
+    "stock": 46,
+    "tags": [],
+    "variants": [
+      {
+        "id": "p155-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 27
+      },
+      {
+        "id": "p155-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 1
+      },
+      {
+        "id": "p155-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 11
+      }
+    ],
+    "rating": 3.5,
+    "reviewCount": 4
+  },
+  {
+    "id": "p156",
+    "slug": "safak-muhafizlari-cilt-1-p156",
+    "title": "Şafak Muhafızları Cilt 1",
+    "description": "Güneşi geri getirmek için yola çıkan dört muhafız. Serinin 1. cildi. Yazar: Sora Ito, çizer: Sora Ito.",
+    "price": 112,
+    "oldPrice": 140,
+    "discountRate": 20,
+    "images": [
+      "/images/cover/p156",
+      "/images/cover/p156?v=2",
+      "/images/cover/p156?v=3"
+    ],
+    "categoryId": "c31",
+    "brandId": "b04",
+    "seriesName": "Şafak Muhafızları",
+    "author": "Sora Ito",
+    "illustrator": "Sora Ito",
+    "pageCount": 52,
+    "isbn": "978-605-92-7281-4",
+    "publishedAt": "2025-10-14",
+    "stock": 36,
+    "tags": [],
+    "variants": [],
+    "rating": 3.57,
+    "reviewCount": 14
+  },
+  {
+    "id": "p157",
+    "slug": "safak-muhafizlari-cilt-2-p157",
+    "title": "Şafak Muhafızları Cilt 2",
+    "description": "Güneşi geri getirmek için yola çıkan dört muhafız. Serinin 2. cildi. Yazar: Sora Ito, çizer: Sora Ito.",
+    "price": 84.5,
+    "oldPrice": 130,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p157",
+      "/images/cover/p157?v=2",
+      "/images/cover/p157?v=3"
+    ],
+    "categoryId": "c31",
+    "brandId": "b04",
+    "seriesName": "Şafak Muhafızları",
+    "author": "Sora Ito",
+    "illustrator": "Sora Ito",
+    "pageCount": 123,
+    "isbn": "978-605-52-2150-9",
+    "publishedAt": "2026-09-15",
+    "stock": 55,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 3,
+    "reviewCount": 6
+  },
+  {
+    "id": "p158",
+    "slug": "safak-muhafizlari-cilt-3-p158",
+    "title": "Şafak Muhafızları Cilt 3",
+    "description": "Güneşi geri getirmek için yola çıkan dört muhafız. Serinin 3. cildi. Yazar: Sora Ito, çizer: Sora Ito.",
+    "price": 93.8,
+    "oldPrice": 140,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p158",
+      "/images/cover/p158?v=2",
+      "/images/cover/p158?v=3"
+    ],
+    "categoryId": "c31",
+    "brandId": "b04",
+    "seriesName": "Şafak Muhafızları",
+    "author": "Sora Ito",
+    "illustrator": "Sora Ito",
+    "pageCount": 214,
+    "isbn": "978-605-49-6076-2",
+    "publishedAt": "2026-11-17",
+    "stock": 61,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [
+      {
+        "id": "p158-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 24
+      },
+      {
+        "id": "p158-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 11
+      },
+      {
+        "id": "p158-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 7
+      }
+    ],
+    "rating": 3.5,
+    "reviewCount": 2
+  },
+  {
+    "id": "p159",
+    "slug": "siradan-kahraman-cilt-1-p159",
+    "title": "Sıradan Kahraman Cilt 1",
+    "description": "Hiçbir gücü olmayan bir kahraman okulunun öğrencisi. Serinin 1. cildi. Yazar: Kenta Abe, çizer: Rin Mori.",
+    "price": 123.95,
+    "oldPrice": 185,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p159",
+      "/images/cover/p159?v=2",
+      "/images/cover/p159?v=3"
+    ],
+    "categoryId": "c32",
+    "brandId": "b04",
+    "seriesName": "Sıradan Kahraman",
+    "author": "Kenta Abe",
+    "illustrator": "Rin Mori",
+    "pageCount": 205,
+    "isbn": "978-605-87-2691-7",
+    "publishedAt": "2026-06-08",
+    "stock": 25,
+    "tags": [],
+    "variants": [],
+    "rating": 4,
+    "reviewCount": 6
+  },
+  {
+    "id": "p160",
+    "slug": "siradan-kahraman-cilt-2-p160",
+    "title": "Sıradan Kahraman Cilt 2",
+    "description": "Hiçbir gücü olmayan bir kahraman okulunun öğrencisi. Serinin 2. cildi. Yazar: Kenta Abe, çizer: Rin Mori.",
+    "price": 103.85,
+    "oldPrice": 155,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p160",
+      "/images/cover/p160?v=2",
+      "/images/cover/p160?v=3"
+    ],
+    "categoryId": "c32",
+    "brandId": "b04",
+    "seriesName": "Sıradan Kahraman",
+    "author": "Kenta Abe",
+    "illustrator": "Rin Mori",
+    "pageCount": 191,
+    "isbn": "978-605-95-8758-4",
+    "publishedAt": "2026-03-15",
+    "stock": 69,
+    "tags": [],
+    "variants": [
+      {
+        "id": "p160-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 38
+      },
+      {
+        "id": "p160-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 4
+      },
+      {
+        "id": "p160-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 5
+      }
+    ],
+    "rating": 3.29,
+    "reviewCount": 7
+  },
+  {
+    "id": "p161",
+    "slug": "siradan-kahraman-cilt-3-p161",
+    "title": "Sıradan Kahraman Cilt 3",
+    "description": "Hiçbir gücü olmayan bir kahraman okulunun öğrencisi. Serinin 3. cildi. Yazar: Kenta Abe, çizer: Rin Mori.",
+    "price": 123.95,
+    "oldPrice": 185,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p161",
+      "/images/cover/p161?v=2",
+      "/images/cover/p161?v=3"
+    ],
+    "categoryId": "c32",
+    "brandId": "b04",
+    "seriesName": "Sıradan Kahraman",
+    "author": "Kenta Abe",
+    "illustrator": "Rin Mori",
+    "pageCount": 103,
+    "isbn": "978-605-80-3336-9",
+    "publishedAt": "2026-06-15",
+    "stock": 49,
+    "tags": [],
+    "variants": [],
+    "rating": 3.8,
+    "reviewCount": 5
+  },
+  {
+    "id": "p162",
+    "slug": "bes-mevsim-cilt-1-p162",
+    "title": "Beş Mevsim Cilt 1",
+    "description": "Bir yılda beş mevsim yaşayan büyülü bir köy. Serinin 1. cildi. Yazar: Hana Ueda, çizer: Hana Ueda.",
+    "price": 130,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p162",
+      "/images/cover/p162?v=2",
+      "/images/cover/p162?v=3"
+    ],
+    "categoryId": "c33",
+    "brandId": "b04",
+    "seriesName": "Beş Mevsim",
+    "author": "Hana Ueda",
+    "illustrator": "Hana Ueda",
+    "pageCount": 257,
+    "isbn": "978-605-79-8512-8",
+    "publishedAt": "2026-01-10",
+    "stock": 41,
+    "tags": [],
+    "variants": [],
+    "rating": 3.44,
+    "reviewCount": 9
+  },
+  {
+    "id": "p163",
+    "slug": "bes-mevsim-cilt-2-p163",
+    "title": "Beş Mevsim Cilt 2",
+    "description": "Bir yılda beş mevsim yaşayan büyülü bir köy. Serinin 2. cildi. Yazar: Hana Ueda, çizer: Hana Ueda.",
+    "price": 128,
+    "oldPrice": 160,
+    "discountRate": 20,
+    "images": [
+      "/images/cover/p163",
+      "/images/cover/p163?v=2",
+      "/images/cover/p163?v=3"
+    ],
+    "categoryId": "c33",
+    "brandId": "b04",
+    "seriesName": "Beş Mevsim",
+    "author": "Hana Ueda",
+    "illustrator": "Hana Ueda",
+    "pageCount": 288,
+    "isbn": "978-605-74-9366-6",
+    "publishedAt": "2024-09-30",
+    "stock": 76,
+    "tags": [
+      "kargo-bedava"
+    ],
+    "variants": [],
+    "rating": 3.25,
+    "reviewCount": 12
+  },
+  {
+    "id": "p164",
+    "slug": "kirik-yumruk-cilt-1-p164",
+    "title": "Kırık Yumruk Cilt 1",
+    "description": "Zorbalığa karşı dövüşmeyi öğrenen bir lise öğrencisi. Serinin 1. cildi. Yazar: Jun-seo Han, çizer: Ye-jin Oh.",
+    "price": 156,
+    "oldPrice": 240,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p164",
+      "/images/cover/p164?v=2",
+      "/images/cover/p164?v=3"
+    ],
+    "categoryId": "c34",
+    "brandId": "b05",
+    "seriesName": "Kırık Yumruk",
+    "author": "Jun-seo Han",
+    "illustrator": "Ye-jin Oh",
+    "pageCount": 189,
+    "isbn": "978-605-44-9981-5",
+    "publishedAt": "2025-07-29",
+    "stock": 25,
+    "tags": [],
+    "variants": [],
+    "rating": 4.1,
+    "reviewCount": 10
+  },
+  {
+    "id": "p165",
+    "slug": "kirik-yumruk-cilt-2-p165",
+    "title": "Kırık Yumruk Cilt 2",
+    "description": "Zorbalığa karşı dövüşmeyi öğrenen bir lise öğrencisi. Serinin 2. cildi. Yazar: Jun-seo Han, çizer: Ye-jin Oh.",
+    "price": 190,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p165",
+      "/images/cover/p165?v=2",
+      "/images/cover/p165?v=3"
+    ],
+    "categoryId": "c34",
+    "brandId": "b05",
+    "seriesName": "Kırık Yumruk",
+    "author": "Jun-seo Han",
+    "illustrator": "Ye-jin Oh",
+    "pageCount": 161,
+    "isbn": "978-605-27-4438-0",
+    "publishedAt": "2024-09-14",
+    "stock": 60,
+    "tags": [],
+    "variants": [],
+    "rating": 3.5,
+    "reviewCount": 2
+  },
+  {
+    "id": "p166",
+    "slug": "kirik-yumruk-cilt-3-p166",
+    "title": "Kırık Yumruk Cilt 3",
+    "description": "Zorbalığa karşı dövüşmeyi öğrenen bir lise öğrencisi. Serinin 3. cildi. Yazar: Jun-seo Han, çizer: Ye-jin Oh.",
+    "price": 240,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p166",
+      "/images/cover/p166?v=2",
+      "/images/cover/p166?v=3"
+    ],
+    "categoryId": "c34",
+    "brandId": "b05",
+    "seriesName": "Kırık Yumruk",
+    "author": "Jun-seo Han",
+    "illustrator": "Ye-jin Oh",
+    "pageCount": 285,
+    "isbn": "978-605-29-2729-6",
+    "publishedAt": "2025-01-05",
+    "stock": 0,
+    "tags": [
+      "kargo-bedava"
+    ],
+    "variants": [],
+    "rating": 4,
+    "reviewCount": 7
+  },
+  {
+    "id": "p167",
+    "slug": "ring-sinifi-cilt-1-p167",
+    "title": "Ring Sınıfı Cilt 1",
+    "description": "Dövüş sanatları okulunda bir yıl. Serinin 1. cildi. Yazar: Tae-min Yoon, çizer: Tae-min Yoon.",
+    "price": 154.1,
+    "oldPrice": 230,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p167",
+      "/images/cover/p167?v=2",
+      "/images/cover/p167?v=3"
+    ],
+    "categoryId": "c35",
+    "brandId": "b05",
+    "seriesName": "Ring Sınıfı",
+    "author": "Tae-min Yoon",
+    "illustrator": "Tae-min Yoon",
+    "pageCount": 271,
+    "isbn": "978-605-26-6610-9",
+    "publishedAt": "2026-08-12",
+    "stock": 69,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 3.83,
+    "reviewCount": 6
+  },
+  {
+    "id": "p168",
+    "slug": "ring-sinifi-cilt-2-p168",
+    "title": "Ring Sınıfı Cilt 2",
+    "description": "Dövüş sanatları okulunda bir yıl. Serinin 2. cildi. Yazar: Tae-min Yoon, çizer: Tae-min Yoon.",
+    "price": 136.5,
+    "oldPrice": 210,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p168",
+      "/images/cover/p168?v=2",
+      "/images/cover/p168?v=3"
+    ],
+    "categoryId": "c35",
+    "brandId": "b05",
+    "seriesName": "Ring Sınıfı",
+    "author": "Tae-min Yoon",
+    "illustrator": "Tae-min Yoon",
+    "pageCount": 62,
+    "isbn": "978-605-52-7114-9",
+    "publishedAt": "2026-10-02",
+    "stock": 37,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 3.2,
+    "reviewCount": 5
+  },
+  {
+    "id": "p169",
+    "slug": "cadi-kovucu-cilt-1-p169",
+    "title": "Cadı Kovucu Cilt 1",
+    "description": "Cadı avcılarının son çırağı. Serinin 1. cildi. Yazar: Daichi Kato, çizer: Mio Kudo.",
+    "price": 107.2,
+    "oldPrice": 160,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p169",
+      "/images/cover/p169?v=2",
+      "/images/cover/p169?v=3"
+    ],
+    "categoryId": "c36",
+    "brandId": "b04",
+    "seriesName": "Cadı Kovucu",
+    "author": "Daichi Kato",
+    "illustrator": "Mio Kudo",
+    "pageCount": 290,
+    "isbn": "978-605-71-8534-2",
+    "publishedAt": "2026-11-22",
+    "stock": 63,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [
+      {
+        "id": "p169-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 8
+      },
+      {
+        "id": "p169-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 5
+      },
+      {
+        "id": "p169-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 10
+      }
+    ],
+    "rating": 3.77,
+    "reviewCount": 13
+  },
+  {
+    "id": "p170",
+    "slug": "cadi-kovucu-cilt-2-p170",
+    "title": "Cadı Kovucu Cilt 2",
+    "description": "Cadı avcılarının son çırağı. Serinin 2. cildi. Yazar: Daichi Kato, çizer: Mio Kudo.",
+    "price": 97.5,
+    "oldPrice": 150,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p170",
+      "/images/cover/p170?v=2",
+      "/images/cover/p170?v=3"
+    ],
+    "categoryId": "c36",
+    "brandId": "b04",
+    "seriesName": "Cadı Kovucu",
+    "author": "Daichi Kato",
+    "illustrator": "Mio Kudo",
+    "pageCount": 127,
+    "isbn": "978-605-68-8688-5",
+    "publishedAt": "2024-11-24",
+    "stock": 16,
+    "tags": [],
+    "variants": [
+      {
+        "id": "p170-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 15
+      },
+      {
+        "id": "p170-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 10
+      },
+      {
+        "id": "p170-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 2
+      }
+    ],
+    "rating": 3.5,
+    "reviewCount": 8
+  },
+  {
+    "id": "p171",
+    "slug": "mercan-cocuklar-cilt-1-p171",
+    "title": "Mercan Çocuklar Cilt 1",
+    "description": "Denizin dibindeki şehirde büyüyen çocuklar. Serinin 1. cildi. Yazar: Nao Fujita, çizer: Nao Fujita.",
+    "price": 130.65,
+    "oldPrice": 195,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p171",
+      "/images/cover/p171?v=2",
+      "/images/cover/p171?v=3"
+    ],
+    "categoryId": "c37",
+    "brandId": "b04",
+    "seriesName": "Mercan Çocuklar",
+    "author": "Nao Fujita",
+    "illustrator": "Nao Fujita",
+    "pageCount": 201,
+    "isbn": "978-605-21-8986-6",
+    "publishedAt": "2026-03-05",
+    "stock": 11,
+    "tags": [],
+    "variants": [
+      {
+        "id": "p171-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 46
+      },
+      {
+        "id": "p171-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 14
+      },
+      {
+        "id": "p171-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 6
+      }
+    ],
+    "rating": 3,
+    "reviewCount": 5
+  },
+  {
+    "id": "p172",
+    "slug": "mercan-cocuklar-cilt-2-p172",
+    "title": "Mercan Çocuklar Cilt 2",
+    "description": "Denizin dibindeki şehirde büyüyen çocuklar. Serinin 2. cildi. Yazar: Nao Fujita, çizer: Nao Fujita.",
+    "price": 130.65,
+    "oldPrice": 195,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p172",
+      "/images/cover/p172?v=2",
+      "/images/cover/p172?v=3"
+    ],
+    "categoryId": "c37",
+    "brandId": "b04",
+    "seriesName": "Mercan Çocuklar",
+    "author": "Nao Fujita",
+    "illustrator": "Nao Fujita",
+    "pageCount": 170,
+    "isbn": "978-605-67-8251-3",
+    "publishedAt": "2024-04-26",
+    "stock": 13,
+    "tags": [],
+    "variants": [],
+    "rating": 3.67,
+    "reviewCount": 3
+  },
+  {
+    "id": "p173",
+    "slug": "gece-kusu-cilt-1-p173",
+    "title": "Gece Kuşu Cilt 1",
+    "description": "Geceleri şarkı söyleyen gizemli bir kız. Serinin 1. cildi. Yazar: Emi Sakai, çizer: Emi Sakai.",
+    "price": 130,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p173",
+      "/images/cover/p173?v=2",
+      "/images/cover/p173?v=3"
+    ],
+    "categoryId": "c38",
+    "brandId": "b04",
+    "seriesName": "Gece Kuşu",
+    "author": "Emi Sakai",
+    "illustrator": "Emi Sakai",
+    "pageCount": 177,
+    "isbn": "978-605-46-2048-1",
+    "publishedAt": "2026-08-14",
+    "stock": 0,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 4,
+    "reviewCount": 4
+  },
+  {
+    "id": "p174",
+    "slug": "gece-kusu-cilt-2-p174",
+    "title": "Gece Kuşu Cilt 2",
+    "description": "Geceleri şarkı söyleyen gizemli bir kız. Serinin 2. cildi. Yazar: Emi Sakai, çizer: Emi Sakai.",
+    "price": 144,
+    "oldPrice": 180,
+    "discountRate": 20,
+    "images": [
+      "/images/cover/p174",
+      "/images/cover/p174?v=2",
+      "/images/cover/p174?v=3"
+    ],
+    "categoryId": "c38",
+    "brandId": "b04",
+    "seriesName": "Gece Kuşu",
+    "author": "Emi Sakai",
+    "illustrator": "Emi Sakai",
+    "pageCount": 151,
+    "isbn": "978-605-73-3844-4",
+    "publishedAt": "2024-09-17",
+    "stock": 62,
+    "tags": [
+      "kargo-bedava"
+    ],
+    "variants": [],
+    "rating": 4,
+    "reviewCount": 12
+  },
+  {
+    "id": "p175",
+    "slug": "kayip-ruhlar-oteli-cilt-1-p175",
+    "title": "Kayıp Ruhlar Oteli Cilt 1",
+    "description": "Dağdaki eski otelde misafir olan hayaletler. Serinin 1. cildi. Yazar: Yuto Ishii, çizer: Aya Noda.",
+    "price": 120.6,
+    "oldPrice": 180,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p175",
+      "/images/cover/p175?v=2",
+      "/images/cover/p175?v=3"
+    ],
+    "categoryId": "c39",
+    "brandId": "b04",
+    "seriesName": "Kayıp Ruhlar Oteli",
+    "author": "Yuto Ishii",
+    "illustrator": "Aya Noda",
+    "pageCount": 69,
+    "isbn": "978-605-35-3554-6",
+    "publishedAt": "2025-02-05",
+    "stock": 37,
+    "tags": [],
+    "variants": [],
+    "rating": 3,
+    "reviewCount": 4
+  },
+  {
+    "id": "p176",
+    "slug": "kayip-ruhlar-oteli-cilt-2-p176",
+    "title": "Kayıp Ruhlar Oteli Cilt 2",
+    "description": "Dağdaki eski otelde misafir olan hayaletler. Serinin 2. cildi. Yazar: Yuto Ishii, çizer: Aya Noda.",
+    "price": 170,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p176",
+      "/images/cover/p176?v=2",
+      "/images/cover/p176?v=3"
+    ],
+    "categoryId": "c39",
+    "brandId": "b04",
+    "seriesName": "Kayıp Ruhlar Oteli",
+    "author": "Yuto Ishii",
+    "illustrator": "Aya Noda",
+    "pageCount": 73,
+    "isbn": "978-605-80-2721-8",
+    "publishedAt": "2024-07-09",
+    "stock": 15,
+    "tags": [],
+    "variants": [],
+    "rating": 3.79,
+    "reviewCount": 14
+  },
+  {
+    "id": "p177",
+    "slug": "sessiz-kiz-mio-cilt-1-p177",
+    "title": "Sessiz Kız Mio Cilt 1",
+    "description": "Konuşmaktan çekinen Mio'nun yüz arkadaş edinme planı. Serinin 1. cildi. Yazar: Kaho Imai, çizer: Kaho Imai.",
+    "price": 120.6,
+    "oldPrice": 180,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p177",
+      "/images/cover/p177?v=2",
+      "/images/cover/p177?v=3"
+    ],
+    "categoryId": "c40",
+    "brandId": "b04",
+    "seriesName": "Sessiz Kız Mio",
+    "author": "Kaho Imai",
+    "illustrator": "Kaho Imai",
+    "pageCount": 302,
+    "isbn": "978-605-85-7021-7",
+    "publishedAt": "2026-11-04",
+    "stock": 0,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [
+      {
+        "id": "p177-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 38
+      },
+      {
+        "id": "p177-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 11
+      },
+      {
+        "id": "p177-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 7
+      }
+    ],
+    "rating": 3.25,
+    "reviewCount": 4
+  },
+  {
+    "id": "p178",
+    "slug": "sessiz-kiz-mio-cilt-2-p178",
+    "title": "Sessiz Kız Mio Cilt 2",
+    "description": "Konuşmaktan çekinen Mio'nun yüz arkadaş edinme planı. Serinin 2. cildi. Yazar: Kaho Imai, çizer: Kaho Imai.",
+    "price": 160,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p178",
+      "/images/cover/p178?v=2",
+      "/images/cover/p178?v=3"
+    ],
+    "categoryId": "c40",
+    "brandId": "b04",
+    "seriesName": "Sessiz Kız Mio",
+    "author": "Kaho Imai",
+    "illustrator": "Kaho Imai",
+    "pageCount": 54,
+    "isbn": "978-605-12-6139-4",
+    "publishedAt": "2026-04-16",
+    "stock": 3,
+    "tags": [],
+    "variants": [],
+    "rating": 3.5,
+    "reviewCount": 14
+  },
+  {
+    "id": "p179",
+    "slug": "sessiz-kiz-mio-cilt-3-p179",
+    "title": "Sessiz Kız Mio Cilt 3",
+    "description": "Konuşmaktan çekinen Mio'nun yüz arkadaş edinme planı. Serinin 3. cildi. Yazar: Kaho Imai, çizer: Kaho Imai.",
+    "price": 78,
+    "oldPrice": 120,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p179",
+      "/images/cover/p179?v=2",
+      "/images/cover/p179?v=3"
+    ],
+    "categoryId": "c40",
+    "brandId": "b04",
+    "seriesName": "Sessiz Kız Mio",
+    "author": "Kaho Imai",
+    "illustrator": "Kaho Imai",
+    "pageCount": 313,
+    "isbn": "978-605-86-6525-3",
+    "publishedAt": "2024-10-14",
+    "stock": 61,
+    "tags": [],
+    "variants": [],
+    "rating": 4.2,
+    "reviewCount": 5
+  },
+  {
+    "id": "p180",
+    "slug": "ayna-otesi-cilt-1-p180",
+    "title": "Ayna Ötesi Cilt 1",
+    "description": "Aynadaki yansımasıyla yer değiştiren bir öğrenci. Serinin 1. cildi. Yazar: Riku Ono, çizer: Riku Ono.",
+    "price": 185,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p180",
+      "/images/cover/p180?v=2",
+      "/images/cover/p180?v=3"
+    ],
+    "categoryId": "c41",
+    "brandId": "b04",
+    "seriesName": "Ayna Ötesi",
+    "author": "Riku Ono",
+    "illustrator": "Riku Ono",
+    "pageCount": 108,
+    "isbn": "978-605-36-9223-2",
+    "publishedAt": "2024-02-03",
+    "stock": 53,
+    "tags": [],
+    "variants": [
+      {
+        "id": "p180-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 43
+      },
+      {
+        "id": "p180-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 1
+      },
+      {
+        "id": "p180-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 14
+      }
+    ],
+    "rating": 3.77,
+    "reviewCount": 13
+  },
+  {
+    "id": "p181",
+    "slug": "ayna-otesi-cilt-2-p181",
+    "title": "Ayna Ötesi Cilt 2",
+    "description": "Aynadaki yansımasıyla yer değiştiren bir öğrenci. Serinin 2. cildi. Yazar: Riku Ono, çizer: Riku Ono.",
+    "price": 175,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p181",
+      "/images/cover/p181?v=2",
+      "/images/cover/p181?v=3"
+    ],
+    "categoryId": "c41",
+    "brandId": "b04",
+    "seriesName": "Ayna Ötesi",
+    "author": "Riku Ono",
+    "illustrator": "Riku Ono",
+    "pageCount": 319,
+    "isbn": "978-605-49-6423-2",
+    "publishedAt": "2024-08-24",
+    "stock": 31,
+    "tags": [],
+    "variants": [],
+    "rating": 2.5,
+    "reviewCount": 4
+  },
+  {
+    "id": "p182",
+    "slug": "yalniz-samuray-cilt-1-p182",
+    "title": "Yalnız Samuray Cilt 1",
+    "description": "Efendisini kaybetmiş bir samurayın yolculuğu. Serinin 1. cildi. Yazar: Goro Hara, çizer: Goro Hara.",
+    "price": 137.35,
+    "oldPrice": 205,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p182",
+      "/images/cover/p182?v=2",
+      "/images/cover/p182?v=3"
+    ],
+    "categoryId": "c42",
+    "brandId": "b04",
+    "seriesName": "Yalnız Samuray",
+    "author": "Goro Hara",
+    "illustrator": "Goro Hara",
+    "pageCount": 236,
+    "isbn": "978-605-37-1060-4",
+    "publishedAt": "2026-10-25",
+    "stock": 25,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 4.67,
+    "reviewCount": 6
+  },
+  {
+    "id": "p183",
+    "slug": "yalniz-samuray-cilt-2-p183",
+    "title": "Yalnız Samuray Cilt 2",
+    "description": "Efendisini kaybetmiş bir samurayın yolculuğu. Serinin 2. cildi. Yazar: Goro Hara, çizer: Goro Hara.",
+    "price": 148,
+    "oldPrice": 185,
+    "discountRate": 20,
+    "images": [
+      "/images/cover/p183",
+      "/images/cover/p183?v=2",
+      "/images/cover/p183?v=3"
+    ],
+    "categoryId": "c42",
+    "brandId": "b04",
+    "seriesName": "Yalnız Samuray",
+    "author": "Goro Hara",
+    "illustrator": "Goro Hara",
+    "pageCount": 241,
+    "isbn": "978-605-30-2795-5",
+    "publishedAt": "2026-07-26",
+    "stock": 72,
+    "tags": [
+      "yeni",
+      "kargo-bedava"
+    ],
+    "variants": [],
+    "rating": 3.89,
+    "reviewCount": 9
+  },
+  {
+    "id": "p184",
+    "slug": "yalniz-samuray-cilt-3-p184",
+    "title": "Yalnız Samuray Cilt 3",
+    "description": "Efendisini kaybetmiş bir samurayın yolculuğu. Serinin 3. cildi. Yazar: Goro Hara, çizer: Goro Hara.",
+    "price": 175,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p184",
+      "/images/cover/p184?v=2",
+      "/images/cover/p184?v=3"
+    ],
+    "categoryId": "c42",
+    "brandId": "b04",
+    "seriesName": "Yalnız Samuray",
+    "author": "Goro Hara",
+    "illustrator": "Goro Hara",
+    "pageCount": 59,
+    "isbn": "978-605-40-6378-1",
+    "publishedAt": "2026-06-23",
+    "stock": 39,
+    "tags": [],
+    "variants": [],
+    "rating": 3.25,
+    "reviewCount": 8
+  },
+  {
+    "id": "p185",
+    "slug": "masal-diyari-cilt-1-p185",
+    "title": "Masal Diyarı Cilt 1",
+    "description": "Masal kitabının içine düşen bir kütüphaneci. Serinin 1. cildi. Yazar: Saki Mano, çizer: Saki Mano.",
+    "price": 110.5,
+    "oldPrice": 170,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p185",
+      "/images/cover/p185?v=2",
+      "/images/cover/p185?v=3"
+    ],
+    "categoryId": "c43",
+    "brandId": "b04",
+    "seriesName": "Masal Diyarı",
+    "author": "Saki Mano",
+    "illustrator": "Saki Mano",
+    "pageCount": 266,
+    "isbn": "978-605-34-8754-1",
+    "publishedAt": "2026-07-06",
+    "stock": 37,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 5,
+    "reviewCount": 2
+  },
+  {
+    "id": "p186",
+    "slug": "masal-diyari-cilt-2-p186",
+    "title": "Masal Diyarı Cilt 2",
+    "description": "Masal kitabının içine düşen bir kütüphaneci. Serinin 2. cildi. Yazar: Saki Mano, çizer: Saki Mano.",
+    "price": 123.5,
+    "oldPrice": 190,
+    "discountRate": 35,
+    "images": [
+      "/images/cover/p186",
+      "/images/cover/p186?v=2",
+      "/images/cover/p186?v=3"
+    ],
+    "categoryId": "c43",
+    "brandId": "b04",
+    "seriesName": "Masal Diyarı",
+    "author": "Saki Mano",
+    "illustrator": "Saki Mano",
+    "pageCount": 235,
+    "isbn": "978-605-81-7030-0",
+    "publishedAt": "2026-07-23",
+    "stock": 19,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [],
+    "rating": 3.62,
+    "reviewCount": 13
+  },
+  {
+    "id": "p187",
+    "slug": "zar-oyunu-cilt-1-p187",
+    "title": "Zar Oyunu Cilt 1",
+    "description": "Büyük ödüllü bir yalan ve strateji yarışması. Serinin 1. cildi. Yazar: Shin Kubo, çizer: Shin Kubo.",
+    "price": 170,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p187",
+      "/images/cover/p187?v=2",
+      "/images/cover/p187?v=3"
+    ],
+    "categoryId": "c44",
+    "brandId": "b04",
+    "seriesName": "Zar Oyunu",
+    "author": "Shin Kubo",
+    "illustrator": "Shin Kubo",
+    "pageCount": 311,
+    "isbn": "978-605-91-5705-9",
+    "publishedAt": "2025-12-28",
+    "stock": 37,
+    "tags": [],
+    "variants": [
+      {
+        "id": "p187-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 49
+      },
+      {
+        "id": "p187-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 14
+      },
+      {
+        "id": "p187-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 8
+      }
+    ],
+    "rating": 3.75,
+    "reviewCount": 4
+  },
+  {
+    "id": "p188",
+    "slug": "zar-oyunu-cilt-2-p188",
+    "title": "Zar Oyunu Cilt 2",
+    "description": "Büyük ödüllü bir yalan ve strateji yarışması. Serinin 2. cildi. Yazar: Shin Kubo, çizer: Shin Kubo.",
+    "price": 150,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p188",
+      "/images/cover/p188?v=2",
+      "/images/cover/p188?v=3"
+    ],
+    "categoryId": "c44",
+    "brandId": "b04",
+    "seriesName": "Zar Oyunu",
+    "author": "Shin Kubo",
+    "illustrator": "Shin Kubo",
+    "pageCount": 69,
+    "isbn": "978-605-39-4571-7",
+    "publishedAt": "2024-11-13",
+    "stock": 45,
+    "tags": [],
+    "variants": [],
+    "rating": 3.71,
+    "reviewCount": 7
+  },
+  {
+    "id": "p189",
+    "slug": "zombi-tatili-cilt-1-p189",
+    "title": "Zombi Tatili Cilt 1",
+    "description": "Zombi salgınını tatil gibi yaşayan bir ofis çalışanı. Serinin 1. cildi. Yazar: Taro Endo, çizer: Kei Mura.",
+    "price": 195,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p189",
+      "/images/cover/p189?v=2",
+      "/images/cover/p189?v=3"
+    ],
+    "categoryId": "c45",
+    "brandId": "b04",
+    "seriesName": "Zombi Tatili",
+    "author": "Taro Endo",
+    "illustrator": "Kei Mura",
+    "pageCount": 193,
+    "isbn": "978-605-55-3104-7",
+    "publishedAt": "2025-09-14",
+    "stock": 80,
+    "tags": [],
+    "variants": [],
+    "rating": 3.75,
+    "reviewCount": 4
+  },
+  {
+    "id": "p190",
+    "slug": "zombi-tatili-cilt-2-p190",
+    "title": "Zombi Tatili Cilt 2",
+    "description": "Zombi salgınını tatil gibi yaşayan bir ofis çalışanı. Serinin 2. cildi. Yazar: Taro Endo, çizer: Kei Mura.",
+    "price": 185,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p190",
+      "/images/cover/p190?v=2",
+      "/images/cover/p190?v=3"
+    ],
+    "categoryId": "c45",
+    "brandId": "b04",
+    "seriesName": "Zombi Tatili",
+    "author": "Taro Endo",
+    "illustrator": "Kei Mura",
+    "pageCount": 264,
+    "isbn": "978-605-30-6300-0",
+    "publishedAt": "2024-10-01",
+    "stock": 70,
+    "tags": [
+      "kargo-bedava"
+    ],
+    "variants": [
+      {
+        "id": "p190-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 39
+      },
+      {
+        "id": "p190-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 12
+      },
+      {
+        "id": "p190-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 9
+      }
+    ],
+    "rating": 4.33,
+    "reviewCount": 3
+  },
+  {
+    "id": "p191",
+    "slug": "zombi-tatili-cilt-3-p191",
+    "title": "Zombi Tatili Cilt 3",
+    "description": "Zombi salgınını tatil gibi yaşayan bir ofis çalışanı. Serinin 3. cildi. Yazar: Taro Endo, çizer: Kei Mura.",
+    "price": 123.95,
+    "oldPrice": 185,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p191",
+      "/images/cover/p191?v=2",
+      "/images/cover/p191?v=3"
+    ],
+    "categoryId": "c45",
+    "brandId": "b04",
+    "seriesName": "Zombi Tatili",
+    "author": "Taro Endo",
+    "illustrator": "Kei Mura",
+    "pageCount": 203,
+    "isbn": "978-605-27-7705-1",
+    "publishedAt": "2024-03-03",
+    "stock": 75,
+    "tags": [],
+    "variants": [],
+    "rating": 3.63,
+    "reviewCount": 8
+  },
+  {
+    "id": "p192",
+    "slug": "ilk-ask-mektubu-cilt-1-p192",
+    "title": "İlk Aşk Mektubu Cilt 1",
+    "description": "Yanlış kişiye ulaşan bir aşk mektubu. Serinin 1. cildi. Yazar: So-yeon Bae, çizer: So-yeon Bae.",
+    "price": 137.35,
+    "oldPrice": 205,
+    "discountRate": 33,
+    "images": [
+      "/images/cover/p192",
+      "/images/cover/p192?v=2",
+      "/images/cover/p192?v=3"
+    ],
+    "categoryId": "c46",
+    "brandId": "b05",
+    "seriesName": "İlk Aşk Mektubu",
+    "author": "So-yeon Bae",
+    "illustrator": "So-yeon Bae",
+    "pageCount": 286,
+    "isbn": "978-605-87-5486-8",
+    "publishedAt": "2026-11-15",
+    "stock": 56,
+    "tags": [
+      "yeni"
+    ],
+    "variants": [
+      {
+        "id": "p192-std",
+        "name": "Standart Kapak",
+        "coverType": "standart",
+        "priceDiff": 0,
+        "stock": 5
+      },
+      {
+        "id": "p192-var",
+        "name": "Varyant Kapak",
+        "coverType": "varyant",
+        "priceDiff": 60,
+        "stock": 15
+      },
+      {
+        "id": "p192-bos",
+        "name": "Boş Kapak",
+        "coverType": "bos-kapak",
+        "priceDiff": 40,
+        "stock": 5
+      }
+    ],
+    "rating": 3.33,
+    "reviewCount": 3
+  },
+  {
+    "id": "p193",
+    "slug": "ilk-ask-mektubu-cilt-2-p193",
+    "title": "İlk Aşk Mektubu Cilt 2",
+    "description": "Yanlış kişiye ulaşan bir aşk mektubu. Serinin 2. cildi. Yazar: So-yeon Bae, çizer: So-yeon Bae.",
+    "price": 175,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p193",
+      "/images/cover/p193?v=2",
+      "/images/cover/p193?v=3"
+    ],
+    "categoryId": "c46",
+    "brandId": "b05",
+    "seriesName": "İlk Aşk Mektubu",
+    "author": "So-yeon Bae",
+    "illustrator": "So-yeon Bae",
+    "pageCount": 79,
+    "isbn": "978-605-87-6554-1",
+    "publishedAt": "2025-09-16",
+    "stock": 0,
+    "tags": [],
+    "variants": [],
+    "rating": 4.11,
+    "reviewCount": 9
+  },
+  {
+    "id": "p194",
+    "slug": "demir-kanat-sayi-1-ilk-baski-p194",
+    "title": "Demir Kanat Sayı 1 (İlk Baskı)",
+    "description": "Demir Kanat serisinin koleksiyoncuların aradığı ilk sayısı, ilk baskı.",
+    "price": 750,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p194",
+      "/images/cover/p194?v=2",
+      "/images/cover/p194?v=3"
+    ],
+    "categoryId": "c27",
+    "brandId": "b03",
+    "seriesName": "Demir Kanat",
+    "author": "Kerem Aydın",
+    "illustrator": "Selin Oral",
+    "pageCount": 74,
+    "isbn": "978-605-36-7182-0",
+    "publishedAt": "2024-11-22",
+    "stock": 41,
+    "tags": [
+      "limitli"
+    ],
+    "variants": [],
+    "rating": 3.43,
+    "reviewCount": 7
+  },
+  {
+    "id": "p195",
+    "slug": "simsek-muhafizi-sayi-1-ilk-baski-p195",
+    "title": "Şimşek Muhafızı Sayı 1 (İlk Baskı)",
+    "description": "Şimşek Muhafızı serisinin koleksiyoncuların aradığı ilk sayısı, ilk baskı.",
+    "price": 600,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p195",
+      "/images/cover/p195?v=2",
+      "/images/cover/p195?v=3"
+    ],
+    "categoryId": "c27",
+    "brandId": "b02",
+    "seriesName": "Şimşek Muhafızı",
+    "author": "Ahmet Karaca",
+    "illustrator": "Ece Tuna",
+    "pageCount": 293,
+    "isbn": "978-605-47-2324-4",
+    "publishedAt": "2025-09-11",
+    "stock": 36,
+    "tags": [
+      "limitli"
+    ],
+    "variants": [],
+    "rating": 3.64,
+    "reviewCount": 14
+  },
+  {
+    "id": "p196",
+    "slug": "yorunge-9-sayi-1-ilk-baski-p196",
+    "title": "Yörünge 9 Sayı 1 (İlk Baskı)",
+    "description": "Yörünge 9 serisinin koleksiyoncuların aradığı ilk sayısı, ilk baskı.",
+    "price": 640,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p196",
+      "/images/cover/p196?v=2",
+      "/images/cover/p196?v=3"
+    ],
+    "categoryId": "c27",
+    "brandId": "b07",
+    "seriesName": "Yörünge 9",
+    "author": "Can Özdemir",
+    "illustrator": "İrem Koç",
+    "pageCount": 235,
+    "isbn": "978-605-45-6061-3",
+    "publishedAt": "2025-06-24",
+    "stock": 75,
+    "tags": [
+      "limitli"
+    ],
+    "variants": [],
+    "rating": 3.79,
+    "reviewCount": 14
+  },
+  {
+    "id": "p197",
+    "slug": "sisli-konak-sayi-1-ilk-baski-p197",
+    "title": "Sisli Konak Sayı 1 (İlk Baskı)",
+    "description": "Sisli Konak serisinin koleksiyoncuların aradığı ilk sayısı, ilk baskı.",
+    "price": 520,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p197",
+      "/images/cover/p197?v=2",
+      "/images/cover/p197?v=3"
+    ],
+    "categoryId": "c27",
+    "brandId": "b06",
+    "seriesName": "Sisli Konak",
+    "author": "Tolga Er",
+    "illustrator": "Pelin Çakır",
+    "pageCount": 285,
+    "isbn": "978-605-57-7124-5",
+    "publishedAt": "2024-03-29",
+    "stock": 37,
+    "tags": [
+      "limitli"
+    ],
+    "variants": [],
+    "rating": 4.15,
+    "reviewCount": 13
+  },
+  {
+    "id": "p198",
+    "slug": "demir-kanat-ciltli-ozel-edisyon-p198",
+    "title": "Demir Kanat Ciltli Özel Edisyon",
+    "description": "Demir Kanat serisinin ilk üç cildi, ciltli kapak, büyük boy ve eskiz ekleriyle.",
+    "price": 1350,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p198",
+      "/images/cover/p198?v=2",
+      "/images/cover/p198?v=3"
+    ],
+    "categoryId": "c29",
+    "brandId": "b09",
+    "seriesName": "Demir Kanat",
+    "author": "Kerem Aydın",
+    "illustrator": "Selin Oral",
+    "pageCount": 59,
+    "isbn": "978-605-35-3179-8",
+    "publishedAt": "2025-03-12",
+    "stock": 62,
+    "tags": [
+      "dukkan-ozel",
+      "kargo-bedava"
+    ],
+    "variants": [],
+    "rating": 4,
+    "reviewCount": 10
+  },
+  {
+    "id": "p199",
+    "slug": "galata-dedektifi-ciltli-ozel-edisyon-p199",
+    "title": "Galata Dedektifi Ciltli Özel Edisyon",
+    "description": "Galata Dedektifi serisinin ilk üç cildi, ciltli kapak, büyük boy ve eskiz ekleriyle.",
+    "price": 750,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p199",
+      "/images/cover/p199?v=2",
+      "/images/cover/p199?v=3"
+    ],
+    "categoryId": "c29",
+    "brandId": "b09",
+    "seriesName": "Galata Dedektifi",
+    "author": "Murat Bilgin",
+    "illustrator": "Aslı Yurt",
+    "pageCount": 220,
+    "isbn": "978-605-92-7349-4",
+    "publishedAt": "2024-12-28",
+    "stock": 7,
+    "tags": [
+      "dukkan-ozel"
+    ],
+    "variants": [],
+    "rating": 5,
+    "reviewCount": 1
+  },
+  {
+    "id": "p200",
+    "slug": "ejderha-vadisi-ciltli-ozel-edisyon-p200",
+    "title": "Ejderha Vadisi Ciltli Özel Edisyon",
+    "description": "Ejderha Vadisi serisinin ilk üç cildi, ciltli kapak, büyük boy ve eskiz ekleriyle.",
+    "price": 1050,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p200",
+      "/images/cover/p200?v=2",
+      "/images/cover/p200?v=3"
+    ],
+    "categoryId": "c29",
+    "brandId": "b09",
+    "seriesName": "Ejderha Vadisi",
+    "author": "Berk Şahin",
+    "illustrator": "Duru Taş",
+    "pageCount": 257,
+    "isbn": "978-605-63-2041-1",
+    "publishedAt": "2025-12-03",
+    "stock": 57,
+    "tags": [
+      "dukkan-ozel"
+    ],
+    "variants": [],
+    "rating": 3.85,
+    "reviewCount": 13
+  },
+  {
+    "id": "p201",
+    "slug": "gece-bekcisi-ciltli-ozel-edisyon-p201",
+    "title": "Gece Bekçisi Ciltli Özel Edisyon",
+    "description": "Gece Bekçisi serisinin ilk üç cildi, ciltli kapak, büyük boy ve eskiz ekleriyle.",
+    "price": 1080,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p201",
+      "/images/cover/p201?v=2",
+      "/images/cover/p201?v=3"
+    ],
+    "categoryId": "c29",
+    "brandId": "b09",
+    "seriesName": "Gece Bekçisi",
+    "author": "Zeynep Arslan",
+    "illustrator": "Burak Şen",
+    "pageCount": 48,
+    "isbn": "978-605-65-2585-7",
+    "publishedAt": "2025-06-11",
+    "stock": 29,
+    "tags": [
+      "dukkan-ozel"
+    ],
+    "variants": [],
+    "rating": 4,
+    "reviewCount": 9
+  },
+  {
+    "id": "p202",
+    "slug": "kizil-pence-sayi-1-bos-kapak-p202",
+    "title": "Kızıl Pençe Sayı 1 Boş Kapak",
+    "description": "Kızıl Pençe serisinin ilk sayısı; kapağı çizim için beyaz bırakılmıştır.",
+    "price": 210,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p202",
+      "/images/cover/p202?v=2",
+      "/images/cover/p202?v=3"
+    ],
+    "categoryId": "c30",
+    "brandId": "b09",
+    "seriesName": "Kızıl Pençe",
+    "author": "Deniz Yalçın",
+    "illustrator": "Mert Ekinci",
+    "pageCount": 274,
+    "isbn": "978-605-74-7571-3",
+    "publishedAt": "2024-09-06",
+    "stock": 78,
+    "tags": [
+      "dukkan-ozel"
+    ],
+    "variants": [],
+    "rating": 4,
+    "reviewCount": 7
+  },
+  {
+    "id": "p203",
+    "slug": "simsek-muhafizi-sayi-1-bos-kapak-p203",
+    "title": "Şimşek Muhafızı Sayı 1 Boş Kapak",
+    "description": "Şimşek Muhafızı serisinin ilk sayısı; kapağı çizim için beyaz bırakılmıştır.",
+    "price": 190,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p203",
+      "/images/cover/p203?v=2",
+      "/images/cover/p203?v=3"
+    ],
+    "categoryId": "c30",
+    "brandId": "b09",
+    "seriesName": "Şimşek Muhafızı",
+    "author": "Ahmet Karaca",
+    "illustrator": "Ece Tuna",
+    "pageCount": 161,
+    "isbn": "978-605-75-5945-7",
+    "publishedAt": "2024-04-12",
+    "stock": 55,
+    "tags": [
+      "dukkan-ozel"
+    ],
+    "variants": [],
+    "rating": 3.4,
+    "reviewCount": 10
+  },
+  {
+    "id": "p204",
+    "slug": "kayip-koloni-sayi-1-bos-kapak-p204",
+    "title": "Kayıp Koloni Sayı 1 Boş Kapak",
+    "description": "Kayıp Koloni serisinin ilk sayısı; kapağı çizim için beyaz bırakılmıştır.",
+    "price": 210,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p204",
+      "/images/cover/p204?v=2",
+      "/images/cover/p204?v=3"
+    ],
+    "categoryId": "c30",
+    "brandId": "b09",
+    "seriesName": "Kayıp Koloni",
+    "author": "Elif Demir",
+    "illustrator": "Onur Kaya",
+    "pageCount": 157,
+    "isbn": "978-605-55-5737-3",
+    "publishedAt": "2024-03-06",
+    "stock": 16,
+    "tags": [
+      "dukkan-ozel"
+    ],
+    "variants": [],
+    "rating": 4,
+    "reviewCount": 4
+  },
+  {
+    "id": "p205",
+    "slug": "run-tasi-sayi-1-bos-kapak-p205",
+    "title": "Rün Taşı Sayı 1 Boş Kapak",
+    "description": "Rün Taşı serisinin ilk sayısı; kapağı çizim için beyaz bırakılmıştır.",
+    "price": 220,
+    "oldPrice": null,
+    "discountRate": 0,
+    "images": [
+      "/images/cover/p205",
+      "/images/cover/p205?v=2",
+      "/images/cover/p205?v=3"
+    ],
+    "categoryId": "c30",
+    "brandId": "b09",
+    "seriesName": "Rün Taşı",
+    "author": "Ceren Avcı",
+    "illustrator": "Arda Yıldız",
+    "pageCount": 226,
+    "isbn": "978-605-33-7463-2",
+    "publishedAt": "2025-09-26",
+    "stock": 32,
+    "tags": [
+      "dukkan-ozel"
+    ],
+    "variants": [],
+    "rating": 3.5,
+    "reviewCount": 10
   }
 ]

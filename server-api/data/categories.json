@@ -1,12 +1,21 @@
 [
   {
+    "id": "c04",
+    "slug": "ozel-urunler",
+    "name": "Özel Ürünler",
+    "parentId": null,
+    "description": "Dükkana özel baskılar, özel edisyonlar ve imzalı kitaplar.",
+    "image": "/images/category/c04",
+    "productCount": 20
+  },
+  {
     "id": "c01",
     "slug": "cizgi-roman",
     "name": "Çizgi Romanlar",
     "parentId": null,
     "description": "Süper kahramandan korkuya tüm çizgi romanlar.",
     "image": "/images/category/c01",
-    "productCount": 76
+    "productCount": 98
   },
   {
     "id": "c02",
@@ -15,7 +24,7 @@
     "parentId": null,
     "description": "Japon mangası ve Kore manhwası.",
     "image": "/images/category/c02",
-    "productCount": 41
+    "productCount": 79
   },
   {
     "id": "c03",
@@ -27,13 +36,40 @@
     "productCount": 8
   },
   {
-    "id": "c04",
-    "slug": "ozel-urunler",
-    "name": "Özel Ürünler",
-    "parentId": null,
-    "description": "İmzalı kitaplar ve dükkana özel varyant kapaklar.",
-    "image": "/images/category/c04",
-    "productCount": 12
+    "id": "c15",
+    "slug": "marmara-dukkan-ozel",
+    "name": "Marmara Dükkan Özel",
+    "parentId": "c04",
+    "description": "Yalnızca bu dükkana özel, limitli varyant kapaklar.",
+    "image": "/images/category/c15",
+    "productCount": 6
+  },
+  {
+    "id": "c29",
+    "slug": "ozel-edisyonlar",
+    "name": "Özel Edisyonlar",
+    "parentId": "c04",
+    "description": "Ciltli, büyük boy ve ek içerikli özel baskılar.",
+    "image": "/images/category/c29",
+    "productCount": 4
+  },
+  {
+    "id": "c14",
+    "slug": "imzali-cizgi-romanlar",
+    "name": "İmzalı Çizgi Romanlar",
+    "parentId": "c04",
+    "description": "Yazar ve çizer imzalı sınırlı kopyalar.",
+    "image": "/images/category/c14",
+    "productCount": 6
+  },
+  {
+    "id": "c30",
+    "slug": "bos-kapaklar",
+    "name": "Boş Kapaklar",
+    "parentId": "c04",
+    "description": "Çizim yapılmak için beyaz bırakılmış kapaklı sayılar.",
+    "image": "/images/category/c30",
+    "productCount": 4
   },
   {
     "id": "c05",
@@ -42,10 +78,11 @@
     "parentId": "c01",
     "description": "Kahramanlık destanlarının evi.",
     "image": "/images/category/c05",
-    "productCount": 11,
+    "productCount": 14,
     "seriesNames": [
       "Demir Kanat",
-      "Kızıl Pençe"
+      "Kızıl Pençe",
+      "Bozkır Kartalı"
     ]
   },
   {
@@ -55,10 +92,24 @@
     "parentId": "c01",
     "description": "Modern süper kahraman hikayeleri.",
     "image": "/images/category/c06",
-    "productCount": 11,
+    "productCount": 14,
     "seriesNames": [
       "Şimşek Muhafızı",
-      "Gece Bekçisi"
+      "Gece Bekçisi",
+      "Cam Kule"
+    ]
+  },
+  {
+    "id": "c10",
+    "slug": "bagimsiz",
+    "name": "Bağımsız",
+    "parentId": "c01",
+    "description": "Tek ciltlik, edebi grafik romanlar.",
+    "image": "/images/category/c10",
+    "productCount": 6,
+    "seriesNames": [
+      "Son Tren",
+      "Kâğıt Şehir"
     ]
   },
   {
@@ -101,17 +152,44 @@
     ]
   },
   {
-    "id": "c10",
-    "slug": "bagimsiz",
-    "name": "Bağımsız",
+    "id": "c23",
+    "slug": "uzay-kacaklari",
+    "name": "Uzay Kaçakları",
     "parentId": "c01",
-    "description": "Tek ciltlik, edebi grafik romanlar.",
-    "image": "/images/category/c10",
-    "productCount": 6,
-    "seriesNames": [
-      "Son Tren",
-      "Kâğıt Şehir"
-    ]
+    "description": "Galaksiler arası kaçan iki tuhaf kahramanın komik maceraları.",
+    "menuStyle": "image",
+    "image": "/images/category/c23",
+    "productCount": 3
+  },
+  {
+    "id": "c24",
+    "slug": "barbar-ve-kilic",
+    "name": "Barbar ve Kılıç",
+    "parentId": "c01",
+    "description": "Kılıç ve büyü dolu, eski çağlarda geçen maceralar.",
+    "menuStyle": "text",
+    "image": "/images/category/c24",
+    "productCount": 3
+  },
+  {
+    "id": "c25",
+    "slug": "kara-etiket",
+    "name": "Kara Etiket",
+    "parentId": "c01",
+    "description": "Yetişkin okurlar için karanlık ve sert hikayeler.",
+    "menuStyle": "text",
+    "image": "/images/category/c25",
+    "productCount": 3
+  },
+  {
+    "id": "c26",
+    "slug": "mahalle-cetesi",
+    "name": "Mahalle Çetesi",
+    "parentId": "c01",
+    "description": "Küçük bir kasabada geçen klasik gençlik hikayeleri.",
+    "menuStyle": "text",
+    "image": "/images/category/c26",
+    "productCount": 3
   },
   {
     "id": "c16",
@@ -119,12 +197,9 @@
     "name": "Avrupa",
     "parentId": "c01",
     "description": "Avrupa çizgi roman geleneğinden albümler.",
+    "menuStyle": "image",
     "image": "/images/category/c16",
-    "productCount": 6,
-    "seriesNames": [
-      "Liman Kenti",
-      "Kuzey Rüzgârı"
-    ]
+    "productCount": 6
   },
   {
     "id": "c17",
@@ -132,13 +207,37 @@
     "name": "Yerli Yazar/Çizer",
     "parentId": "c01",
     "description": "Türk yazar ve çizerlerin eserleri.",
+    "menuStyle": "image",
     "image": "/images/category/c17",
-    "productCount": 15,
-    "seriesNames": [
-      "Galata Dedektifi",
-      "Akıncı Tolga",
-      "Boğaziçi Bekçileri"
-    ]
+    "productCount": 15
+  },
+  {
+    "id": "c27",
+    "slug": "kilit-sayilar",
+    "name": "Kilit Sayılar",
+    "parentId": "c01",
+    "description": "Koleksiyoncuların aradığı ilk baskı ve önemli sayılar.",
+    "menuStyle": "image",
+    "image": "/images/category/c27",
+    "productCount": 4
+  },
+  {
+    "id": "c31",
+    "slug": "safak-muhafizlari",
+    "name": "Şafak Muhafızları",
+    "parentId": "c02",
+    "description": "Güneşi geri getirmek için yola çıkan dört muhafız.",
+    "image": "/images/category/c31",
+    "productCount": 3
+  },
+  {
+    "id": "c32",
+    "slug": "siradan-kahraman",
+    "name": "Sıradan Kahraman",
+    "parentId": "c02",
+    "description": "Hiçbir gücü olmayan bir kahraman okulunun öğrencisi.",
+    "image": "/images/category/c32",
+    "productCount": 3
   },
   {
     "id": "c11",
@@ -148,6 +247,51 @@
     "description": "Kılıç ustası olmak isteyen bir köylü çocuğun hikayesi.",
     "image": "/images/category/c11",
     "productCount": 8
+  },
+  {
+    "id": "c33",
+    "slug": "bes-mevsim",
+    "name": "Beş Mevsim",
+    "parentId": "c02",
+    "description": "Bir yılda beş mevsim yaşayan büyülü bir köy.",
+    "image": "/images/category/c33",
+    "productCount": 2
+  },
+  {
+    "id": "c34",
+    "slug": "kirik-yumruk",
+    "name": "Kırık Yumruk",
+    "parentId": "c02",
+    "description": "Zorbalığa karşı dövüşmeyi öğrenen bir lise öğrencisi.",
+    "image": "/images/category/c34",
+    "productCount": 3
+  },
+  {
+    "id": "c35",
+    "slug": "ring-sinifi",
+    "name": "Ring Sınıfı",
+    "parentId": "c02",
+    "description": "Dövüş sanatları okulunda bir yıl.",
+    "image": "/images/category/c35",
+    "productCount": 2
+  },
+  {
+    "id": "c36",
+    "slug": "cadi-kovucu",
+    "name": "Cadı Kovucu",
+    "parentId": "c02",
+    "description": "Cadı avcılarının son çırağı.",
+    "image": "/images/category/c36",
+    "productCount": 2
+  },
+  {
+    "id": "c37",
+    "slug": "mercan-cocuklar",
+    "name": "Mercan Çocuklar",
+    "parentId": "c02",
+    "description": "Denizin dibindeki şehirde büyüyen çocuklar.",
+    "image": "/images/category/c37",
+    "productCount": 2
   },
   {
     "id": "c18",
@@ -168,6 +312,15 @@
     "productCount": 6
   },
   {
+    "id": "c38",
+    "slug": "gece-kusu",
+    "name": "Gece Kuşu",
+    "parentId": "c02",
+    "description": "Geceleri şarkı söyleyen gizemli bir kız.",
+    "image": "/images/category/c38",
+    "productCount": 2
+  },
+  {
     "id": "c20",
     "slug": "kedi-kafe-gunlukleri",
     "name": "Kedi Kafe Günlükleri",
@@ -175,6 +328,42 @@
     "description": "Küçük bir kedi kafesinde geçen sıcacık günler.",
     "image": "/images/category/c20",
     "productCount": 4
+  },
+  {
+    "id": "c39",
+    "slug": "kayip-ruhlar-oteli",
+    "name": "Kayıp Ruhlar Oteli",
+    "parentId": "c02",
+    "description": "Dağdaki eski otelde misafir olan hayaletler.",
+    "image": "/images/category/c39",
+    "productCount": 2
+  },
+  {
+    "id": "c40",
+    "slug": "sessiz-kiz-mio",
+    "name": "Sessiz Kız Mio",
+    "parentId": "c02",
+    "description": "Konuşmaktan çekinen Mio'nun yüz arkadaş edinme planı.",
+    "image": "/images/category/c40",
+    "productCount": 3
+  },
+  {
+    "id": "c41",
+    "slug": "ayna-otesi",
+    "name": "Ayna Ötesi",
+    "parentId": "c02",
+    "description": "Aynadaki yansımasıyla yer değiştiren bir öğrenci.",
+    "image": "/images/category/c41",
+    "productCount": 2
+  },
+  {
+    "id": "c42",
+    "slug": "yalniz-samuray",
+    "name": "Yalnız Samuray",
+    "parentId": "c02",
+    "description": "Efendisini kaybetmiş bir samurayın yolculuğu.",
+    "image": "/images/category/c42",
+    "productCount": 3
   },
   {
     "id": "c12",
@@ -186,6 +375,33 @@
     "productCount": 6
   },
   {
+    "id": "c43",
+    "slug": "masal-diyari",
+    "name": "Masal Diyarı",
+    "parentId": "c02",
+    "description": "Masal kitabının içine düşen bir kütüphaneci.",
+    "image": "/images/category/c43",
+    "productCount": 2
+  },
+  {
+    "id": "c44",
+    "slug": "zar-oyunu",
+    "name": "Zar Oyunu",
+    "parentId": "c02",
+    "description": "Büyük ödüllü bir yalan ve strateji yarışması.",
+    "image": "/images/category/c44",
+    "productCount": 2
+  },
+  {
+    "id": "c45",
+    "slug": "zombi-tatili",
+    "name": "Zombi Tatili",
+    "parentId": "c02",
+    "description": "Zombi salgınını tatil gibi yaşayan bir ofis çalışanı.",
+    "image": "/images/category/c45",
+    "productCount": 3
+  },
+  {
     "id": "c21",
     "slug": "seviye-sifir",
     "name": "Seviye Sıfır",
@@ -193,6 +409,15 @@
     "description": "Seviyesi hiç artmayan bir oyuncunun gizli yeteneği.",
     "image": "/images/category/c21",
     "productCount": 5
+  },
+  {
+    "id": "c46",
+    "slug": "ilk-ask-mektubu",
+    "name": "İlk Aşk Mektubu",
+    "parentId": "c02",
+    "description": "Yanlış kişiye ulaşan bir aşk mektubu.",
+    "image": "/images/category/c46",
+    "productCount": 2
   },
   {
     "id": "c22",
@@ -204,30 +429,21 @@
     "productCount": 5
   },
   {
-    "id": "c13",
-    "slug": "kutulu-setler",
-    "name": "Kutulu Setler",
+    "id": "c28",
+    "slug": "manga-setleri",
+    "name": "Manga Setleri",
     "parentId": "c03",
-    "description": "Özel kutusuyla gelen seri setleri.",
+    "description": "Manga serilerinin tüm ciltleri özel kutusunda.",
+    "image": "/images/category/c28",
+    "productCount": 3
+  },
+  {
+    "id": "c13",
+    "slug": "cizgi-roman-setleri",
+    "name": "Çizgi Roman Setleri",
+    "parentId": "c03",
+    "description": "Çizgi roman serilerinin tüm ciltleri özel kutusunda.",
     "image": "/images/category/c13",
-    "productCount": 8
-  },
-  {
-    "id": "c14",
-    "slug": "imzali-kitaplar",
-    "name": "İmzalı Kitaplar",
-    "parentId": "c04",
-    "description": "Yazar ve çizer imzalı sınırlı kopyalar.",
-    "image": "/images/category/c14",
-    "productCount": 6
-  },
-  {
-    "id": "c15",
-    "slug": "varyant-kapaklar",
-    "name": "Varyant Kapaklar",
-    "parentId": "c04",
-    "description": "Dükkana özel, limitli varyant kapaklar.",
-    "image": "/images/category/c15",
-    "productCount": 6
+    "productCount": 5
   }
 ]

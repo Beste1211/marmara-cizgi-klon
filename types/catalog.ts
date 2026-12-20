@@ -49,6 +49,8 @@ export interface Category {
   productCount: number
   /** Yalnızca yayınevi kategorilerinde: açılır menüde gösterilen seri adları */
   seriesNames?: string[]
+  /** Masaüstü açılır menüde seri listesi olmayan kategorinin görselli mi yazılı mı gösterileceği */
+  menuStyle?: 'image' | 'text'
 }
 
 export interface Brand {
