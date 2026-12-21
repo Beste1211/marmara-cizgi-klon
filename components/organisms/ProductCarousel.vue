@@ -30,16 +30,48 @@ function goPage(i: number): void {
   const el = track.value
   if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' })
 }
+// Hedefteki gibi şerit 5 sn'de bir, bir ürün kadar kendiliğinden kayar; sona gelince başa döner.
+// Fare üzerindeyken, klavye odağı içerideyken veya sekme gizliyken durur; "hareketi azalt" ayarında hiç çalışmaz.
+const paused = ref(false)
+let timer: ReturnType<typeof setInterval> | undefined
+let startDelay: ReturnType<typeof setTimeout> | undefined
+function step(): void {
+  const el = track.value
+  if (!el || paused.value || document.hidden) return
+  if (el.scrollWidth - el.clientWidth < 4) return
+  const slide = el.querySelector<HTMLElement>('.carousel__slide')
+  const gap = parseFloat(getComputedStyle(el).columnGap) || 0
+  const width = (slide?.offsetWidth ?? el.clientWidth) + gap
+  if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) el.scrollTo({ left: 0, behavior: 'smooth' })
+  else el.scrollBy({ left: width, behavior: 'smooth' })
+}
+
 onMounted(() => {
   measure()
   window.addEventListener('resize', measure)
+  // Şeritler hep birlikte kaymasın diye her biri 0–2 sn arası farklı zamanda başlar
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    startDelay = setTimeout(() => { timer = setInterval(step, 5000) }, Math.random() * 2000)
+  }
 })
-onBeforeUnmount(() => window.removeEventListener('resize', measure))
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', measure)
+  clearTimeout(startDelay)
+  clearInterval(timer)
+})
 watch(() => props.products, () => nextTick(measure))
 </script>
 
 <template>
-  <section class="carousel" :class="{ 'carousel--tablet-2': tabletColumns === 2 }" :aria-labelledby="headingId">
+  <section
+    class="carousel"
+    :class="{ 'carousel--tablet-2': tabletColumns === 2 }"
+    :aria-labelledby="headingId"
+    @mouseenter="paused = true"
+    @mouseleave="paused = false"
+    @focusin="paused = true"
+    @focusout="paused = false"
+  >
     <header class="carousel__head">
       <h2 :id="headingId" class="carousel__title">{{ title }}</h2>
       <BaseLink v-if="moreLink" :to="moreLink" variant="underline" class="carousel__more">Tümünü Gör</BaseLink>
