@@ -204,7 +204,8 @@ değildir ve sayfanın başında bu açıkça yazar. İletişim bilgileri uydurm
 - `npm run typecheck`: hata yok. Kodda `any`, `@ts-ignore` veya `@ts-nocheck` yok.
 - `nuxt build` (API çalışırken): başarılı; 9 SSG sayfası prerender edildi. Production sunucusunda 11 rota doğru
   durum koduyla geldi (200 / 404), hata yığını sızmadı; 11 istemci gezintisinde JS hatası ve hidrasyon uyarısı yok.
-- `nuxt generate` (API çalışırken): başarılı; 354 rota (177 HTML + payload; 6. adımda yeniden çalıştırıldı, 190 HTML), 131 ürün sayfasının hepsi üretildi.
+- `nuxt generate` (API çalışırken): başarılı; 573 rota (294 HTML + payload), 205 ürün sayfasının hepsi üretildi.
+  Arama sonuçları (`/arama?q=…`) sorguya bağlı SSR sayfası olduğundan ön üretim taramasının dışında tutulur (`nitro.prerender.ignore`).
 - Build çıktısında bir Nitro uyarısı var (`cache-driver.js ... treating it as an external dependency`).
   Nuxt'un kendi iç dosyasıyla ilgili; build ve çalışan sunucu etkilenmedi.
 
