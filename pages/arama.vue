@@ -20,7 +20,7 @@ const { filters, sort } = listing
 
 const noResultTitle = computed(() => `"${term.value}" için sonuç bulunamadı`)
 
-const brandOptions = computed<FilterOption[]>(() => catalog.brands.map((b) => ({ label: b.name, value: b.slug })))
+const brandOptions = computed<FilterOption[]>(() => listing.brandOptionsFrom(catalog.brands))
 
 useSeoMeta({
   title: () => (term.value ? `"${term.value}" araması` : 'Arama'),

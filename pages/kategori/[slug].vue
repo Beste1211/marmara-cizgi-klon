@@ -26,7 +26,7 @@ if (detailError.value?.statusCode === 404) {
 const listing = await useProductListing({ key: `kategori-urunler-${slug}`, fixed: () => ({ category: slug }) })
 const { filters, sort } = listing
 
-const brandOptions = computed<FilterOption[]>(() => catalog.brands.map((b) => ({ label: b.name, value: b.slug })))
+const brandOptions = computed<FilterOption[]>(() => listing.brandOptionsFrom(catalog.brands))
 
 /** Ana kategoride alt kategoriler; alt kategoride kardeş kategoriler + üst kategoriye dönüş */
 const subcategories = computed<NavLink[]>(() => {

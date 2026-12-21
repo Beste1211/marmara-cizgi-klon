@@ -93,5 +93,6 @@ function clearAll(): void {
 .filters :deep(.price-range__row .base-input) { flex: 1 1 40%; min-width: 0; }
 .filters :deep(.price-range__row > .btn) { flex: 1 1 100%; width: 100%; }
 .filters__radios { font-size: 14px; }
+.filters :deep(.filter-group__count) { font-size: inherit; color: inherit; }
 .filters :deep(.filter-group__list .base-checkbox), .filters :deep(.filters__section .base-checkbox) { font-size: 14px; }
 </style>

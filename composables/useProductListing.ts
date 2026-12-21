@@ -4,7 +4,7 @@
 // - URL değişince useAsyncData yeniden çalışır; SSR'de ilk istek sunucuda yapılır (paylaşılabilir/indekslenebilir URL).
 // - Geçersiz URL değerleri (sort=abc, page=-1) API'ye gönderilmeden temizlenir; böylece kullanıcı 400 hatası görmez.
 import type { LocationQuery, LocationQueryValue } from 'vue-router'
-import type { ListingFilters, PaginatedResponse, Product, SortOption } from '~/types'
+import type { FilterOption, ListingFilters, PaginatedResponse, Product, SortOption } from '~/types'
 import type { QueryParams } from './useApi'
 
 const SORTS: readonly SortOption[] = ['onerilen', 'fiyat-artan', 'fiyat-azalan', 'yeni', 'cok-satan', 'indirim']
@@ -136,8 +136,21 @@ export async function useProductListing(options: ProductListingOptions) {
 
   const products = computed(() => data.value?.data ?? [])
   const meta = computed(() => data.value?.meta ?? null)
+  /** Marka slug'ı → ürün sayısı (filtre panelindeki "Marka (12)" sayıları) */
+  const brandCounts = computed<Record<string, number>>(() => data.value?.facets?.brands ?? {})
+  /**
+   * Filtre panelindeki marka seçenekleri: hedefteki gibi yalnızca bu listede ürünü olan markalar, yanında ürün sayısı.
+   * Seçili bir marka sayısı 0 olsa da listede kalır (kullanıcı işaretini kaldırabilsin diye).
+   */
+  function brandOptionsFrom(brands: ReadonlyArray<{ name: string; slug: string }>): FilterOption[] {
+    const counts = brandCounts.value
+    const selected = filters.value.brands
+    return brands
+      .filter((b) => (counts[b.slug] ?? 0) > 0 || selected.includes(b.slug))
+      .map((b) => ({ label: b.name, value: b.slug, count: counts[b.slug] ?? 0 }))
+  }
   const pending = computed(() => status.value === 'pending')
   const errorMessage = computed(() => (error.value ? apiErrorMessage(error.value) : null))
 
-  return { filters, sort, page, setPage, activeFilterCount, clearFilters, products, meta, pending, error, errorMessage, refresh }
+  return { filters, sort, page, setPage, activeFilterCount, clearFilters, products, meta, brandCounts, brandOptionsFrom, pending, error, errorMessage, refresh }
 }

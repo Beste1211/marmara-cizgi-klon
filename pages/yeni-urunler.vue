@@ -8,7 +8,7 @@ const catalog = useCatalogStore()
 const listing = await useProductListing({ key: 'yeni-urunler', fixed: () => ({ tag: 'yeni' }), defaultSort: 'yeni' })
 const { filters, sort } = listing
 
-const brandOptions = computed<FilterOption[]>(() => catalog.brands.map((b) => ({ label: b.name, value: b.slug })))
+const brandOptions = computed<FilterOption[]>(() => listing.brandOptionsFrom(catalog.brands))
 
 useSeoMeta({
   title: 'Yeni Ürünler',

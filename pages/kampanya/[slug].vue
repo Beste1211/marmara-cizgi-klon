@@ -25,7 +25,7 @@ if (campaignError.value?.statusCode === 404) {
 const listing = await useProductListing({ key: `kampanya-urunler-${slug}`, fixed: () => ({ campaign: slug }), defaultSort: 'indirim' })
 const { filters, sort } = listing
 
-const brandOptions = computed<FilterOption[]>(() => catalog.brands.map((b) => ({ label: b.name, value: b.slug })))
+const brandOptions = computed<FilterOption[]>(() => listing.brandOptionsFrom(catalog.brands))
 const status = computed(() => (campaign.value ? campaignStatus(campaign.value) : 'aktif'))
 
 function retry(): void {
