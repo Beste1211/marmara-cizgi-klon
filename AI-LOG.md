@@ -224,3 +224,11 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Yöntem:** Hedefin misafir sepetine bir ürün elle eklendi; sepet sayfası 753, 768, 1000 ve 1200 px'te incelendi, ardından ürün silindi (sepet yeniden boş). Kazıma yok.
 - **Bulunan farklar ve çıktı:** Hedefte 992 px ve üzeri tablo; 768–991 px arasında iki sütun korunuyor (sağ sütun 160 px), ürünler tablo yerine kart; 768 px altında tek sütun ve altta sabit "Genel Toplam / Satın Al" çubuğu. Bizde 1024 px altında her şey alt alta diziliyordu → `pages/sepet.vue` ve `CartLineItem` bu üç düzene göre düzenlendi.
 - **Değerlendirme:** Typecheck 0 hata; 753/768/1280 px'te tarayıcıda denendi, konsol temiz.
+
+## #26 — Banner büyüme efekti ve şeritlerin otomatik kayması
+- **Tarih:** 2026-12-21
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **İstem (özet, kullanıcının sözleriyle):** "en üstteki şeyin ve kitapların üzerine böyle mouse'u yaklaştırdığımda büyümüyor. Ve mesela aşağı doğru indiğimde kitaplar, mesela indirimli setler kaymıyor yana doğru. Hedef sitede kayıyor."
+- **Yöntem:** Hedef ana sayfa 768 px'te elle incelendi; hover sırasında hesaplanan `transform` / `opacity` değerleri ve şeritlerin kayma konumu 12 sn boyunca ölçüldü (kazıma yok).
+- **Bulunan farklar ve çıktı:** (1) Hedefte banner ve tanıtım afişi resimleri hover'da 0,5 sn'de `scale(1.05)` büyüyor → `HeroCarousel` ve ana sayfa afişine eklendi. (2) Hedefte kitap kartları büyümüyor, resim yarı saydam oluyor; bizde bu etki tablet genişliğinde kapalıydı → açıldı (dokunmatik cihazlarda yine kapalı). (3) Hedefte ürün şeritleri birkaç saniyede bir, bir ürün kadar kendiliğinden kayıyor → `ProductCarousel`'e 5 sn'lik otomatik kayma eklendi; sona gelince başa döner, fare üzerindeyken / odak içerideyken / sekme gizliyken durur, "hareketi azalt" ayarında çalışmaz.
+- **Değerlendirme:** Typecheck 0 hata; 768 px'te tarayıcıda ölçüldü (her 5 sn'de 245 px kayma, hover'da durma, banner'da scale 1.05), konsol temiz.
