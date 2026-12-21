@@ -34,7 +34,7 @@ function apply(): void {
 
 <template>
   <section class="price-range">
-    <h3 class="price-range__title">FİYAT</h3>
+    <h3 class="price-range__title">Fiyat</h3>
     <form class="price-range__row" @submit.prevent="apply">
       <BaseInput v-model="minText" inputmode="decimal" placeholder="En az" aria-label="En düşük fiyat" />
       <span aria-hidden="true">–</span>

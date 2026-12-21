@@ -61,10 +61,10 @@ const inStock = computed({
   set: (v: boolean) => (filters.value = { ...filters.value, inStock: v }),
 })
 
-// Masaüstünde panel sayfa içinde açılır; tablet/mobilde çekmece kullanılır
+// Hedefteki gibi 768 px ve üstünde panel düğmenin altında sayfa içinde açılır; telefonda tam ekran çekmece kullanılır
 const panelOpen = ref(false)
 function toggleFilters(): void {
-  if (window.matchMedia('(max-width: 1023px)').matches) ui.openDrawer('mobile-filter')
+  if (window.matchMedia('(max-width: 767px)').matches) ui.openDrawer('mobile-filter')
   else panelOpen.value = !panelOpen.value
 }
 </script>
@@ -92,7 +92,7 @@ function toggleFilters(): void {
       <div v-if="panelOpen" class="listing__panel">
         <FilterSidebar v-model="filters" :brand-options="brandOptions" :subcategories="subcategories" :hide="hide">
           <template #actions>
-            <BaseButton variant="secondary" block @click="panelOpen = false">Seçimi Filtrele</BaseButton>
+            <BaseButton variant="accent" block @click="panelOpen = false">Seçimi Filtrele</BaseButton>
           </template>
         </FilterSidebar>
       </div>
@@ -183,20 +183,25 @@ function toggleFilters(): void {
   min-width: 220px;
   max-height: 100%;
   overflow-y: auto;
-  padding: 0 14px 14px;
-  background: #fff;
-  border: 1px solid var(--c-border);
 }
-.listing__main.is-dimmed { opacity: 0.35; pointer-events: none; }
+/* Hedef: panel açıkken ürünlerin üzerine %80 beyaz örtü iner */
+.listing__main.is-dimmed { opacity: 0.2; pointer-events: none; }
 .listing__total { margin: 28px 0 12px; text-align: center; font-size: 13px; }
 
 @media (max-width: 1023px) {
-  .listing__grid-toggle,
+  .listing__grid-toggle { display: none; }
+}
+/* Tablet (yarım ekran): hedefte sıralama + "Stoktakiler" kutusu solda, FİLTRELER düğmesi sağda (≈ %30), panel 190 px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .listing__toolbar { gap: 15px; }
+  .listing__bar { min-height: 40px; gap: 16px; padding: 0 10px; }
+  .listing__filter-btn { width: 31%; min-width: 0; font-size: 12px; padding: 0 18px; }
+  .listing__panel { width: 190px; min-width: 0; }
+}
+/* Telefon: hedef sitedeki gibi yarım genişlikte sıralama kutusu ve FİLTRELER düğmesi; filtreler çekmecede */
+@media (max-width: 767px) {
   .listing__panel { display: none; }
   .listing__main.is-dimmed { opacity: 1; pointer-events: auto; }
-}
-/* Tablet ve mobil: hedef sitedeki gibi yarım genişlikte sıralama kutusu ve FİLTRELER düğmesi */
-@media (max-width: 1023px) {
   .listing__toolbar { gap: 10px; }
   .listing__bar { flex: 1 1 50%; min-width: 0; gap: 0; padding: 0 6px; min-height: 46px; }
   .listing__stock { display: none; }

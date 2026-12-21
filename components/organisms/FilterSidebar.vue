@@ -54,7 +54,7 @@ function clearAll(): void {
       </ul>
     </section>
 
-    <FilterGroup v-if="!hide.includes('brands') && brandOptions.length" v-model="brands" title="Markalar" :options="brandOptions" />
+    <FilterGroup v-if="!hide.includes('brands') && brandOptions.length" v-model="brands" title="Marka" :options="brandOptions" />
 
     <PriceRangeFilter :min="filters.minPrice" :max="filters.maxPrice" @apply="applyPrice" />
 
@@ -75,11 +75,23 @@ function clearAll(): void {
 </template>
 
 <style scoped>
-.filters { display: flex; flex-direction: column; }
-.filters__section { padding: var(--space-3) 0; border-bottom: 1px solid var(--c-border); }
-.filters__title { margin: 0 0 var(--space-2); font-size: 14px; font-weight: 700; }
-.filters__links { list-style: none; margin: 0; padding: 0 0 0 8px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; text-transform: uppercase; }
+/* Hedef: her bölüm ayrı, ince çerçeveli beyaz kutu; başlıklar 16px yarı kalın, aralarında 15px boşluk */
+.filters { display: flex; flex-direction: column; gap: 15px; }
+.filters__section,
+.filters :deep(.filter-group),
+.filters :deep(.price-range) { padding: 14px 15px; border: 1px solid #ebebeb; background: #fff; }
+.filters__title { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.filters__links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.filters :deep(.price-range__title) { font-size: 16px; font-weight: 600; text-transform: none; }
 .filters__radios { display: flex; flex-direction: column; gap: 8px; }
-.filters > .base-button { margin-top: var(--space-4); }
-.filters :deep(.filter-group__head) { text-transform: none; font-weight: 700; font-size: 14px; }
+.filters :deep(.filter-group__head) { text-transform: none; font-weight: 600; font-size: 16px; padding: 0; }
+.filters :deep(.filter-group__head svg) { color: var(--c-accent); }
+.filters :deep(.filter-group__list) { max-height: none; overflow: visible; }
+/* Dar panelde fiyat kutuları yan yana yarım genişlik, uygula düğmesi altta tam genişlik */
+.filters :deep(.price-range__row) { flex-wrap: wrap; }
+.filters :deep(.price-range__row > span) { display: none; }
+.filters :deep(.price-range__row .base-input) { flex: 1 1 40%; min-width: 0; }
+.filters :deep(.price-range__row > .btn) { flex: 1 1 100%; width: 100%; }
+.filters__radios { font-size: 14px; }
+.filters :deep(.filter-group__list .base-checkbox), .filters :deep(.filters__section .base-checkbox) { font-size: 14px; }
 </style>
