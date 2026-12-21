@@ -232,3 +232,9 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Yöntem:** Hedef ana sayfa 768 px'te elle incelendi; hover sırasında hesaplanan `transform` / `opacity` değerleri ve şeritlerin kayma konumu 12 sn boyunca ölçüldü (kazıma yok).
 - **Bulunan farklar ve çıktı:** (1) Hedefte banner ve tanıtım afişi resimleri hover'da 0,5 sn'de `scale(1.05)` büyüyor → `HeroCarousel` ve ana sayfa afişine eklendi. (2) Hedefte kitap kartları büyümüyor, resim yarı saydam oluyor; bizde bu etki tablet genişliğinde kapalıydı → açıldı (dokunmatik cihazlarda yine kapalı). (3) Hedefte ürün şeritleri birkaç saniyede bir, bir ürün kadar kendiliğinden kayıyor → `ProductCarousel`'e 5 sn'lik otomatik kayma eklendi; sona gelince başa döner, fare üzerindeyken / odak içerideyken / sekme gizliyken durur, "hareketi azalt" ayarında çalışmaz.
 - **Değerlendirme:** Typecheck 0 hata; 768 px'te tarayıcıda ölçüldü (her 5 sn'de 245 px kayma, hover'da durma, banner'da scale 1.05), konsol temiz.
+
+## #27 — Duyuru şeridinin hızı
+- **Tarih:** 2026-12-21
+- **Araç:** Claude Code (Claude Opus 5.5)
+- **İstem (özet, kullanıcının sözleriyle):** "en üstteki 2000 TL üzeri alışverişlerde kargo ücretsiz kısmı … hedef sitede daha geniş bir şerit ve daha yavaş akıyor. Bizde daha hızlı akıyor."
+- **Bulgular:** Hedefte animasyon 25 sn'de 3 duyuruluk bir tur (≈35 px/sn telefonda, ≈40 px/sn masaüstünde); bizde ≈60–70 px/sn → süre 40 sn'den 66,7 sn'ye çıkarıldı (ölçülen 40,6 px/sn). Yükseklik farkının nedeni sitede değil, kullanıcının iki Chrome penceresinin farklı genişlikte (976 / 944 px) olmasıydı; aynı genişlikte iki site de aynı boyutu (40 px / 12 px, geniş ekranda 50 px / 14 px) gösteriyor. Pencereler eşit genişliğe getirildi.
