@@ -131,8 +131,6 @@ function toggleFavorite(): void {
   .card__price :deep(.price--old) { font-size: 13px; }
   .card__actions { opacity: 1; }
   .card__quick { display: none; }
-  .card:hover .card__image { opacity: 1; }
-  .card:hover .card__tags { opacity: 1; }
 }
 @media (max-width: 575px) {
   .card { padding: 8px 8px 12px; }
