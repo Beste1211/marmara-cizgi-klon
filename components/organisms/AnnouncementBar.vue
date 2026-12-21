@@ -29,7 +29,8 @@ const REPEAT = 8
 .announcement__track {
   display: flex;
   white-space: nowrap;
-  animation: marquee 40s linear infinite;
+  /* Hedef: 3 duyuru 25 sn'de bir tur (≈35–40 px/sn). Bizde yarım tur 8 duyuru → 25 × 8 / 3 ≈ 66,7 sn */
+  animation: marquee 66.7s linear infinite;
 }
 .announcement__item { display: inline-flex; align-items: center; }
 .announcement__dot { margin: 0 24px; }
