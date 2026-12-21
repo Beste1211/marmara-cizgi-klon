@@ -147,6 +147,14 @@ function clearAll(): void {
           <p class="cart-page__secure"><BaseIcon name="lock" :size="12" /> Ödeme simülasyondur; gerçek ödeme alınmaz.</p>
         </aside>
       </div>
+
+      <!-- Telefon: hedefteki gibi altta sabit Genel Toplam + Satın Al çubuğu -->
+      <div class="cart-page__sticky">
+        <div class="cart-page__sticky-total"><span>Genel Toplam</span><strong>{{ formatPrice(cart.totals.total) }}</strong></div>
+        <BaseButton variant="secondary" class="cart-page__sticky-buy" @click="navigateTo('/odeme/adres')">
+          Satın Al <BaseIcon name="chevron-right" :size="14" />
+        </BaseButton>
+      </div>
     </template>
 
     <ConfirmDialog :open="confirming" title="Sepeti temizle" confirm-label="Temizle" @close="confirming = false" @confirm="clearAll">
@@ -224,11 +232,41 @@ function clearAll(): void {
 .cart-page__remaining { margin: 0; text-align: center; font-size: 12px; font-weight: 600; }
 .cart-page__secure { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 0; font-size: 11px; color: var(--c-muted); }
 
-@media (max-width: 1023px) {
-  .cart-page__cols { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-}
-@media (max-width: 767px) {
+.cart-page__sticky { display: none; }
+
+/* Hedef: 768–991px arası iki sütun korunur, sağ sütun 160px; tablo başlığı yerine kartlar */
+@media (max-width: 991px) {
+  .cart-page__cols { grid-template-columns: minmax(0, 1fr) 160px; gap: 30px; }
   .cart-page__table-head { display: none; }
+  .cart-page__side-btn { font-size: 13px; }
+  .cart-page__btn-icon { left: 10px; }
+  .cart-page__btn-icon--end { left: auto; right: 10px; }
+  .cart-page__toggle { padding: 0 10px; font-size: 12px; }
+  .cart-page__summary { padding: 14px 10px; }
+  .cart-page__summary div { grid-template-columns: 1fr auto; }
+}
+/* Telefon: tek sütun, altta sabit satın al çubuğu */
+@media (max-width: 767px) {
+  .cart-page__cols { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .cart-page__side > .cart-page__side-btn:first-child,
+  .cart-page__buy { display: none; }
   .cart-page__back { min-width: 0; width: 100%; }
+  .cart-page { padding-bottom: 70px; }
+  .cart-page__sticky {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-header);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 10px;
+    background: #fff;
+    box-shadow: 0 -2px 8px rgb(0 0 0 / 8%);
+  }
+  .cart-page__sticky-total { display: flex; flex-direction: column; font-size: 10px; }
+  .cart-page__sticky-total strong { font-size: 13px; }
+  .cart-page__sticky-buy { position: relative; flex: 1; height: 41px; }
 }
 </style>

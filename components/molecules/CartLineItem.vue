@@ -20,8 +20,8 @@ const emit = defineEmits<{ remove: [] }>()
       </div>
     </div>
     <div class="row__qty"><span class="row__label">Miktar</span><slot name="quantity" /></div>
-    <div class="row__price"><span class="row__label">Fiyat</span>{{ formatPrice(item.unitPrice) }}</div>
-    <div class="row__price"><span class="row__label">Toplam</span>{{ formatPrice(item.unitPrice * item.quantity) }}</div>
+    <div class="row__price row__price--unit"><span class="row__label">Fiyat</span>{{ formatPrice(item.unitPrice) }}</div>
+    <div class="row__price row__price--total"><span class="row__label">Toplam</span>{{ formatPrice(item.unitPrice * item.quantity) }}</div>
     <div class="row__remove">
       <button type="button" class="row__remove-btn" :aria-label="`${item.title} ürününü sepetten çıkar`" @click="emit('remove')">
         <BaseIcon name="trash" :size="18" />
@@ -72,13 +72,29 @@ const emit = defineEmits<{ remove: [] }>()
 .row__remove { padding: 0 !important; }
 .row__remove-btn { width: 100%; height: 100%; min-height: 48px; border: 1px solid var(--c-text); background: #fff; cursor: pointer; display: grid; place-items: center; }
 .row__remove-btn:hover { color: var(--c-danger); }
-@media (max-width: 767px) {
-  .row { grid-template-columns: 1fr 1fr 1fr; border: 1px solid var(--c-border); margin-bottom: 10px; }
-  .row__info { grid-column: 1 / -1; }
-  .row__remove { grid-column: 1 / -1; }
-  .row__remove-btn { min-height: 36px; border-width: 1px 0 0; }
-  .row > div:not(.row__info):not(.row__remove) { flex-direction: column; gap: 4px; }
-  .row__label { display: block; font-size: 11px; font-weight: 700; color: var(--c-text); text-transform: uppercase; }
+/* Hedef: 992px altında tablo yerine kart — solda görsel, sağda ad, fiyat, altında sil + adet */
+@media (max-width: 991px) {
+  .row {
+    grid-template-columns: 70px auto minmax(0, 1fr);
+    grid-template-areas:
+      "img text text"
+      "img total total"
+      "img remove qty";
+    column-gap: 14px;
+    row-gap: 6px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid var(--c-border);
+  }
+  .row > div { padding: 0; justify-content: flex-start; }
+  .row > .row__info { display: contents; }
+  .row__image { grid-area: img; width: 70px; }
+  .row__text { grid-area: text; font-size: 11px; }
+  .row__price--unit { display: none !important; }
+  .row__price--total { grid-area: total; font-size: 13px; font-weight: 900; }
+  .row__remove { grid-area: remove; }
+  .row__remove-btn { width: 28px; min-height: 28px; border: none; }
+  .row__qty { grid-area: qty; }
 }
 .line--compact { grid-template-columns: 64px 1fr auto; padding: var(--space-3) 0; }
 .line__image { display: block; border-radius: var(--radius-sm); overflow: hidden; }
