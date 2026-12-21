@@ -2,15 +2,16 @@
 // MOLECULE: listeleme sıralama seçimi.
 import type { SelectOption, SortOption } from '~/types'
 
-const sort = defineModel<SortOption>({ default: 'onerilen' })
+const sort = defineModel<SortOption>({ default: 'yeni' })
 
+// Hedefte varsayılan ve ilk seçenek "Yeniden Eskiye"; ödev gereği fiyat vb. sıralamalar da altında sunulur
 const OPTIONS: SelectOption<SortOption>[] = [
-  { label: 'Önerilen', value: 'onerilen' },
-  { label: 'En Yeniler', value: 'yeni' },
+  { label: 'Yeniden Eskiye', value: 'yeni' },
   { label: 'Fiyat: Düşükten Yükseğe', value: 'fiyat-artan' },
   { label: 'Fiyat: Yüksekten Düşüğe', value: 'fiyat-azalan' },
   { label: 'Çok Satanlar', value: 'cok-satan' },
   { label: 'İndirim Oranı', value: 'indirim' },
+  { label: 'Önerilen', value: 'onerilen' },
 ]
 
 const id = useId()

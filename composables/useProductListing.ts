@@ -54,7 +54,7 @@ export async function useProductListing(options: ProductListingOptions) {
   const route = useRoute()
   const router = useRouter()
   const api = useApi()
-  const defaultSort = options.defaultSort ?? 'onerilen'
+  const defaultSort = options.defaultSort ?? 'yeni' // hedefteki varsayılan: Yeniden Eskiye
 
   const filters = computed<ListingFilters>({
     get: () => filtersFromQuery(route.query),
