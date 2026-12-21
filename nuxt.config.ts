@@ -91,4 +91,13 @@ export default defineNuxtConfig({
     '/kayit': { ssr: false },
     '/sifre-sifirlama': { ssr: false },
   },
+
+  // nuxt generate bağlantıları tararken seri bağlantılarındaki /arama?q=… sorgularını da ön üretmeye çalışıyor.
+  // Arama sonuçları her istekte sunucuda üretilir (SSR); sorgu başına HTML üretmek anlamsız ve aynı önbellek
+  // dosyasına eşzamanlı yazım Windows'ta EPERM hatası veriyor. Bu yüzden arama sayfası taramanın dışında tutulur.
+  nitro: {
+    prerender: {
+      ignore: ['/arama'],
+    },
+  },
 })
