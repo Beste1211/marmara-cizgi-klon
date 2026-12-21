@@ -214,7 +214,7 @@ değildir ve sayfanın başında bu açıkça yazar. İletişim bilgileri uydurm
   giriş, hesap sayfaları, sepetin hesaptan geri gelmesi, havale ile sipariş ve sipariş iptali denendi. Giriş yapmadan
   `users`, `carts` ve `orders` okuma istekleri reddedildi. Kayıt ve şifre sıfırlama e-postası gerçek projede denenmedi.
 
-- **Temiz kurulum:** depo ayrı bir klasöre klonlandı; `npm install`, `nuxt build` ve `nuxt generate` hatasız tamamlandı (190 HTML).
+- **Temiz kurulum:** depo ayrı bir klasöre klonlandı; `npm install`, `nuxt build` ve `nuxt generate` hatasız tamamlandı (294 HTML).
 - Mobil (375 px), tablet (768 px) ve masaüstü (1280 px) genişliklerinde denendi; gezilen sayfalarda yatay taşma yok.
 
 ## Bilinen eksikler
