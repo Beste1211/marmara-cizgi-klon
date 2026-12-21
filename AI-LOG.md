@@ -238,3 +238,11 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Araç:** Claude Code (Claude Opus 5.5)
 - **İstem (özet, kullanıcının sözleriyle):** "en üstteki 2000 TL üzeri alışverişlerde kargo ücretsiz kısmı … hedef sitede daha geniş bir şerit ve daha yavaş akıyor. Bizde daha hızlı akıyor."
 - **Bulgular:** Hedefte animasyon 25 sn'de 3 duyuruluk bir tur (≈35 px/sn telefonda, ≈40 px/sn masaüstünde); bizde ≈60–70 px/sn → süre 40 sn'den 66,7 sn'ye çıkarıldı (ölçülen 40,6 px/sn). Yükseklik farkının nedeni sitede değil, kullanıcının iki Chrome penceresinin farklı genişlikte (976 / 944 px) olmasıydı; aynı genişlikte iki site de aynı boyutu (40 px / 12 px, geniş ekranda 50 px / 14 px) gösteriyor. Pencereler eşit genişliğe getirildi.
+
+## #28 — Filtre paneli ve varsayılan sıralama
+- **Tarih:** 2026-12-21
+- **Araç:** Claude Code (Claude Opus 5.5)
+- **İstem (kullanıcının sözleriyle):** "filtre kısmı farklı bir de hedef siteyle" · "bir de hedef sitede önerilen kısmında başka şeyler var"
+- **Yöntem:** Hedef kategori sayfası 768 / 375 / 1280 px'te elle açıldı; filtre panelinin konumu, genişliği, bölüm kutuları ve sıralama kutusunun seçenekleri ölçüldü (kazıma yok).
+- **Bulgular ve çıktı:** Hedefte 768 px ve üstünde filtreler düğmenin altında 190 px'lik panelde açılıyor, düğme "FİLTREYİ KAPAT" oluyor, arka plan soluklaşıyor; çekmece yalnızca telefonda. Bizde tablette de çekmece açılıyordu → panel/çekmece sınırı 1023 → 767 px yapıldı; tablette "Stoktakiler" kutusu gösterildi, düğme ≈ %30 genişlikte. Panel bölümleri hedefteki gibi ayrı ince çerçeveli kutular, başlıklar 16px yarı kalın ("Marka", "Fiyat"), "Seçimi Filtrele" turkuaz. Hedefin sıralama kutusunda tek seçenek "Yeniden Eskiye" var → varsayılan sıralama "Yeniden Eskiye" yapıldı ve listenin başına alındı; ödev sıralama istediği için fiyat vb. seçenekler altında kaldı.
+- **Değerlendirme:** Typecheck 0 hata; 768 px'te panel 190 px, düğme 223 px (hedefle aynı); marka seçip "Seçimi Filtrele" → `?brand=atlas-kahramanlar`, 15 ürün; 375 px'te çekmece, 1280 px'te panel açılıyor; temiz yüklemede konsol hatası yok.
