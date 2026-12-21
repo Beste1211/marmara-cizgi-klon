@@ -2,7 +2,7 @@
 // Başarılı: { success: true, data }  ·  Sayfalı: { success: true, data, meta }
 // Hata:     { success: false, error: { code, message } }
 import type { NextFunction, Request, Response } from 'express'
-import type { ApiError, ApiResponse, PaginatedResponse, PaginationMeta } from '../../../types'
+import type { ApiError, ApiResponse, ListingFacets, PaginatedResponse, PaginationMeta } from '../../../types'
 
 export class HttpError extends Error {
   readonly status: number
@@ -17,8 +17,8 @@ export function sendOk<T>(res: Response, data: T): void {
   res.json(body)
 }
 
-export function sendPage<T>(res: Response, data: T[], meta: PaginationMeta): void {
-  const body: PaginatedResponse<T> = { success: true, data, meta }
+export function sendPage<T>(res: Response, data: T[], meta: PaginationMeta, facets?: ListingFacets): void {
+  const body: PaginatedResponse<T> = facets ? { success: true, data, meta, facets } : { success: true, data, meta }
   res.json(body)
 }
 

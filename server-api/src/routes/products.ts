@@ -12,8 +12,8 @@ export const productsRouter = Router()
  * Sayfalama: page (1..), limit (1..60, varsayılan 24)
  */
 productsRouter.get('/products', (req, res) => {
-  const { items, meta } = applyProductQuery(parseProductQuery(req.query))
-  sendPage(res, items, meta)
+  const { items, meta, facets } = applyProductQuery(parseProductQuery(req.query))
+  sendPage(res, items, meta, facets)
 })
 
 /** GET /api/products/:slug — ürün detayı */

@@ -1,7 +1,7 @@
 // Ürün listeleme: sorgu parametrelerini doğrular, filtreler, sıralar ve sayfalar.
 // /api/products ve /api/search uçları bu modülü paylaşır.
 import type { Request } from 'express'
-import type { PaginationMeta, Product, ProductQuery, ProductTag, SortOption } from '../../../types'
+import type { ListingFacets, PaginationMeta, Product, ProductQuery, ProductTag, SortOption } from '../../../types'
 import { db } from '../data'
 import { HttpError } from './http'
 import { normalizeForSearch } from './slugify'
@@ -83,14 +83,15 @@ const sorters: Record<SortOption, (a: Product, b: Product) => number> = {
   indirim: (a, b) => b.discountRate - a.discountRate,
 }
 
-export function applyProductQuery(query: ProductQuery): { items: Product[]; meta: PaginationMeta } {
+/** Sorgudaki filtreleri uygular. skipBrand: marka sayıları hesaplanırken marka filtresi atlanır (hedefteki "Marvel (344)" gibi) */
+function filterProducts(query: ProductQuery, skipBrand = false): Product[] {
   let list = db.products
 
   if (query.category) {
     const ids = categoryIds(query.category)
     list = list.filter((p) => ids.has(p.categoryId))
   }
-  if (query.brand) {
+  if (query.brand && !skipBrand) {
     const slugs = query.brand.split(',')
     const brandIds = new Set(db.brands.filter((b) => slugs.includes(b.slug)).map((b) => b.id))
     if (brandIds.size === 0) throw new HttpError(404, `Marka bulunamadı: ${query.brand}`)
@@ -113,7 +114,23 @@ export function applyProductQuery(query: ProductQuery): { items: Product[]; meta
     const q = query.q
     list = list.filter((p) => matchesSearch(p, q))
   }
+  return list
+}
 
+/** Marka başına ürün sayısı; yalnızca en az 1 ürünü olan markalar döner */
+function brandFacets(query: ProductQuery): ListingFacets {
+  const byId = new Map<string, number>()
+  for (const p of filterProducts(query, true)) byId.set(p.brandId, (byId.get(p.brandId) ?? 0) + 1)
+  const brands: Record<string, number> = {}
+  for (const b of db.brands) {
+    const n = byId.get(b.id)
+    if (n) brands[b.slug] = n
+  }
+  return { brands }
+}
+
+export function applyProductQuery(query: ProductQuery): { items: Product[]; meta: PaginationMeta; facets: ListingFacets } {
+  const list = filterProducts(query)
   const sorted = [...list].sort(sorters[query.sort ?? 'onerilen'])
 
   const limit = Math.min(query.limit ?? DEFAULT_LIMIT, MAX_LIMIT)
@@ -122,5 +139,5 @@ export function applyProductQuery(query: ProductQuery): { items: Product[]; meta
   const page = Math.min(query.page ?? 1, totalPages)
   const items = sorted.slice((page - 1) * limit, page * limit)
 
-  return { items, meta: { page, limit, total, totalPages } }
+  return { items, meta: { page, limit, total, totalPages }, facets: brandFacets(query) }
 }

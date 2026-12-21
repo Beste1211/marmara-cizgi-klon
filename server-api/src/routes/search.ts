@@ -14,8 +14,8 @@ export const searchRouter = Router()
 searchRouter.get('/search', (req, res) => {
   const query = parseProductQuery(req.query)
   if (!query.q || query.q.length < 2) throw new HttpError(400, 'Arama için en az 2 karakter girin (q)')
-  const { items, meta } = applyProductQuery(query)
-  sendPage(res, items, meta)
+  const { items, meta, facets } = applyProductQuery(query)
+  sendPage(res, items, meta, facets)
 })
 
 /** GET /api/search/suggestions?q=... — arama kutusu için en fazla 8 öneri */

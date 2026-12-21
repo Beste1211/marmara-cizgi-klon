@@ -20,10 +20,16 @@ export interface PaginationMeta {
   totalPages: number
 }
 
+/** Listeleme yan bilgileri: markaya göre ürün sayıları (marka filtresi hariç diğer tüm filtreler uygulanmış) */
+export interface ListingFacets {
+  brands: Record<string, number> // marka slug'ı → ürün sayısı
+}
+
 export interface PaginatedResponse<T> {
   success: true
   data: T[]
   meta: PaginationMeta
+  facets?: ListingFacets
 }
 
 export type SortOption =
