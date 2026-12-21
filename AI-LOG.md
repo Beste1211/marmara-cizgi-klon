@@ -253,3 +253,11 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **İstem:** Hedefteki "Marvel (344)" gibi marka sayılarının bizde de gösterilmesi önerildi; kullanıcı "Evet, ekle" dedi.
 - **Çıktı:** Express API'de `/api/products` ve `/api/search` yanıtına `facets.brands` eklendi: marka filtresi hariç diğer tüm filtreler (kategori, arama, fiyat, etiket, stok) uygulanmış listede marka başına ürün sayısı. `PaginatedResponse<T>` tipine `facets?: ListingFacets` eklendi. `useProductListing` → `brandOptionsFrom()`: hedefteki gibi yalnızca listede ürünü olan markalar sayılarıyla gösterilir; seçili marka 0'a düşse de listede kalır. Sayı yazısı isimle aynı boyutta (14px).
 - **Değerlendirme:** Typecheck 0 hata (API'deki tek tip hatası değişiklikten önce de var olan `scripts/generate-data.ts`'te). Çizgi Romanlar'da 7 marka, sayıların toplamı 98 = toplam ürün; marka seçilince sayılar değişmiyor; "demir" aramasında sayılar aramaya göre (ör. Yıldız Tozu 11). Konsol temiz.
+
+## #30 — Teslim öncesi son kontrol
+- **Tarih:** 2026-12-21
+- **Araç:** Claude Code (Claude Opus 5.5)
+- **İstem (kullanıcının sözleriyle):** "projemin son hali GitHub'a yüklensin. Rapor muhakkak güncel olsun … Yönergeyi yeniden gözden geçirerek nelerin yüklenmesi gerektiğini kontrol et ve yükle."
+- **Kontrol:** Yönergenin 9. bölümündeki teslim maddeleri (README, AGENTS.md, AI-LOG.md, .env.example, örnek JSON verisi, kısa rapor) ve 4. bölümdeki asgari sayılar yeniden karşılaştırıldı. Gizli bilgi taşıyan `.env` ve kişisel notlar `.gitignore` ile depo dışında.
+- **Bulunan sorun:** `nuxt generate`, seri bağlantılarındaki `/arama?q=…` adreslerini ön üretmeye çalışırken Windows'ta aynı önbellek dosyasına eşzamanlı yazım nedeniyle `EPERM` hatasıyla durdu (bağlantılar son tasarım turunda eklenmişti). Arama sonuçları sorguya bağlı SSR sayfası olduğundan `nitro.prerender.ignore` ile taramanın dışında tutuldu.
+- **Doğrulama:** Typecheck 0 hata; `nuxt build` başarılı; `nuxt generate` 573 rota, 294 HTML, 205 ürün sayfasının hepsi. Depo ayrı klasöre klonlanıp `npm install` + build + generate sıfırdan hatasız tamamlandı. Rapor güncellendi ve Word'de 2 sayfa olarak doğrulandı.
