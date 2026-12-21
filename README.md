@@ -131,7 +131,7 @@ Veri `server-api/data/*.json` dosyalarındadır: **205 ürün, 46 kategori (4 an
 Ürünlerin `rating` ve `reviewCount` alanları örnek yorumlardan hesaplanır (her zaman tutarlı).
 Tüm ad ve metinler kurgusaldır; veri `npm run api:seed` ile sabit tohumlu üreteçten yeniden üretilebilir.
 
-Yanıt biçimi: `{ success: true, data }`, sayfalı uçlarda ek olarak `meta: { page, limit, total, totalPages }`,
+Yanıt biçimi: `{ success: true, data }`, sayfalı uçlarda ek olarak `meta: { page, limit, total, totalPages }` (ürün listeleme ve aramada ayrıca filtre panelindeki marka sayıları için `facets: { brands: { [markaSlug]: adet } }`),
 hatada `{ success: false, error: { code, message } }` (400 geçersiz parametre, 404 bulunamadı, 500 sunucu hatası).
 
 | # | Uç (GET) | Açıklama |
