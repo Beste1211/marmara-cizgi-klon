@@ -76,9 +76,13 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 <style scoped>
 .hero { position: relative; overflow: hidden; background: var(--c-bg-soft); }
 .hero__track { display: flex; transition: transform 0.5s ease; }
-.hero__slide { flex: 0 0 100%; display: block; }
+.hero__slide { flex: 0 0 100%; display: block; overflow: hidden; }
 /* Hedefteki oranlar: masaüstü/tablet yaklaşık 1920×817, telefonda dikey (≈ 375×530) */
-.hero__img { width: 100%; aspect-ratio: 1920 / 817; object-fit: cover; }
+.hero__img { width: 100%; aspect-ratio: 1920 / 817; object-fit: cover; transition: transform 0.5s; }
+/* Hedef: fareyle üzerine gelince banner 0,5 sn'de %5 büyür */
+@media (hover: hover) {
+  .hero__slide:hover .hero__img { transform: scale(1.05); }
+}
 .hero__arrow {
   position: absolute;
   top: 50%;

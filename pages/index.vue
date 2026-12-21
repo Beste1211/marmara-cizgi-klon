@@ -67,6 +67,10 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.home__promo { display: block; margin: var(--space-8) 0; }
+.home__promo { display: block; margin: var(--space-8) 0; overflow: hidden; }
+.home__promo :deep(img) { transition: transform 0.5s; }
+@media (hover: hover) {
+  .home__promo:hover :deep(img) { transform: scale(1.05); }
+}
 .home__loading { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-4); }
 </style>
