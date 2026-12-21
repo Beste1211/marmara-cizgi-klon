@@ -216,3 +216,11 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Yöntem:** Hedef site 750, 800 ve 1280 px'te elle açılıp ölçüldü (kazıma yok).
 - **Bulunan farklar ve çıktı:** (1) Hedefte alt bilgi 768 px ve üzerinde 4 sütun yan yana, başlıklar 18px/700, bağlantılar 15px, düğmeler sütun genişliğinde; telefonda Bilgi ve Hızlı Erişim "+" ile açılan başlıklar → `SiteFooter` buna göre düzenlendi. (2) Hedefte üst başlık sabit değil, sayfayla birlikte kayıyor → `SiteHeader` sticky kaldırıldı. (3) Hedefte sağ altta 40×40 turkuaz "yukarı çık" düğmesi var → yeni `ScrollToTop` organism'i.
 - **Değerlendirme:** Typecheck 0 hata; 750/800/1280 px'te tarayıcıda denendi, konsol temiz.
+
+## #25 — Sepet sayfasının yarım ekran düzeni
+- **Tarih:** 2026-12-21
+- **Araç:** Claude Code (Claude Opus 5.5) + tarayıcı önizlemesi
+- **İstem (özet, kullanıcının sözleriyle):** "bizim sitemizde sepeti temizle kısmı yukarıda görünüyor. Alışverişe dön kısmı aşağıda görünüyor. Ama hedef sitede sepeti temizle, alışverişe dön kısmı aynı hizada. Sağ tarafta da … satın al seçeneği orada görünüyor."
+- **Yöntem:** Hedefin misafir sepetine bir ürün elle eklendi; sepet sayfası 753, 768, 1000 ve 1200 px'te incelendi, ardından ürün silindi (sepet yeniden boş). Kazıma yok.
+- **Bulunan farklar ve çıktı:** Hedefte 992 px ve üzeri tablo; 768–991 px arasında iki sütun korunuyor (sağ sütun 160 px), ürünler tablo yerine kart; 768 px altında tek sütun ve altta sabit "Genel Toplam / Satın Al" çubuğu. Bizde 1024 px altında her şey alt alta diziliyordu → `pages/sepet.vue` ve `CartLineItem` bu üç düzene göre düzenlendi.
+- **Değerlendirme:** Typecheck 0 hata; 753/768/1280 px'te tarayıcıda denendi, konsol temiz.
