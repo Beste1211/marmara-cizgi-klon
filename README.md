@@ -1,8 +1,8 @@
 # Marmara Çizgi Dükkan — Ön Yüz Klonu
 
 Web Programlama dersi dönem projesi. **Yalnızca eğitim amaçlıdır; yayımlanmaz ve ticari kullanılmaz.**
-Hedef sitenin logosu, ürün fotoğrafları ve metinleri kullanılmamıştır; tüm görseller yer tutucu,
-tüm ürün verileri örnek veridir.
+Hedef sitenin logosu, ürün fotoğrafları ve metinleri kullanılmamıştır. Ürün kapakları, serilerin konusuna göre yapay zekâ yardımıyla kodla çizilen özgün
+SVG görsellerdir (`server-api/src/utils/cover-art.ts`); tüm ürün verileri örnek veridir.
 
 ## Hedef site ve seçim gerekçesi
 - **Site:** Marmara Çizgi Dükkan — https://dukkan.marmaracizgi.com.tr/
@@ -152,7 +152,7 @@ hatada `{ success: false, error: { code, message } }` (400 geçersiz parametre, 
 | 14 | `/api/shipping-methods` | Kargo seçenekleri (simülasyon) |
 | 15 | `/api/faq` | SSS (`?group=Kargo`) |
 | 16 | `/api/health` | Sağlık kontrolü |
-| 17 | `/api/images/:kind/:id` | Yer tutucu SVG görseller (kapak, banner, marka, kategori) |
+| 17 | `/api/images/:kind/:id` | Kodla çizilen özgün SVG görseller (kapak, banner, marka, kategori) |
 | 18 | `/api/products/:slug/reviews` | Ürünün örnek yorumları — **sıralama** (`sort=yeni\|puan-yuksek\|puan-dusuk`), **sayfalama** (`page`, `limit` 1–20) |
 
 Yükleme ekranlarını denemek için `.env` içine `API_DELAY_MS=800` yazılabilir.

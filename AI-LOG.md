@@ -261,3 +261,11 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Kontrol:** Yönergenin 9. bölümündeki teslim maddeleri (README, AGENTS.md, AI-LOG.md, .env.example, örnek JSON verisi, kısa rapor) ve 4. bölümdeki asgari sayılar yeniden karşılaştırıldı. Gizli bilgi taşıyan `.env` ve kişisel notlar `.gitignore` ile depo dışında.
 - **Bulunan sorun:** `nuxt generate`, seri bağlantılarındaki `/arama?q=…` adreslerini ön üretmeye çalışırken Windows'ta aynı önbellek dosyasına eşzamanlı yazım nedeniyle `EPERM` hatasıyla durdu (bağlantılar son tasarım turunda eklenmişti). Arama sonuçları sorguya bağlı SSR sayfası olduğundan `nitro.prerender.ignore` ile taramanın dışında tutuldu.
 - **Doğrulama:** Typecheck 0 hata; `nuxt build` başarılı; `nuxt generate` 573 rota, 294 HTML, 205 ürün sayfasının hepsi. Depo ayrı klasöre klonlanıp `npm install` + build + generate sıfırdan hatasız tamamlandı. Rapor güncellendi ve Word'de 2 sayfa olarak doğrulandı.
+
+## #31 — Ürüne uygun özgün kapak çizimleri
+- **Tarih:** 2026-12-23
+- **Araç:** Claude Code (Claude Opus 5.6)
+- **İstem (özet, kullanıcının sözleriyle):** Dersin öğretim elemanı görsellerin ürüne uyması gerektiğini duyurdu ("kitaba kitap"); kullanıcı "genel düzeni bozma … sadece hocanın dediği kısımları değiştirebilirsin" dedi.
+- **Çıktı:** `server-api/src/utils/cover-art.ts` — daire ve noktalardan oluşan soyut kapaklar yerine 46 serinin her birine konusuna uygun sahne (dedektif, ejderha, tren, samuray vb.). Setler kutulu set, boş kapaklar çizim alanı, imzalı kitaplar imzalı olarak çiziliyor; 2. görsel yakın plan, 3. görsel çizgi roman iç sayfası. Banner'larda ilgili kampanya ya da markanın kitapları duruyor. Hedef sitenin görselleri kopyalanmadı.
+- **Düzeltme:** İlk sürümde banner yazısı kitapların üstüne biniyordu (yazı daha dar satırlara bölündü); ürün kartındaki "Yeni", "%33" etiketleri kapaktaki seri adını kapatıyordu (ad kapağın altına alındı).
+- **Değerlendirme:** 205 ürünün 3'er görseli (615) hatasız üretildi; görsel boyutları ve sayfa düzeni değişmedi. 1280 px ve 375 px'te tarayıcıda bakıldı; kırık görsel ve yatay taşma yok. Typecheck 0 hata.
