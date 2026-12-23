@@ -3,10 +3,11 @@
 // CSS scroll-snap ile kayar; oklar bir ekran genişliği kaydırır.
 import type { Product } from '~/types'
 
+// large: hedefte ana sayfanın ortadaki şeritleri büyük kartlıdır (1200px altında 3, 768px altında 2 ürün)
 // tabletColumns: hedefte ana sayfa şeritleri tablette 3, sepet sayfasındaki öneri şeridi 2 ürün gösterir
 const props = withDefaults(
-  defineProps<{ title: string; products: Product[]; moreLink?: string; loading?: boolean; tabletColumns?: 2 | 3 }>(),
-  { moreLink: undefined, loading: false, tabletColumns: 3 },
+  defineProps<{ title: string; products: Product[]; moreLink?: string; loading?: boolean; tabletColumns?: 2 | 3; large?: boolean }>(),
+  { moreLink: undefined, loading: false, tabletColumns: 3, large: false },
 )
 
 const track = ref<HTMLElement | null>(null)
@@ -65,7 +66,7 @@ watch(() => props.products, () => nextTick(measure))
 <template>
   <section
     class="carousel"
-    :class="{ 'carousel--tablet-2': tabletColumns === 2 }"
+    :class="{ 'carousel--tablet-2': tabletColumns === 2, 'carousel--large': large }"
     :aria-labelledby="headingId"
     @mouseenter="paused = true"
     @mouseleave="paused = false"
@@ -148,21 +149,28 @@ watch(() => props.products, () => nextTick(measure))
 .carousel__dot { width: 7px; height: 7px; padding: 0; border: none; background: #d6d6d6; cursor: pointer; transition: width 0.2s; }
 .carousel__dot.is-active { width: 22px; height: 3px; margin-top: 2px; background: var(--c-text); }
 
+/* .98: %125 ekran ölçeğinde pencere genişliği küsuratlı olur (ör. 767,2px) */
+@media (max-width: 1199.98px) {
+  .carousel--large .carousel__track { grid-auto-columns: calc((100% - 2 * 20px) / 3); }
+}
 /* Hedef: tablette 3, telefonda 2 ürün; başlık her boyutta ortalı; oklar yerine noktalar */
-@media (max-width: 1023px) {
-  .carousel__track { grid-auto-columns: calc((100% - 2 * 14px) / 3); gap: 14px; }
+@media (max-width: 1023.98px) {
+  .carousel__track,
+  .carousel--large .carousel__track { grid-auto-columns: calc((100% - 2 * 30px) / 3); gap: 30px; }
   .carousel__arrow { display: none; }
   .carousel__dots { display: flex; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   .carousel__title { font-size: 21px; }
   .carousel--tablet-2 .carousel__track { grid-auto-columns: calc((100% - 30px) / 2); gap: 30px; }
 }
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
   .carousel__title { font-size: 18px; }
   .carousel__head { margin-bottom: var(--space-4); }
+  .carousel--large .carousel__track { grid-auto-columns: calc((100% - 30px) / 2); }
 }
-@media (max-width: 575px) {
-  .carousel__track { grid-auto-columns: calc((100% - 10px) / 2); gap: 10px; }
+@media (max-width: 575.98px) {
+  .carousel__track,
+  .carousel--large .carousel__track { grid-auto-columns: calc((100% - 10px) / 2); gap: 10px; }
 }
 </style>

@@ -13,6 +13,9 @@ const { data, status, error, refresh } = await useAsyncData('home', async () => 
   return { banners, sections }
 })
 
+// Hedefte bu şeritler dar pencerede daha büyük kartlarla (2 ürün) gösterilir
+const LARGE_SECTIONS: ReadonlySet<string> = new Set(['dukkan-ozel', 'indirimli-setler', 'sizin-icin'])
+
 // Şeritler arasındaki geniş tanıtım görseli: son banner kullanılır
 const promo = computed(() => data.value?.banners.at(-1) ?? null)
 
@@ -48,6 +51,7 @@ useSeoMeta({
             v-if="section.products.length"
             :title="section.title"
             :products="section.products"
+            :large="LARGE_SECTIONS.has(section.id)"
           />
           <!-- Hedef sitedeki gibi şeritler arasında geniş tanıtım görseli (yer tutucu) -->
           <NuxtLink v-if="i === 0 && promo" :to="promo.link" class="home__promo" :aria-label="promo.title">
