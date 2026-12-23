@@ -6,8 +6,12 @@ const catalog = useCatalogStore()
 const route = useRoute()
 
 const open = computed(() => ui.activeDrawer === 'mobile-menu')
-const expanded = ref<string | null>(null)
-const expandedChild = ref<string | null>(null)
+// Açık grupların id'leri. Hedef sitedeki gibi birden fazla grup aynı anda açık kalabilir.
+const expandedIds = ref<string[]>([])
+
+function setExpanded(id: string, isOpen: boolean) {
+  expandedIds.value = isOpen ? [...expandedIds.value, id] : expandedIds.value.filter((x) => x !== id)
+}
 
 watch(() => route.fullPath, () => open.value && ui.closeDrawer())
 </script>
@@ -21,8 +25,8 @@ watch(() => route.fullPath, () => open.value && ui.closeDrawer())
         :title="cat.name"
         icon="chevron"
         class="mobile-menu__root"
-        :open="expanded === cat.id"
-        @update:open="(v: boolean) => (expanded = v ? cat.id : null)"
+        :open="expandedIds.includes(cat.id)"
+        @update:open="(v: boolean) => setExpanded(cat.id, v)"
       >
         <ul class="mobile-menu__sub">
           <li v-for="child in catalog.childrenOf(cat.id)" :key="child.id">
@@ -31,8 +35,8 @@ watch(() => route.fullPath, () => open.value && ui.closeDrawer())
               :title="child.name"
               icon="chevron"
               class="mobile-menu__child"
-              :open="expandedChild === child.id"
-              @update:open="(v: boolean) => (expandedChild = v ? child.id : null)"
+              :open="expandedIds.includes(child.id)"
+              @update:open="(v: boolean) => setExpanded(child.id, v)"
             >
               <ul class="mobile-menu__series">
                 <li v-for="name in child.seriesNames" :key="name">

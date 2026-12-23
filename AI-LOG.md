@@ -271,3 +271,11 @@ ve elle yapılan düzeltmeler kaydedilir. (Hedef: en az 10 anlamlı kayıt.)
 - **Değerlendirme:** 205 ürünün 3'er görseli (615) hatasız üretildi; görsel boyutları ve sayfa düzeni değişmedi. 1280 px ve 375 px'te tarayıcıda bakıldı; kırık görsel ve yatay taşma yok. Typecheck 0 hata.
 - **Ek düzeltme:** Kullanıcı iki siteyi yan yana izleyince duyuru şeridimizi yavaş buldu. Ölçüm: hedef ≈40 px/sn, bizde ≈41 px/sn; istek üzerine ≈47 px/sn yapıldı (66,7 sn → 58 sn).
 - **Ek düzeltme:** Kullanıcı yarım ekranda hedefte bazı şeritlerin 2, bizde 3 kitap gösterdiğini fark etti. Ölçüldü: hedefte "Marmara Dükkan Özel", "İndirimli Setler" ve "Sizin İçin Seçtiklerimiz" 768 px altında 2, 1200 px altında 3 ürün → `ProductCarousel` bileşenine `large` prop'u eklendi, ara boşluk 30 px yapıldı. %125 ekran ölçeğinde genişlik küsuratlı olduğundan (767,2 px) sınırlar `.98` ile yazıldı. 375–1536 px arasında ürün sayıları hedefle aynı.
+
+## #32 — Menüde birden fazla grubun açık kalması
+- **Tarih:** 2026-12-24
+- **Araç:** Claude Code (Claude Opus 5.6)
+- **İstem (özet):** Kullanıcı iki siteyi yan yana gösterirken menülerin farklı davrandığını fark etti. Ajan farkı README'ye "bilinen eksik" olarak yazmayı önerdi; kullanıcı "onun yerine düzeltmen daha mı mantıklı" diye sordu ve düzeltilmesine karar verdi.
+- **Bulgu:** Hedef sitede menü tarayıcıda elle denendi: hem ana gruplar (Özel Ürünler, Çizgi Romanlar) hem alt gruplar aynı anda açık kalabiliyor. Bizde bir grup açılınca diğeri kapanıyordu.
+- **Çıktı:** `components/organisms/MobileMenu.vue` tek bir açık grup kimliği yerine açık grupların listesini tutuyor (`expandedIds`). Stil ve yerleşim değişmedi.
+- **Doğrulama:** 842 px ve 375 px genişlikte gruplar sırayla açılıp kapatıldı; yalnızca basılan grup değişiyor, yatay taşma yok. Alt kategoriye tıklayınca menü kapanıyor. Konsolda hata yok, typecheck 0 hata.
